@@ -23,10 +23,8 @@ class PostRemote {
     return crud.getData(uri.toString());
   }
 
-  /// منشورات المستخدم الحالي فقط (GET /posts/my).
   Future<ApiResult> getMyPosts() => crud.getData('${ApiLink.posts}/my');
 
-  /// المنشورات المعلّقة (بانتظار الموافقة) التي تظهر في زر "المنشورات المعلقة".
   Future<ApiResult> getPendingPosts() => crud.getData(ApiLink.getPendingPosts);
 
   Future<ApiResult> getPostDetails(String postId) =>

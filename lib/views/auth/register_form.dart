@@ -204,12 +204,7 @@ class RegisterForm extends StatelessWidget {
                   ),
                   child: InkWell(
                     onTap: () => controller.register(),
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.elliptical(100, 10),
-                      bottomLeft: Radius.elliptical(10, 100),
-                      topRight: Radius.elliptical(10, 100),
-                      bottomRight: Radius.elliptical(100, 10),
-                    ),
+                    borderRadius: AppThemeConstants.borderRadius,
                     child: const Center(
                       child: Text(
                         "إنشاء حساب",

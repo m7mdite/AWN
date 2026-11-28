@@ -17,12 +17,9 @@ abstract class AiChatContr extends GetxController {
 
 class AiChatController extends AiChatContr {
   final AiRemote _aiRemote = AiRemote();
-
-  // قائمة الرسائل (السجل محفوظ في السيرفر لكل مستخدم)
   final RxList<ChatMessage> messages = <ChatMessage>[].obs;
   ChatMessage? firstUserMessage;
-  String? role; // للترحيب فقط؛ تعليمات النظام يركّبها الباك حسب الدور
-
+  String? role; 
   final TextEditingController messageController = TextEditingController();
   final RxBool isLoading = false.obs;
   final RxBool isTyping = false.obs;
@@ -36,7 +33,6 @@ class AiChatController extends AiChatContr {
     await loadHistory();
   }
 
-  /// تحميل سجل المحادثة من السيرفر؛ إن كان فارغًا أو تعذّر التحميل نعرض الترحيب.
   Future<void> loadHistory() async {
     isLoading.value = true;
     try {
@@ -58,7 +54,6 @@ class AiChatController extends AiChatContr {
           break;
       }
     } catch (_) {
-      // نكتفي بالترحيب
     }
     if (messages.isEmpty) addWelcomeMessage();
     isLoading.value = false;
@@ -101,7 +96,6 @@ class AiChatController extends AiChatContr {
             timestamp: DateTime.now(),
           ));
         case ApiFailure(:final message):
-          // رسالة السيرفر (حد الرسائل، المساعد مشغول، انتهت المهلة...)
           messages.add(ChatMessage(
             text: message ?? "عذراً، حدث خطأ. يرجى المحاولة مرة أخرى.",
             isUser: false,
@@ -158,8 +152,6 @@ class AiChatController extends AiChatContr {
     final String? text = switch (role) {
       "patient" => AiConstants.helloPatient,
       "student" => AiConstants.helloStudent,
-      "overseer" => AiConstants.helloOverseer,
-      "admin" => AiConstants.helloAdmin,
       _ => null,
     };
     firstUserMessage = ChatMessage(
@@ -198,7 +190,6 @@ class AiChatController extends AiChatContr {
   }
 }
 
-// نموذج الرسالة
 class ChatMessage {
   final String text;
   final bool isUser;

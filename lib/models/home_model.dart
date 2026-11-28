@@ -1,14 +1,14 @@
 import '../server_config.dart';
 
-class DashboardModel {
+class HomeModel {
   Requests? requests;
   Users? users;
   TopPosts? topPosts;
   AdvStats? adv;
 MyCases? myCases;
-  DashboardModel({this.requests, this.users, this.topPosts, this.adv, this.myCases});
+  HomeModel({this.requests, this.users, this.topPosts, this.adv, this.myCases});
 
-  DashboardModel.fromJson(Map<String, dynamic> json) {
+  HomeModel.fromJson(Map<String, dynamic> json) {
     requests = json['requests'] != null ? Requests.fromJson(json['requests']) : null;
     users = json['users'] != null ? Users.fromJson(json['users']) : null;
     topPosts = json['top_posts'] != null ? TopPosts.fromJson(json['top_posts']) : null;
@@ -82,7 +82,7 @@ class Users {
 class MyCases {
   int? finished;
   int? inProcess;
-  int? pending; // فقط للمريض
+  int? pending; 
 
   MyCases({this.finished, this.inProcess, this.pending});
 

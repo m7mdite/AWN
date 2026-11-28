@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/student_controllers/student_requests_controller.dart';
 import '../../../models/requests_models/treatment_request_model.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../botton_controller.dart';
 import '../dialog/submit_dialog.dart';
 import 'show_request.dart';
@@ -107,7 +108,7 @@ class StudentSelectOverseer extends StatelessWidget {
                 );
               }).toList(),
               focusColor: const Color.fromARGB(45, 158, 158, 158),
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: AppThemeConstants.borderRadius,
               onChanged: (newId) {
                 if (newId != null) {
                   controller.selectOverseer = newId;

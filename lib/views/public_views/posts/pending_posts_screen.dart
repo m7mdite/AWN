@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../app_route.dart';
 import '../../../controllers/post_controllers/post_controller.dart';
 import '../../../controllers/theme_controller.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 import 'post_card.dart';
@@ -86,7 +87,7 @@ class _PendingPostsScreenState extends State<PendingPostsScreen> {
                               color: AppColors.warning.withValues(alpha: 0.5),
                               width: 2,
                             ),
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: AppThemeConstants.borderRadius,
                             boxShadow: [
                               BoxShadow(
                                 color: AppColors.warning.withValues(alpha: 0.1),
@@ -115,7 +116,7 @@ class _PendingPostsScreenState extends State<PendingPostsScreen> {
                                       horizontal: 10, vertical: 4),
                                   decoration: BoxDecoration(
                                     color: AppColors.warning,
-                                    borderRadius: BorderRadius.circular(12),
+                                    borderRadius: AppThemeConstants.borderRadius,
                                   ),
                                   child: const Text(
                                     'قيد الانتظار',

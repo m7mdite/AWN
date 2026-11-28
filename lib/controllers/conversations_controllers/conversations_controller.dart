@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 import '../../app_route.dart';
 import '../../models/conversations_models/conversation_model.dart';
 import '../../services/remote/crud.dart';
@@ -34,7 +35,6 @@ class ConversationsController extends GetxController {
               .toList();
         case ApiFailure(:final status, :final message):
           statusRequest = status;
-          // الشاشة تعرض errorMessage مع زر "إعادة المحاولة"
           errorMessage.value = message ?? 'تعذر تحميل المحادثات';
       }
     } catch (_) {
@@ -46,10 +46,13 @@ class ConversationsController extends GetxController {
   }
 
   void goToChat(String conversationId, OtherPartyProfile otherPartyProfile) {
-    Get.toNamed(AppRroute.chat, arguments: {
-      'conversationId': conversationId,
-      'otherPartyProfile': otherPartyProfile,
-    });
+    Get.toNamed(
+      AppRroute.chat,
+      arguments: {
+        'conversationId': conversationId,
+        'otherPartyProfile': otherPartyProfile,
+      },
+    );
   }
 
   Future<void> openConversation(String otherUserId) async {

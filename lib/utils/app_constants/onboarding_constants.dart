@@ -1,4 +1,3 @@
-// constants/onboarding_constants.dart
 import 'package:flutter/material.dart';
 
 import 'colors_constant.dart';

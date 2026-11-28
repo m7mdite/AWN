@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+
 import 'dart:io';
+
 import '../../models/conversations_models/conversation_model.dart';
 import '../../models/conversations_models/message_model.dart';
 import '../../services/remote/api_result.dart';
@@ -64,7 +66,7 @@ class ChatController extends GetxController {
 
     final isForThisConversation =
         (senderId != null && senderId == otherPartyProfile.userId) ||
-            (msgConversationId != null && msgConversationId == conversationId);
+        (msgConversationId != null && msgConversationId == conversationId);
 
     if (isForThisConversation) {
       fetchMessages(otherPartyProfile.userId!);
@@ -81,18 +83,19 @@ class ChatController extends GetxController {
   }
 
   Future<void> pickAndSendImage() async {
-    final pickedFile =
-        await ImagePicker().pickImage(source: ImageSource.gallery);
+    final pickedFile = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+    );
     if (pickedFile == null) return;
 
     statusRequest = StatusRequest.loading;
-    final result =
-        await _chatRemote.sendFileMessage(conversationId, File(pickedFile.path));
+    final result = await _chatRemote.sendFileMessage(
+      conversationId,
+      File(pickedFile.path),
+    );
     _handleSendResult(result);
   }
 
-  /// معالجة مشتركة لنتيجة إرسال نص أو صورة.
-  /// عند فشل إرسال نص نعيده لحقل الكتابة حتى لا يضيع ما كتبه المستخدم.
   void _handleSendResult(ApiResult result, {String? failedText}) {
     switch (result) {
       case ApiSuccess(data: final body):

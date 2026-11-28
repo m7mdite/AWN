@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../controllers/auth_controllers/auth_controller.dart';
 import '../../utils/app_constants/app_theme_constants.dart';
 import '../../utils/app_constants/colors_constant.dart';
-import '../../utils/app_constants/app_images_constant.dart'; 
+import '../../utils/app_constants/app_images_constant.dart';
 import 'login_form.dart';
 import 'register_form.dart';
 
@@ -23,7 +24,7 @@ class AuthScreen extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(AppImages.authBackground), // ✅ ثيم-أوير بدل "images/images_asnan/asnan6.jpeg"
+            image: AssetImage(AppImages.authBackground),
             fit: BoxFit.cover,
           ),
         ),
@@ -33,18 +34,17 @@ class AuthScreen extends StatelessWidget {
               // === الشعار والنص العلوي ===
               Container(
                 margin: const EdgeInsets.only(top: 20),
-                child: const Column(
-                  children: [
-                    SizedBox(height: 4),
-                  ],
-                ),
+                child: const Column(children: [SizedBox(height: 4)]),
               ),
               // === أزرار التبويب ===
               Container(
-                margin: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+                margin: const EdgeInsets.symmetric(
+                  horizontal: 32,
+                  vertical: 12,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.white24,
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: AppThemeConstants.borderRadius,
                 ),
                 child: Obx(
                   () => Row(
@@ -63,7 +63,7 @@ class AuthScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              // === PageView مع أنيميشن ===
+              // === PageView  ===
               Expanded(
                 child: PageView(
                   controller: controller.pageController,
@@ -71,10 +71,7 @@ class AuthScreen extends StatelessWidget {
                     controller.togglePage(index);
                   },
                   physics: const BouncingScrollPhysics(),
-                  children: const [
-                    LoginForm(),
-                    RegisterForm(),
-                  ],
+                  children: const [LoginForm(), RegisterForm()],
                 ),
               ),
               // === زر تسجيل كضيف ===
@@ -102,14 +99,14 @@ class AuthScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
             color: isActive ? AppColors.white : AppColors.transparent,
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: AppThemeConstants.borderRadius,
             boxShadow: isActive
                 ? [
                     BoxShadow(
                       color: AppColors.black12,
                       blurRadius: 8,
                       offset: const Offset(0, 2),
-                    )
+                    ),
                   ]
                 : null,
           ),
@@ -140,10 +137,7 @@ class AuthScreen extends StatelessWidget {
           end: Alignment.centerRight,
         ),
         borderRadius: AppThemeConstants.borderRadius,
-        border: Border.all(
-          color: AppColors.white54,
-          width: 1.5,
-        ),
+        border: Border.all(color: AppColors.white54, width: 1.5),
         boxShadow: [
           BoxShadow(
             color: AppColors.white24,
@@ -162,11 +156,7 @@ class AuthScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.person_outline,
-              color: AppColors.white70,
-              size: 22,
-            ),
+            Icon(Icons.person_outline, color: AppColors.white70, size: 22),
             SizedBox(width: 10),
             Text(
               "الدخول كضيف",
@@ -177,11 +167,7 @@ class AuthScreen extends StatelessWidget {
               ),
             ),
             SizedBox(width: 6),
-            Icon(
-              Icons.arrow_forward_ios,
-              color: AppColors.white54,
-              size: 14,
-            ),
+            Icon(Icons.arrow_forward_ios, color: AppColors.white54, size: 14),
           ],
         ),
       ),

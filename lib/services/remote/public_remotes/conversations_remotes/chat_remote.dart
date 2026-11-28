@@ -6,7 +6,6 @@ import '../../crud.dart';
 class ChatRemote {
   final Crud _crud = Get.find<Crud>();
 
-  /// جلب رسائل محادثة مع مستخدم آخر.
   Future<ApiResult> getConversationMessages(String otherUserId) =>
       _crud.getData('${ApiLink.conversations}/$otherUserId');
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../app_route.dart';
 import '../../models/student_models/accept_request_model.dart';
 import '../../services/remote/api_result.dart';
@@ -10,7 +11,6 @@ import '../../views/widgets/requests/student_dunning_request.dart';
 
 import '../../models/requests_models/treatment_request_model.dart';
 import '../../utils/app_constants/status_request.dart';
-import '../../utils/app_constants/tooth_constants.dart';
 
 abstract class StudentRequestsController extends GetxController {
   void showRequest(TreatmentRequestModel requestModel);
@@ -29,11 +29,10 @@ class StudentRequestsControllerImp extends StudentRequestsController {
   List pendingRequests = <TreatmentRequestModel>[];
   List processingRequests = <TreatmentRequestModel>[];
   late StatusRequest statusRequest;
-  List<String> listFilterExpanded = ToothConstants.sortBy;
   RequestRemote requestRemote = RequestRemote();
   List overseersCourse = [];
   String selectOverseer = "";
-  AcceptRequestModel acceptRequestModel = AcceptRequestModel();
+  AcceptRequestModel acceptRequestModel = AcceptRequestModel(); 
 
   @override
   void onInit() {
@@ -41,7 +40,6 @@ class StudentRequestsControllerImp extends StudentRequestsController {
     super.onInit();
   }
 
-  /// تحميل قائمة طلبات عامة: يعرض خطأ واحد مفهوم عند الفشل ويرجع القائمة أو null.
   Future<List?> _loadList(Future<ApiResult> Function() fetch) async {
     statusRequest = StatusRequest.loading;
     update();
@@ -115,26 +113,32 @@ class StudentRequestsControllerImp extends StudentRequestsController {
   // ===== جلب البيانات حسب الصفحة =====
   List getCurrentPageData() {
     if (currentPageIndex.value == 0) {
-      return processingRequests; // قيد المعالجة
+      return processingRequests;
     } else {
-      return completedRequests; // مكتملة
+      return completedRequests;
     }
   }
 
   /// تعيين مشرف للطلب.
   Future<void> dunningOverseerRequest(
-      AcceptRequestModel data, String idR, String idO) async {
+    AcceptRequestModel data,
+    String idR,
+    String idO,
+  ) async {
     statusRequest = StatusRequest.loading;
     update();
     try {
-      final result =
-          await requestRemote.dunningOverseerData(data.toJson(), idR, idO);
+      final result = await requestRemote.dunningOverseerData(
+        data.toJson(),
+        idR,
+        idO,
+      );
       switch (result) {
-                case ApiSuccess(data: final body):
+        case ApiSuccess(data: final body):
           statusRequest = StatusRequest.success;
           Get.snackbar('تم', "${body['message']}");
-          await getProcessingRequest(); // القائمة اللي بتعرض المشرف
-                   Get.close(1);
+          await getProcessingRequest();
+          Get.close(1);
 
         case ApiFailure(:final status, :final message):
           statusRequest = status;
@@ -164,21 +168,25 @@ class StudentRequestsControllerImp extends StudentRequestsController {
               body: "تعيين مشرف",
               onTap: () {
                 if (overseersCourse.isEmpty) {
-                  Get.snackbar("لا يوجد مشرفين لهذا المقرر",
-                      "يرجى التواصل مع الإدارة لتعيين مشرف لهذا المقرر");
+                  Get.snackbar(
+                    "لا يوجد مشرفين لهذا المقرر",
+                    "يرجى التواصل مع الإدارة لتعيين مشرف لهذا المقرر",
+                  );
                   return;
                 }
                 Get.dialog(
                   StudentSelectOverseer(
                     onTapSubmit: () {
-                      // dunningOverseerRequest تعيد تحميل القائمة بنفسها عند النجاح
-                      dunningOverseerRequest(acceptRequestModel,
-                          requestModel.sId ?? "", selectOverseer);
+                      dunningOverseerRequest(
+                        acceptRequestModel,
+                        requestModel.sId ?? "",
+                        selectOverseer,
+                      );
                     },
                   ),
                 );
               },
-            )
+            ),
         ],
       ),
     );

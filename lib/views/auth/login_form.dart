@@ -52,7 +52,6 @@ class LoginForm extends StatelessWidget {
                 AnimatedContainer(
                   padding: EdgeInsets.all(10),
                   duration: const Duration(milliseconds: 300),
-                  // width: double.infinity,
                   width: 120,
                   height: 40,
                   decoration: BoxDecoration(
@@ -62,12 +61,7 @@ class LoginForm extends StatelessWidget {
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
                     ),
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.elliptical(100, 10),
-                      bottomLeft: Radius.elliptical(10, 100),
-                      topRight: Radius.elliptical(10, 100),
-                      bottomRight: Radius.elliptical(100, 10),
-                    ),
+                    borderRadius: AppThemeConstants.borderRadius,
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.primary300.withValues(alpha: 0.4),
@@ -78,12 +72,7 @@ class LoginForm extends StatelessWidget {
                   ),
                   child: InkWell(
                     onTap: () => controller.login(),
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.elliptical(100, 10),
-                      bottomLeft: Radius.elliptical(10, 100),
-                      topRight: Radius.elliptical(10, 100),
-                      bottomRight: Radius.elliptical(100, 10),
-                    ),
+                    borderRadius: AppThemeConstants.borderRadius,
                     child: const Center(
                       child: Text(
                         "تسجيل الدخول",

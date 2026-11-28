@@ -6,6 +6,7 @@ import '../../../controllers/theme_controller.dart';
 import '../../../models/conversations_models/conversation_model.dart';
 import '../../../models/conversations_models/message_model.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_icon_app_bar.dart';
@@ -97,13 +98,13 @@ class ChatScreen extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 20, vertical: 10),
                           decoration: BoxDecoration(
-                            color: AppColors.surface, // ✅
-                            borderRadius: BorderRadius.circular(20),
+                            color: AppColors.surface, 
+                            borderRadius: AppThemeConstants.borderRadius,
                           ),
                           child: Text(
                             'لا توجد رسائل بعد، ابدأ المحادثة',
                             style:
-                                TextStyle(color: AppColors.textSecondary), // ✅
+                                TextStyle(color: AppColors.textSecondary),
                           ),
                         ),
                       );

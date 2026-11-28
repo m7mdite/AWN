@@ -1,33 +1,4 @@
 class ToothConstants {
-  // static const  List<String> caseTypeAr = [
-  //   "حشوة ضوئية",
-  //   "سحب عصب",
-  //   "تلبيسة",
-  //   "جسر أمامي",
-  //   "جسر خلفي",
-  //   "بدلة جزئية",
-  //   "بدلة كاملة",
-  //   "أطفال",
-  //   "قلع",
-  //   "معالجة لثوية",
-  //   "أخرى",
-  // ];
-
-
-
-
-  // 
-  // static const List<String> filterRequest=[
-  //   "الكل",
-  //   "نوع الحالة",
-  //   "شدة الالم",
-  //   "نوع السن",
-  // ];
-
-
-
-
-  // مواقع الاسنان واسمائها
   static const Map<String, String> toothLocationMap = {
     "11": "ثنية علوية يمين",
     "12": "رباعية علوية يمين",
@@ -82,10 +53,4 @@ class ToothConstants {
     "84": "",
     "85": "",
   };
-  static List<String> toothLocationList=ToothConstants.toothLocationMap.keys.toList(); 
-  static const sortBy=['الأقدم أولاً','الأحدث أولاً'];
-  static const painSeverity=['الأقل أولاً','الأشد أولاً'];
-  static List<String> painSeverityList = ["0", "1", "2", "3", "4", "5"];
-
-
 }

@@ -5,6 +5,7 @@ import '../../../controllers/public_controllers/appointment_controller.dart';
 import '../../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../../models/requests_models/appointment_model.dart';
 import '../../../models/requests_models/treatment_request_model.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../../utils/date_format_ar.dart';
 
@@ -111,7 +112,7 @@ class _AppointmentSectionState extends State<AppointmentSection> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.cardColor,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius:AppThemeConstants.borderRadius,
         border: Border.all(color: AppColors.borderColor),
       ),
       child: Column(
@@ -199,7 +200,7 @@ class _AppointmentSectionState extends State<AppointmentSection> {
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: AppColors.primary.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppThemeConstants.borderRadius,
         border: Border.all(color: AppColors.primary.withValues(alpha: 0.4)),
       ),
       child: Row(
@@ -245,7 +246,7 @@ class _AppointmentSectionState extends State<AppointmentSection> {
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: AppColors.warning.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: AppThemeConstants.borderRadius,
         border: Border.all(color: AppColors.warning),
       ),
       child: Column(
@@ -312,7 +313,7 @@ class _AppointmentSectionState extends State<AppointmentSection> {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: AppColors.warning.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: AppThemeConstants.borderRadius,
         border: Border.all(color: AppColors.warning),
       ),
       child: Row(

@@ -7,6 +7,7 @@ import '../../../controllers/public_controllers/unified_setting_controller.dart'
 import '../../../models/requests_models/case_photos_model.dart';
 import '../../../models/requests_models/treatment_request_model.dart';
 import '../../../services/functions/show_image_preview.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 
 /// قسم "صور الحالة" (قبل / بعد المعالجة) داخل تفاصيل الطلب.
@@ -72,7 +73,7 @@ class _CasePhotosSectionState extends State<CasePhotosSection> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.cardColor,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AppThemeConstants.borderRadius,
         border: Border.all(color: AppColors.borderColor),
       ),
       child: Column(
@@ -133,7 +134,7 @@ class _CasePhotosSectionState extends State<CasePhotosSection> {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: AppColors.warning.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: AppThemeConstants.borderRadius,
         border: Border.all(color: AppColors.warning),
       ),
       child: Row(
@@ -169,7 +170,7 @@ class _CasePhotosSectionState extends State<CasePhotosSection> {
         AspectRatio(
           aspectRatio: 1,
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: AppThemeConstants.borderRadius,
             child: photo == null
                 ? _emptyBox('لا توجد صورة')
                 : GestureDetector(

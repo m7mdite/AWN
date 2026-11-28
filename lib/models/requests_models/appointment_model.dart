@@ -1,6 +1,5 @@
 import '../../utils/date_format_ar.dart';
 
-/// اقتراح تغيير موعد (من الطالب) بانتظار موافقة المريض.
 class PendingChange {
   final DateTime? date;
   final String? reason;
@@ -15,12 +14,11 @@ class PendingChange {
   }
 }
 
-/// موعد الحالة كما يحدده الطالب.
 class AppointmentInfo {
-  final DateTime? date; // الموعد الحالي (بتوقيت الجهاز)
+  final DateTime? date;
   final String? note;
-  final String? kind; // initial | review | changed
-  final bool needsNext; // بعد تقييم مرحلي: الطالب لم يحدد موعد المراجعة بعد
+  final String? kind;
+  final bool needsNext;
   final PendingChange? pendingChange;
 
   const AppointmentInfo({

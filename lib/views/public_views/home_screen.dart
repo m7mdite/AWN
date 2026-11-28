@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 import '../../app_route.dart';
-import '../../controllers/home_dashboard_controller.dart';
+import '../../controllers/home_controller.dart';
 import '../../controllers/patient_controller/main_patient_controller.dart';
 import '../../controllers/patient_controller/patient_request_controller.dart';
 import '../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../controllers/student_controllers/main_student_controller.dart';
-import '../../models/dashboard_model.dart';
+import '../../models/home_model.dart';
 import '../../services/local_storge/local_user_storage.dart';
 import '../../utils/app_constants/app_images_constant.dart';
 import '../../utils/app_constants/app_theme_constants.dart';
@@ -254,7 +254,7 @@ class HomeScreen extends StatelessWidget {
                           horizontal: 10, vertical: 3),
                       decoration: BoxDecoration(
                         color: AppColors.white24,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: AppThemeConstants.borderRadius,
                       ),
                       child: Text(
                         'الإجمالي: ${stats.total ?? 0}',
@@ -463,10 +463,7 @@ class HomeScreen extends StatelessWidget {
                               child: Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: const BoxDecoration(
-                                  borderRadius: BorderRadius.only(
-                                    bottomLeft: Radius.elliptical(80, 10),
-                                    bottomRight: Radius.elliptical(80, 10),
-                                  ),
+                                  borderRadius: AppThemeConstants.borderRadius,
                                   gradient: LinearGradient(
                                     begin: Alignment.bottomCenter,
                                     end: Alignment.topCenter,
@@ -505,7 +502,7 @@ class HomeScreen extends StatelessWidget {
                           color: controller.currentAdvIndex.value == i
                               ? AppColors.primary
                               : AppColors.grey300,
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: AppThemeConstants.borderRadius,
                         ),
                       ));
                 }),
@@ -651,12 +648,7 @@ class HomeScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.cardColor
                             .withValues(alpha: 0.95), // ✅ بدل white
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.elliptical(80, 10),
-                          bottomLeft: Radius.elliptical(10, 80),
-                          topRight: Radius.elliptical(10, 80),
-                          bottomRight: Radius.elliptical(80, 10),
-                        ),
+                        borderRadius: AppThemeConstants.borderRadius,
                         border: Border.all(color: AppColors.primary, width: 1),
                         boxShadow: [
                           BoxShadow(
@@ -701,7 +693,7 @@ class HomeScreen extends StatelessWidget {
                           const SizedBox(height: 6),
                           if (firstImageUrl != null) ...[
                             ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: AppThemeConstants.borderRadius,
                               child: Image.network(
                                 firstImageUrl,
                                 height: 120,

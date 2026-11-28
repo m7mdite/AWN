@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
+
 import '../../../app_route.dart';
 import '../../../controllers/post_controllers/post_controller.dart';
 import '../../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../../controllers/theme_controller.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_photo_app_bar.dart';
@@ -74,19 +76,18 @@ class _FeedScreenState extends State<FeedScreen> {
           ),
           body: Container(
             decoration: BoxDecoration(
-                image: DecorationImage(
-                    image: AssetImage(
-                      AppImages.authBackground,
-                    ),
-                    fit: BoxFit.cover,
-                    colorFilter: ColorFilter.linearToSrgbGamma())),
+              image: DecorationImage(
+                image: AssetImage(AppImages.authBackground),
+                fit: BoxFit.cover,
+                colorFilter: ColorFilter.linearToSrgbGamma(),
+              ),
+            ),
             child: Column(
               children: [
                 const SizedBox(height: 30),
                 Row(
                   children: [
                     const PendingPostsButton(),
-
                     Expanded(
                       child: AnimationConfiguration.staggeredList(
                         position: 10,
@@ -96,26 +97,21 @@ class _FeedScreenState extends State<FeedScreen> {
                             onTap: () => Get.to(() => CreatePostScreen()),
                             child: Container(
                               height: 50,
-                              margin:
-                                  const EdgeInsets.symmetric(horizontal: 20),
+                              margin: const EdgeInsets.symmetric(
+                                horizontal: 20,
+                              ),
                               decoration: BoxDecoration(
                                 // ✅ خلفية الثيم بدل الصورة الثابتة
                                 image: DecorationImage(
                                   image: AssetImage(AppImages.authBackground),
                                   fit: BoxFit.cover,
-                                  // colorFilter: ColorFilter.linearToSrgbGamma(),
                                 ),
-                                borderRadius: const BorderRadius.only(
-                                  topLeft: Radius.elliptical(100, 10),
-                                  bottomLeft: Radius.elliptical(10, 100),
-                                  topRight: Radius.elliptical(10, 100),
-                                  bottomRight: Radius.elliptical(100, 10),
-                                ),
+                                borderRadius: AppThemeConstants.borderRadius,
                                 border: Border(
-                                  right:
-                                      BorderSide(color: AppColors.primary), // ✅
-                                  bottom:
-                                      BorderSide(color: AppColors.primary), // ✅
+                                  right: BorderSide(color: AppColors.primary),
+                                  bottom: BorderSide(
+                                    color: AppColors.primary,
+                                  ), // ✅
                                 ),
                               ),
                               child: Center(
@@ -129,7 +125,7 @@ class _FeedScreenState extends State<FeedScreen> {
                                       Shadow(
                                         color: AppColors.black,
                                         blurRadius: 4,
-                                      )
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -181,14 +177,20 @@ class _FeedScreenState extends State<FeedScreen> {
                                       ? FontWeight.bold
                                       : FontWeight.normal,
                                 ),
-                                shape: StadiumBorder(
+                                shape: ContinuousRectangleBorder(
+                                  borderRadius: AppThemeConstants.borderRadius,
                                   side: BorderSide(
-                                    color: isSelected
-                                        ? AppColors.primary
-                                        : AppColors.borderColor, // ✅
-                                    width: 1.5,
-                                  ),
+                                    color: isSelected? AppColors.primary:AppColors.borderColor
+                                  )
                                 ),
+                                // shape: StadiumBorder(
+                                //   side: BorderSide(
+                                //     color: isSelected
+                                //         ? AppColors.primary
+                                //         : AppColors.borderColor, // ✅
+                                //     width: 1.5,
+                                //   ),
+                                // ),
                               );
                             },
                           );
@@ -224,7 +226,8 @@ class _FeedScreenState extends State<FeedScreen> {
                             child: Text(
                               'لسا ما نشرت أي منشور حتى الآن',
                               style: TextStyle(
-                                  color: AppColors.textSecondary), // ✅
+                                color: AppColors.textSecondary,
+                              ), // ✅
                             ),
                           );
                         }
@@ -246,10 +249,12 @@ class _FeedScreenState extends State<FeedScreen> {
                                     onDislike: () =>
                                         controller.dislikePost(post.sId!),
                                     onComment: () => Get.toNamed(
-                                        AppRroute.postDetail,
-                                        arguments: post.sId),
+                                      AppRroute.postDetail,
+                                      arguments: post.sId,
+                                    ),
                                     onEdit: () => Get.to(
-                                        () => EditPostScreen(post: post)),
+                                      () => EditPostScreen(post: post),
+                                    ),
                                     onDelete: () =>
                                         controller.deletePost(post.sId!),
                                   ),
@@ -272,15 +277,17 @@ class _FeedScreenState extends State<FeedScreen> {
                         return Center(
                           child: Text(
                             'لا توجد بوستات بعد، كن أول من ينشر!',
-                            style:
-                                TextStyle(color: AppColors.textSecondary), // ✅
+                            style: TextStyle(
+                              color: AppColors.textSecondary,
+                            ), // ✅
                           ),
                         );
                       }
                       return ListView.builder(
                         controller: _scrollController,
                         padding: const EdgeInsets.only(bottom: 16),
-                        itemCount: controller.posts.length +
+                        itemCount:
+                            controller.posts.length +
                             (controller.hasMore.value ? 1 : 0),
                         itemBuilder: (context, index) {
                           if (index == controller.posts.length) {
@@ -306,8 +313,9 @@ class _FeedScreenState extends State<FeedScreen> {
                                   onDislike: () =>
                                       controller.dislikePost(post.sId!),
                                   onComment: () => Get.toNamed(
-                                      AppRroute.postDetail,
-                                      arguments: post.sId),
+                                    AppRroute.postDetail,
+                                    arguments: post.sId,
+                                  ),
                                   onEdit: () =>
                                       Get.to(() => EditPostScreen(post: post)),
                                   onDelete: () =>

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+
 class DefaultNoData extends StatelessWidget {
   final String title;
   final String? subtitle;
@@ -88,9 +89,9 @@ class DefaultNoData extends StatelessWidget {
                     horizontal: 20,
                     vertical: 12,
                   ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                  // shape: RoundedRectangleBorder(
+                  //   borderRadius: AppThemeConstants.borderRadius,
+                  // ),
                   elevation: 0,
                 ),
               ),

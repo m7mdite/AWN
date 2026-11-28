@@ -40,22 +40,15 @@ class PatientRequestControllerImp extends PatientRequestController {
   final RxBool isLoading = false.obs;
   late StatusRequest statusRequest;
   final RequestRemote _requestRemote = RequestRemote();
-  // final localStorage = Get.find<LocalUserStorage>();
   late TreatmentRequestModel selectedRequest;
   List<TreatmentRequestModel> requestListPending = <TreatmentRequestModel>[];
   List<TreatmentRequestModel> requestListProcessing = <TreatmentRequestModel>[];
   List<TreatmentRequestModel> requestListCompleted = <TreatmentRequestModel>[];
   List<TreatmentRequestModel> requestListRejected = <TreatmentRequestModel>[];
   List<List> requestList = [];
-
-  // List<TreatmentRequestModel> currentListRequest = <TreatmentRequestModel>[];
-  // List typeStatus = ['pending', 'processing', 'done', 'rejected'];
-
   late PageController pageController;
   int currentPageFilter = 0;
-  // RequestRemote requestRemote = RequestRemote(Get.find());
   RxList<Map<String, String>> treatments = <Map<String, String>>[].obs;
-  // RxList<TreatmentModel> treatments = <TreatmentModel>[].obs;
 
   @override
   void onInit() {
@@ -109,7 +102,6 @@ class PatientRequestControllerImp extends PatientRequestController {
   @override
   sendRequest() async {
     if (!fillRequestController.validateForm()) return;
-    // نغلق الحوار ونحدّث القوائم فقط بعد نجاح الإرسال فعليًا
     final ok = await fillRequestController.sendRequest();
     if (ok) {
       refreshData();
@@ -239,11 +231,7 @@ class PatientRequestControllerImp extends PatientRequestController {
             color: const Color.fromARGB(40, 255, 255, 255),
             borderRadius: AppThemeConstants.borderRadius,
           ),
-          // child:
-          //  DialogSubmitRequest(
-          //   // onTapSubmit: () => cntr.updateRequest(r.id!),
-          //   // onTapCancel: cntr.cancelRequest,
-          // ),
+          
         ),
       ),
     );
@@ -277,7 +265,6 @@ class PatientRequestControllerImp extends PatientRequestController {
 
   @override
   List getListRequest() {
-    print("++$treatments");
     if (currentPageFilter == 0) {
       return requestListPending;
     } else if (currentPageFilter == 1) {
@@ -299,9 +286,6 @@ class PatientRequestControllerImp extends PatientRequestController {
   }
 
   DateTime? _lastLoadErrorAt;
-
-  /// تحميل قائمة طلبات وتعبئتها في مكانها (نفس كائن القائمة)،
-  /// حتى تبقى requestList وأي واجهة تحتفظ بالمرجع محدّثة.
   Future<void> _loadRequests(
     Future<ApiResult> Function() fetch,
     List<TreatmentRequestModel> target,
@@ -331,7 +315,6 @@ class PatientRequestControllerImp extends PatientRequestController {
     update();
   }
 
-  // أربعة طلبات تعمل معًا؛ نعرض رسالة خطأ واحدة فقط بدل أربع
   void _showLoadError(String? message) {
     final now = DateTime.now();
     if (_lastLoadErrorAt != null &&

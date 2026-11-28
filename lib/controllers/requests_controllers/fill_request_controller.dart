@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../services/remote/api_result.dart';
 import '../../views/widgets/botton_controller.dart';
 import '../../views/widgets/dialog/case_type_prediction_dialog.dart';
@@ -17,9 +18,9 @@ import '../../utils/app_constants/status_request.dart';
 import '../../views/request_views/modified_request.dart';
 
 abstract class FillRequestController extends GetxController {
- void canselSendRequest();
- dynamic sendRequest();
- void updateRequest(String id);
+  void canselSendRequest();
+  dynamic sendRequest();
+  void updateRequest(String id);
 }
 
 class FillRequestControllerImp extends FillRequestController {
@@ -27,7 +28,7 @@ class FillRequestControllerImp extends FillRequestController {
   bool medicines = false;
   bool? previousTreatment;
   RxInt selectedPainSeverity = 0.obs;
-final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
+  final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
   File? image;
 
   Widget? bottomNavigationBar;
@@ -36,10 +37,10 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
   late StatusRequest statusRequest;
   final RequestRemote requestData = RequestRemote();
 
-  // ===== حالة التنبؤ بإمكانية العلاج (اختياري) =====
+  // ===== حالة التنبؤ بإمكانية العلاج  =====
   final RxBool isPredicting = false.obs;
 
-  // ===== حالة التنبؤ بنوع المعالجة (اختياري) =====
+  // ===== حالة التنبؤ بنوع المعالجة  =====
   final RxBool isPredictingCaseType = false.obs;
 
   // ===== عرض الديالوج =====
@@ -87,14 +88,11 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
               ),
             ],
           );
-    await Get.dialog(
-      ModifiedRequest(),
-    );
+    await Get.dialog(ModifiedRequest());
   }
 
-  // داخل FillRequestControllerImp
   RxInt currentStep = 0.obs;
-  int totalSteps = 12; // حسب عدد العناصر الرئيسية
+  int totalSteps = 12;
 
   void goToNextStep() {
     if (currentStep.value < totalSteps) {
@@ -123,7 +121,6 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
   }
 
   // ===== إرسال الطلب =====
-  /// يرجع true عند نجاح الإرسال، وfalse عند الفشل أو فشل التحقق.
   @override
   Future<bool> sendRequest() async {
     if (!validateForm()) {
@@ -133,7 +130,8 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
     statusRequest = StatusRequest.loading;
 
     try {
-      formData['allow_portfolio'] = treatmentRequestModel.requestion?.allowPortfolio ?? false;
+      formData['allow_portfolio'] =
+          treatmentRequestModel.requestion?.allowPortfolio ?? false;
       final result = await requestData.sendRequestData(formData, image);
       switch (result) {
         case ApiSuccess():
@@ -144,7 +142,9 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
         case ApiFailure(:final status, :final message):
           statusRequest = status;
           _showError(
-              'خطأ', message ?? 'فشل في إرسال الطلب. الرجاء المحاولة مرة أخرى');
+            'خطأ',
+            message ?? 'فشل في إرسال الطلب. الرجاء المحاولة مرة أخرى',
+          );
           return false;
       }
     } catch (_) {
@@ -154,10 +154,6 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
     }
   }
 
-  /// ===== التنبؤ بإمكانية علاج الحالة (اختياري تماماً) =====
-  /// المريض حر يستخدمه أو يتجاهله. نفس شروط التحقق تبع إرسال الطلب
-  /// (validateForm) لازم تنجح أول، لأن نموذج الـ ML مدرّب على نفس
-  /// الحقول المطلوبة بالضبط ومحتاج بيانات كاملة عشان يعطي نتيجة موثوقة.
   Future<void> predictTreatment() async {
     if (!validateForm()) {
       return;
@@ -170,33 +166,35 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
       final result = await requestData.predictTreatment(formData);
       switch (result) {
         case ApiSuccess(data: final body) when body['data'] != null:
-          Get.dialog(PredictionResultDialog(
-            result: PredictionResult.fromJson(
-              Map<String, dynamic>.from(body['data']),
+          Get.dialog(
+            PredictionResultDialog(
+              result: PredictionResult.fromJson(
+                Map<String, dynamic>.from(body['data']),
+              ),
             ),
-          ));
+          );
         case ApiSuccess():
-          _showError('تعذر التنبؤ',
-              'حدث خطأ أثناء محاولة التنبؤ بإمكانية العلاج، حاول مرة أخرى');
+          _showError(
+            'تعذر التنبؤ',
+            'حدث خطأ أثناء محاولة التنبؤ بإمكانية العلاج، حاول مرة أخرى',
+          );
         case ApiFailure(:final message):
           _showError(
-              'تعذر التنبؤ',
-              message ??
-                  'حدث خطأ أثناء محاولة التنبؤ بإمكانية العلاج، حاول مرة أخرى');
+            'تعذر التنبؤ',
+            message ??
+                'حدث خطأ أثناء محاولة التنبؤ بإمكانية العلاج، حاول مرة أخرى',
+          );
       }
     } catch (_) {
-      _showError('تعذر التنبؤ',
-          'حدث خطأ أثناء محاولة التنبؤ بإمكانية العلاج، حاول مرة أخرى');
+      _showError(
+        'تعذر التنبؤ',
+        'حدث خطأ أثناء محاولة التنبؤ بإمكانية العلاج، حاول مرة أخرى',
+      );
     } finally {
       isPredicting.value = false;
     }
   }
 
-  /// ✅ تحقق مخصص للتنبؤ بنوع المعالجة — عن قصد مختلف عن validateForm().
-  /// ما بنشترط اختيار نوع المعالجة (caseType) هون، لأن هدف هالزر أصلاً
-  /// هو مساعدة المريض يعرف نوع المعالجة المتوقع *قبل* ما يختاره يدوياً.
-  /// بنتحقق فقط من نفس الحقول اللي الباك نفسه بيرفض الطلب بدونها
-  /// (age, gender, pain_severity, pain_time, tooth_location).
   bool _validateForCaseTypePrediction() {
     final r = treatmentRequestModel.requestion;
     if (r == null) {
@@ -211,9 +209,7 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
       Get.snackbar('تنبيه', 'الرجاء تحديد الجنس أولاً');
       return false;
     }
-    if (r.painSeverity == null ||
-        r.painSeverity! < 1 ||
-        r.painSeverity! > 10) {
+    if (r.painSeverity == null || r.painSeverity! < 1 || r.painSeverity! > 10) {
       Get.snackbar('تنبيه', 'الرجاء تحديد شدة الألم أولاً');
       return false;
     }
@@ -228,7 +224,7 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
     return true;
   }
 
-  /// ===== التنبؤ بنوع المعالجة المتوقع (اختياري تماماً) =====
+  /// ===== التنبؤ بنوع المعالجة المتوقع  =====
   Future<void> predictCaseType() async {
     if (!_validateForCaseTypePrediction()) {
       return;
@@ -247,37 +243,41 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
         'is_pregnant': r.isPregnant ?? false,
         'previous_treatment': r.previousTreatment ?? false,
         'takes_medication': medicines,
-        // ⚠️ الفورم الحالي ما بيجمع نوع الدواء كرقم مصنّف، فبنبعت 0
-        // كافتراضي (نفس الـ fallback يلي الباك نفسه بيعمله).
         'medication_type': 0,
       };
 
       final result = await requestData.predictCaseType(data, image);
       switch (result) {
         case ApiSuccess(data: final body) when body['data'] != null:
-          Get.dialog(CaseTypePredictionDialog(
-            result: CaseTypePredictionResult.fromJson(
-              Map<String, dynamic>.from(body['data']),
+          Get.dialog(
+            CaseTypePredictionDialog(
+              result: CaseTypePredictionResult.fromJson(
+                Map<String, dynamic>.from(body['data']),
+              ),
             ),
-          ));
+          );
         case ApiSuccess():
-          _showError('تعذر التنبؤ',
-              'حدث خطأ أثناء محاولة التنبؤ بنوع المعالجة، حاول مرة أخرى');
+          _showError(
+            'تعذر التنبؤ',
+            'حدث خطأ أثناء محاولة التنبؤ بنوع المعالجة، حاول مرة أخرى',
+          );
         case ApiFailure(:final message):
           _showError(
-              'تعذر التنبؤ',
-              message ??
-                  'حدث خطأ أثناء محاولة التنبؤ بنوع المعالجة، حاول مرة أخرى');
+            'تعذر التنبؤ',
+            message ??
+                'حدث خطأ أثناء محاولة التنبؤ بنوع المعالجة، حاول مرة أخرى',
+          );
       }
     } catch (_) {
-      _showError('تعذر التنبؤ',
-          'حدث خطأ أثناء محاولة التنبؤ بنوع المعالجة، حاول مرة أخرى');
+      _showError(
+        'تعذر التنبؤ',
+        'حدث خطأ أثناء محاولة التنبؤ بنوع المعالجة، حاول مرة أخرى',
+      );
     } finally {
       isPredictingCaseType.value = false;
     }
   }
 
-  // ===== التحقق من صحة النموذج =====
   bool validateForm() {
     final form = formState.currentState;
     if (form == null) {
@@ -285,7 +285,6 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
       return false;
     }
 
-    // ✅ التحقق من اختيار نوع المعالجة
     if (treatmentRequestModel.caseType?.sId == null ||
         treatmentRequestModel.caseType!.sId!.isEmpty) {
       Get.snackbar('تنبيه', 'الرجاء اختيار نوع المعالجة');
@@ -297,7 +296,6 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
       return false;
     }
 
-    // ✅ التحقق من اختيار شدة الألم
     if (treatmentRequestModel.requestion!.painSeverity == null ||
         treatmentRequestModel.requestion!.painSeverity! < 1 ||
         treatmentRequestModel.requestion!.painSeverity! > 10) {
@@ -330,14 +328,18 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
         (treatmentRequestModel.requestion!.medicines == null ||
             treatmentRequestModel.requestion!.medicines!.isEmpty)) {
       Get.snackbar(
-          'تحذير', 'الرجاء إدخال الأدوية أو المكملات التي تتناولها أو إختر لا');
+        'تحذير',
+        'الرجاء إدخال الأدوية أو المكملات التي تتناولها أو إختر لا',
+      );
       return false;
     }
     if (chronicDiseases == true &&
         (treatmentRequestModel.requestion!.chronicDiseases == null ||
             treatmentRequestModel.requestion!.chronicDiseases!.isEmpty)) {
       Get.snackbar(
-          'تحذير', 'الرجاء إدخال الأمراض المزمنة التي تعاني منها أو إختر لا');
+        'تحذير',
+        'الرجاء إدخال الأمراض المزمنة التي تعاني منها أو إختر لا',
+      );
       return false;
     }
 
@@ -399,7 +401,6 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
   }
 
   // ===== تعديل الطلب =====
-  /// يرجع true عند نجاح التعديل، وfalse عند الفشل أو فشل التحقق.
   @override
   Future<bool> updateRequest(String id) async {
     if (!validateForm()) {
@@ -409,7 +410,8 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
     statusRequest = StatusRequest.loading;
 
     try {
-       formData['allow_portfolio'] = treatmentRequestModel.requestion?.allowPortfolio ?? false;
+      formData['allow_portfolio'] =
+          treatmentRequestModel.requestion?.allowPortfolio ?? false;
       final result = await requestData.updateRequestData(formData, image, id);
       switch (result) {
         case ApiSuccess():
@@ -420,7 +422,9 @@ final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
         case ApiFailure(:final status, :final message):
           statusRequest = status;
           _showError(
-              'خطأ', message ?? 'فشل في تعديل الطلب. الرجاء المحاولة مرة أخرى');
+            'خطأ',
+            message ?? 'فشل في تعديل الطلب. الرجاء المحاولة مرة أخرى',
+          );
           return false;
       }
     } catch (_) {

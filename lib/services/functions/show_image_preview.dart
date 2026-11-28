@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../utils/app_constants/app_theme_constants.dart';
 import '../../utils/app_constants/colors_constant.dart';
 
 void showImagePreview(String imageUrl) {
@@ -12,26 +13,15 @@ void showImagePreview(String imageUrl) {
       child: Stack(
         alignment: Alignment.topRight,
         children: [
-          // الصورة القابلة للتكبير داخل الإطار
           Center(
             child: Container(
               padding: const EdgeInsets.all(2),
               decoration: BoxDecoration(
                 border: Border.all(color: AppColors.white, width: 2),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.elliptical(100, 10),
-                  bottomLeft: Radius.elliptical(10, 100),
-                  topRight: Radius.elliptical(10, 100),
-                  bottomRight: Radius.elliptical(100, 10),
-                ),
+                borderRadius: AppThemeConstants.borderRadius,
               ),
               child: ClipRRect(
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.elliptical(100, 10),
-                  bottomLeft: Radius.elliptical(10, 100),
-                  topRight: Radius.elliptical(10, 100),
-                  bottomRight: Radius.elliptical(100, 10),
-                ),
+                borderRadius: AppThemeConstants.borderRadius,
                 child: InteractiveViewer(
                   minScale: 0.8,
                   maxScale: 4.0,
@@ -53,7 +43,6 @@ void showImagePreview(String imageUrl) {
               ),
             ),
           ),
-          // زر الإغلاق
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: CircleAvatar(
@@ -68,6 +57,6 @@ void showImagePreview(String imageUrl) {
       ),
     ),
     barrierDismissible: true,
-    barrierColor: AppColors.background, // خلفية مغبشة
+    barrierColor: AppColors.background,
   );
 }

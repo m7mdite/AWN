@@ -117,12 +117,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                           foregroundColor: AppColors.white,
                           padding: EdgeInsets.symmetric(horizontal: 30, vertical: 12),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.elliptical(1, 10),
-                              topRight: Radius.elliptical(10, 1),
-                              bottomLeft: Radius.elliptical(10, 1),
-                              bottomRight: Radius.elliptical(1, 10),
-                            ),
+                            borderRadius: AppThemeConstants.borderRadius,
                           ),
                         ),
                       ),

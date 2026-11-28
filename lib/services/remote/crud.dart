@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+
 import '../../utils/app_constants/status_request.dart';
 import '../local_storge/local_user_storage.dart';
 import 'api_result.dart';
@@ -12,7 +14,6 @@ export 'api_result.dart';
 class Crud {
   final LocalUserStorage localStorage = Get.find<LocalUserStorage>();
 
-  /// يُستدعى عند وصول 401 (جلسة منتهية أو مبطلة). يُضبط في main.dart.
   static Future<void> Function()? onSessionExpired;
 
   static const Duration _timeout = Duration(seconds: 20);
@@ -22,7 +23,6 @@ class Crud {
   // أدوات داخلية
   // ============================================================
 
-  /// يضيف التوكن دائمًا، ويدمج أي headers إضافية بدل استبدالها.
   Future<Map<String, String>> _headers({
     Map<String, String>? extra,
     bool json = true,
@@ -46,7 +46,6 @@ class Crud {
           ? Map<String, dynamic>.from(decoded)
           : {'data': decoded};
     } catch (_) {
-      // الرد ليس JSON (مثل صفحة 502)
       return ApiFailure(
         StatusRequest.serverFailure,
         message: 'رد غير صالح من الخادم (رمز $code)',
@@ -132,8 +131,6 @@ class Crud {
   // GET
   // ============================================================
   Future<ApiResult> getData(String url, {Map<String, String>? header}) async {
-  print('➡️ GET $url');
-
     final headers = await _headers(extra: header);
     return _send(() => http.get(Uri.parse(url), headers: headers));
   }
@@ -145,16 +142,12 @@ class Crud {
     String url,
     Map data, {
     Map<String, String>? header,
-    Duration? timeout, // اختياري: مثلًا لطلبات الذكاء الاصطناعي البطيئة
-    bool handleUnauthorized = true, // false لمسار الدخول والخروج
+    Duration? timeout,
+    bool handleUnauthorized = true,
   }) async {
     final headers = await _headers(extra: header);
     return _send(
-      () => http.post(
-        Uri.parse(url),
-        headers: headers,
-        body: jsonEncode(data),
-      ),
+      () => http.post(Uri.parse(url), headers: headers, body: jsonEncode(data)),
       timeout: timeout ?? _timeout,
       handleUnauthorized: handleUnauthorized,
     );
@@ -166,11 +159,9 @@ class Crud {
     Map<String, String>? header,
   }) async {
     final headers = await _headers(extra: header);
-    return _send(() => http.post(
-          Uri.parse(url),
-          headers: headers,
-          body: jsonEncode(data),
-        ));
+    return _send(
+      () => http.post(Uri.parse(url), headers: headers, body: jsonEncode(data)),
+    );
   }
 
   // ============================================================
@@ -184,17 +175,12 @@ class Crud {
   }) async {
     final headers = await _headers(extra: header);
     final uri = Uri.parse(id == null || id.isEmpty ? url : '$url/$id');
-    return _send(() => http.put(
-          uri,
-          headers: headers,
-          body: jsonEncode(data),
-        ));
+    return _send(() => http.put(uri, headers: headers, body: jsonEncode(data)));
   }
 
   // ============================================================
   // DELETE
   // ============================================================
-  /// id اختياري: بدونه يُحذف المسار نفسه (مثل DELETE /ai/history).
   Future<ApiResult> deleteData(
     String url,
     String? id, {
@@ -213,14 +199,12 @@ class Crud {
     Map<String, String> data,
     List<String> filePaths,
     String fileField,
-  ) =>
-      _sendMultipart('POST', url, data, filePaths, fileField);
+  ) => _sendMultipart('POST', url, data, filePaths, fileField);
 
   Future<ApiResult> putDataWithFiles(
     String url,
     Map<String, String> data,
     List<String> filePaths,
     String fileField,
-  ) =>
-      _sendMultipart('PUT', url, data, filePaths, fileField);
+  ) => _sendMultipart('PUT', url, data, filePaths, fileField);
 }

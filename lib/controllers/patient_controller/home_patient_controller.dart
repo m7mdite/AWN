@@ -8,13 +8,11 @@ abstract class HomePatientController extends GetxController {
 }
 
 class HomePatientControllerImp extends HomePatientController {
-  
   var currentPage = 0;
   late PageController pageController;
   Timer? _autoScrollTimer;
   @override
   void onInit() {
-    // تهيئة الـ PageControllers مرة واحدة فقط
     pageController = PageController(viewportFraction: 0.8);
 
     _startAutoScroll();
@@ -25,10 +23,9 @@ class HomePatientControllerImp extends HomePatientController {
     _autoScrollTimer?.cancel();
     _autoScrollTimer = Timer.periodic(Duration(seconds: 3), (timer) {
       if (!pageController.hasClients) {
-        return; // التأكد من أن الـ controller مرتبط
+        return;
       }
       if (currentPage < 3) {
-        // 0-3 لأن الفهرس يبدأ من 0
         currentPage++;
       } else {
         currentPage = 0;
@@ -48,11 +45,9 @@ class HomePatientControllerImp extends HomePatientController {
     pageController.dispose();
     super.onClose();
   }
-  
+
   @override
   toAiChatPage() {
-    Get.toNamed("/aiChat", arguments: {
-      "role": "patient"
-    });
+    Get.toNamed("/aiChat", arguments: {"role": "patient"});
   }
 }

@@ -1,10 +1,12 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../controllers/post_controllers/post_controller.dart';
 import '../../../controllers/theme_controller.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 
@@ -51,18 +53,21 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
             title: 'نشر منشور جديد',
             centerTitle: true,
             actions: [
-              Obx(() => TextButton(
-                    onPressed: controller.isCreating.value ? null : submit,
-                    child: const Text('نشر',
-                        style: TextStyle(color: AppColors.white)),
-                  )),
+              Obx(
+                () => TextButton(
+                  onPressed: controller.isCreating.value ? null : submit,
+                  child: const Text(
+                    'نشر',
+                    style: TextStyle(color: AppColors.white),
+                  ),
+                ),
+              ),
             ],
           ),
           body: Obx(
             () => controller.isCreating.value
                 ? Center(
-                    child:
-                        CircularProgressIndicator(color: AppColors.primary),
+                    child: CircularProgressIndicator(color: AppColors.primary),
                   )
                 : SingleChildScrollView(
                     padding: const EdgeInsets.all(16),
@@ -71,20 +76,19 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                         // ===== حقل الكتابة =====
                         Container(
                           decoration: BoxDecoration(
-                            color: AppColors.surface, // ✅
-                            borderRadius: BorderRadius.circular(12),
-                            border:
-                                Border.all(color: AppColors.borderColor), // ✅
+                            color: AppColors.surface,
+                            borderRadius: AppThemeConstants.borderRadius,
+                            border: Border.all(color: AppColors.borderColor),
                           ),
                           child: TextField(
                             controller: contentController,
                             maxLines: 5,
-                            style:
-                                TextStyle(color: AppColors.textPrimary), // ✅
+                            style: TextStyle(color: AppColors.textPrimary),
                             decoration: InputDecoration(
                               hintText: 'اكتب ما تريد مشاركته...',
                               hintStyle: TextStyle(
-                                  color: AppColors.textSecondary), // ✅
+                                color: AppColors.textSecondary,
+                              ),
                               border: InputBorder.none,
                               contentPadding: const EdgeInsets.all(12),
                             ),
@@ -103,11 +107,10 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                                 return Stack(
                                   children: [
                                     Padding(
-                                      padding:
-                                          const EdgeInsets.only(right: 8),
+                                      padding: const EdgeInsets.only(right: 8),
                                       child: ClipRRect(
                                         borderRadius:
-                                            BorderRadius.circular(12),
+                                            AppThemeConstants.borderRadius,
                                         child: Image.file(
                                           File(selectedImages[index].path),
                                           width: 100,
@@ -126,9 +129,11 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                                             color: AppColors.error, // ✅
                                             shape: BoxShape.circle,
                                           ),
-                                          child: const Icon(Icons.close,
-                                              size: 16,
-                                              color: AppColors.white),
+                                          child: const Icon(
+                                            Icons.close,
+                                            size: 16,
+                                            color: AppColors.white,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -144,9 +149,13 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                           onPressed: pickImages,
                           icon: const Icon(Icons.photo_library),
                           label: const Text('إضافة صور'),
+
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.cardColor, // ✅
-                            foregroundColor: AppColors.textPrimary, // ✅
+                            shape: ContinuousRectangleBorder(
+                                borderRadius: AppThemeConstants.borderRadius,
+                            ),
+                            backgroundColor: AppColors.cardColor,
+                            foregroundColor: AppColors.textPrimary,
                             side: BorderSide(color: AppColors.borderColor),
                           ),
                         ),

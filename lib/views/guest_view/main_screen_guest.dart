@@ -35,7 +35,6 @@ class MainScreenGuest extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: controller.bottomNavItems.asMap().entries.map((entry) {
-                // int index = entry.key;
                 Map<String, dynamic> item = entry.value;
                 
                 return BottomNavigationBarIcon(

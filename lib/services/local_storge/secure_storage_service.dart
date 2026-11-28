@@ -1,4 +1,5 @@
 import 'dart:io' show Platform;
+
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -7,7 +8,6 @@ class SecureStorageService {
   static const String _roleKey = 'user_role';
   final FlutterSecureStorage _storage = const FlutterSecureStorage();
 
-  // ✅ دالة للتحقق من المنصة
   bool get shouldUseSecureStorage => !kIsWeb && !Platform.isWindows;
 
   Future<void> saveToken(String token) async {

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../utils/app_constants/app_theme_constants.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../../utils/app_constants/tooth_chart_data.dart';
 
@@ -105,8 +106,9 @@ class _ToothChartState extends State<ToothChart> {
   void _followSelected() {
     final s = (widget.selected ?? '').trim();
     if (s.isEmpty || ToothChartData.of(_set).teeth.containsKey(s)) return;
-    final other =
-        _set == ToothChartSet.adult ? ToothChartSet.child : ToothChartSet.adult;
+    final other = _set == ToothChartSet.adult
+        ? ToothChartSet.child
+        : ToothChartSet.adult;
     if (ToothChartData.of(other).teeth.containsKey(s)) _set = other;
   }
 
@@ -131,11 +133,14 @@ class _ToothChartState extends State<ToothChart> {
   // ---------- الواجهة ----------
 
   Widget _chip(String label, ToothChartSet s) => ChoiceChip(
-        label: Text(label),
-        selected: _set == s,
-        selectedColor: AppColors.primaryAccent,
-        onSelected: (_) => _choose(s),
-      );
+    label: Text(label),
+    selected: _set == s,
+    selectedColor: AppColors.primaryAccent,
+    shape: ContinuousRectangleBorder(
+      borderRadius: AppThemeConstants.borderRadius,
+    ),
+    onSelected: (_) => _choose(s),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -189,7 +194,7 @@ class _ToothChartState extends State<ToothChart> {
                     children: [
                       Positioned.fill(
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(16),
+                          borderRadius: AppThemeConstants.borderRadius,
                           child: Image.asset(data.asset, fit: BoxFit.fill),
                         ),
                       ),
@@ -203,8 +208,10 @@ class _ToothChartState extends State<ToothChart> {
                             child: Container(
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                border:
-                                    Border.all(color: AppColors.white, width: 3),
+                                border: Border.all(
+                                  color: AppColors.white,
+                                  width: 3,
+                                ),
                                 boxShadow: [
                                   BoxShadow(
                                     color: AppColors.primaryAccent,

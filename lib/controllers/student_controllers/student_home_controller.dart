@@ -8,8 +8,6 @@ abstract class StudentHomeController extends GetxController {
 }
 
 class StudentHomeControllerImp extends StudentHomeController {
-
- 
   var currentPage = 0;
   late PageController pageController;
   Timer? _autoScrollTimer;
@@ -25,10 +23,9 @@ class StudentHomeControllerImp extends StudentHomeController {
     _autoScrollTimer?.cancel();
     _autoScrollTimer = Timer.periodic(Duration(seconds: 3), (timer) {
       if (!pageController.hasClients) {
-        return; 
+        return;
       }
       if (currentPage < 3) {
-       
         currentPage++;
       } else {
         currentPage = 0;
@@ -48,10 +45,9 @@ class StudentHomeControllerImp extends StudentHomeController {
     pageController.dispose();
     super.onClose();
   }
-   @override
+
+  @override
   toAiChatPage() {
-    Get.toNamed("/aiChat", arguments: {
-      "role": "student"
-    });
+    Get.toNamed("/aiChat", arguments: {"role": "student"});
   }
 }

@@ -100,7 +100,7 @@ class ModifiedRequest extends StatelessWidget {
                                             5
                                       ? AppColors.warning.shade100
                                       : AppColors.success.shade100,
-                                  borderRadius: BorderRadius.circular(20),
+                                  borderRadius: AppThemeConstants.borderRadius,
                                 ),
                                 child: Text(
                                   'القيمة المختارة: ${controller.selectedPainSeverity.value}',
@@ -193,7 +193,7 @@ class ModifiedRequest extends StatelessWidget {
                                   default:
                                     severityColor = Colors.green.shade400;
                                 }
-                                final scale = isSelected ? 1.5 : 0.85;
+                                final scale = isSelected ? 1.25 : 1.0;
                                 return AnimatedContainer(
                                   duration: const Duration(milliseconds: 300),
                                   curve: Curves.elasticOut,
@@ -789,11 +789,11 @@ class SelectFromItems extends StatelessWidget {
             isExpanded: false,
             icon: FaIcon(FontAwesomeIcons.tooth, color: AppColors.primary),
             menuMaxHeight: Get.height * 0.5,
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: AppThemeConstants.borderRadius,
             decoration: InputDecoration(
               border: OutlineInputBorder(
                 gapPadding: 10,
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: AppThemeConstants.borderRadius,
                 borderSide: BorderSide.none,
               ),
             ),

@@ -26,7 +26,7 @@ class ApiLink {
   static String get getPendingPosts => '$servere/posts/pending';
   static String get comments => '$servere/posts/comments';
   static String get changePassword => '$servere/auth/change-password';
-  static String get dashboard => '$servere/dashboard';
+  static String get home => '$servere/dashboard';
 
   // =========================== student
   static String get acceptRequest => '$servere/request/accept';

@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:mytooth/utils/app_constants/colors_constant.dart';
+
 import '../../server_config.dart';
 import '../../services/notification/websocket_service.dart';
+import '../../utils/app_constants/app_theme_constants.dart';
 
 class ServerSetupScreen extends StatefulWidget {
-  /// الشاشة اللي بينتقل لها بعد الحفظ (أول شاشة بالتطبيق عندك)
   final Widget Function() next;
   const ServerSetupScreen({super.key, required this.next});
 
@@ -27,7 +29,6 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
     super.dispose();
   }
 
-  /// ينظّف المدخل: يشيل http:// والمنفذ والسلاش
   String _cleanHost(String v) {
     var s = v.trim().replaceAll(RegExp(r'^https?://'), '');
     s = s.split('/').first;
@@ -36,7 +37,6 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
 
   Future<bool> _reachable(String host, String port) async {
     try {
-      // أي رد من السيرفر (حتى 404) يعني إنه واصل
       await http
           .get(Uri.parse('http://$host:$port/'))
           .timeout(const Duration(seconds: 4));
@@ -47,7 +47,9 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
   }
 
   Future<void> _connect({required bool useDefault}) async {
-    final host = useDefault ? ServerConfig.defaultHost : _cleanHost(_hostCtrl.text);
+    final host = useDefault
+        ? ServerConfig.defaultHost
+        : _cleanHost(_hostCtrl.text);
     final port = useDefault ? ServerConfig.defaultPort : _portCtrl.text.trim();
 
     if (host.isEmpty || int.tryParse(port) == null) {
@@ -65,17 +67,19 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
     setState(() => _testing = false);
 
     if (!ok) {
-      setState(() => _error =
-          'تعذر الوصول إلى $host:$port\nتأكد أن السيرفر شغال وأن الجهازين على نفس الشبكة');
+      setState(
+        () => _error =
+            'تعذر الوصول إلى $host:$port\nتأكد أن السيرفر شغال وأن الجهازين على نفس الشبكة',
+      );
       return;
     }
 
     await ServerConfig.save(host, port);
-if (Get.isRegistered<WebSocketService>()) {
-  await Get.delete<WebSocketService>(force: true);
-}
-Get.put(WebSocketService(), permanent: true);
-Get.offAll(() => widget.next());
+    if (Get.isRegistered<WebSocketService>()) {
+      await Get.delete<WebSocketService>(force: true);
+    }
+    Get.put(WebSocketService(), permanent: true);
+    Get.offAll(() => widget.next());
   }
 
   @override
@@ -83,6 +87,7 @@ Get.offAll(() => widget.next());
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
+        backgroundColor: AppColors.primary100,
         body: SafeArea(
           child: Center(
             child: SingleChildScrollView(
@@ -91,18 +96,28 @@ Get.offAll(() => widget.next());
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(Icons.dns_rounded, size: 64),
+                  const Icon(Icons.dns_rounded, size: 64, color: Colors.blue),
                   const SizedBox(height: 12),
-                  const Text('الاتصال بالسيرفر',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  const Text(
+                    'الاتصال بالسيرفر',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
                   const SizedBox(height: 24),
 
                   // الخيار الافتراضي
                   ElevatedButton(
-                    onPressed: _testing ? null : () => _connect(useDefault: true),
+                    style: ElevatedButton.styleFrom(
+                      shape: BeveledRectangleBorder(
+                        borderRadius: AppThemeConstants.borderRadius,
+                      ),
+                    ),
+                    onPressed: _testing
+                        ? null
+                        : () => _connect(useDefault: true),
                     child: Text(
-                        'استخدام الافتراضي (${ServerConfig.defaultHost}:${ServerConfig.defaultPort})'),
+                      'استخدام الافتراضي (${ServerConfig.defaultHost}:${ServerConfig.defaultPort})',
+                    ),
                   ),
                   const SizedBox(height: 12),
 
@@ -111,6 +126,11 @@ Get.offAll(() => widget.next());
                     onPressed: _testing
                         ? null
                         : () => setState(() => _manual = !_manual),
+                    style: OutlinedButton.styleFrom(
+                      shape: ContinuousRectangleBorder(
+                        borderRadius: AppThemeConstants.borderRadius,
+                      ),
+                    ),
                     child: const Text('إدخال IP يدوياً'),
                   ),
 
@@ -138,7 +158,9 @@ Get.offAll(() => widget.next());
                     ),
                     const SizedBox(height: 12),
                     ElevatedButton(
-                      onPressed: _testing ? null : () => _connect(useDefault: false),
+                      onPressed: _testing
+                          ? null
+                          : () => _connect(useDefault: false),
                       child: const Text('اتصال'),
                     ),
                   ],
@@ -149,9 +171,11 @@ Get.offAll(() => widget.next());
                   ],
                   if (_error != null) ...[
                     const SizedBox(height: 16),
-                    Text(_error!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.red)),
+                    Text(
+                      _error!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.red),
+                    ),
                   ],
                 ],
               ),

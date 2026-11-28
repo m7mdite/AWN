@@ -6,6 +6,7 @@ import '../../../controllers/public_controllers/unified_setting_controller.dart'
 import '../../../controllers/theme_controller.dart';
 import '../../../models/requests_models/treatment_request_model.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../../utils/app_constants/tooth_chart_data.dart';
 import '../../../utils/app_constants/tooth_constants.dart';
@@ -52,12 +53,7 @@ class RequestCard extends StatelessWidget {
                 colorFilter: ColorFilter.linearToSrgbGamma(),
               ),
               color: AppColors.cardColor, // ✅ بدل white
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.elliptical(100, 10),
-                bottomLeft: Radius.elliptical(10, 100),
-                topRight: Radius.elliptical(10, 100),
-                bottomRight: Radius.elliptical(100, 10),
-              ),
+              borderRadius: AppThemeConstants.borderRadius,
               boxShadow: [
                 BoxShadow(color: genderColor, blurRadius: 20, spreadRadius: 1),
               ],
@@ -236,12 +232,7 @@ class RequestCard extends StatelessWidget {
             offset: const Offset(1, 1),
           ),
         ],
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.elliptical(100, 10),
-          bottomLeft: Radius.elliptical(10, 100),
-          topRight: Radius.elliptical(10, 100),
-          bottomRight: Radius.elliptical(100, 10),
-        ),
+        borderRadius: AppThemeConstants.borderRadius,
       ),
       child: Text(text, style: TextStyle(color: AppColors.textPrimary)), // ✅
     );
@@ -262,12 +253,7 @@ class RequestCard extends StatelessWidget {
             offset: const Offset(1, 1),
           ),
         ],
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.elliptical(100, 10),
-          bottomLeft: Radius.elliptical(10, 100),
-          topRight: Radius.elliptical(10, 100),
-          bottomRight: Radius.elliptical(100, 10),
-        ),
+        borderRadius: AppThemeConstants.borderRadius,
       ),
       child: child,
     );

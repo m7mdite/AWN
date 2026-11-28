@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/student_controllers/student_requests_controller.dart';
+import '../../utils/app_constants/app_theme_constants.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../../utils/app_constants/status_request.dart';
 import '../widgets/custom_app_bar.dart';
@@ -32,7 +33,7 @@ class ShowOwnedStudentRequest extends StatelessWidget {
               margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
                 // color: AppColors.grey.shade200,
-                borderRadius: BorderRadius.circular(30),
+                borderRadius: AppThemeConstants.borderRadius,
               ),
               child: Obx(
                 () => Row(
@@ -149,7 +150,7 @@ class ShowOwnedStudentRequest extends StatelessWidget {
               width: 2,
             )),
             // color: isActive ? AppAppColors.primary700 : AppColors.transparent,
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: AppThemeConstants.borderRadius,
             boxShadow: isActive
                 ? [
                     BoxShadow(

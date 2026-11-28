@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../utils/app_constants/app_theme_constants.dart';
 import '../../utils/app_constants/colors_constant.dart';
 
 Widget buildDeveloperCredit() {
@@ -12,12 +13,7 @@ Widget buildDeveloperCredit() {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: AppColors.surface,
-          borderRadius:BorderRadius.only(
-                      topLeft: Radius.elliptical(100, 10),
-                      bottomLeft: Radius.elliptical(10, 100),
-                      topRight: Radius.elliptical(10, 100),
-                      bottomRight: Radius.elliptical(100, 10),
-                    ),
+          borderRadius:AppThemeConstants.borderRadius,
           border: Border.all(color: AppColors.borderColor, width: 1.5,strokeAlign: 8),
         ),
         child: Row(
@@ -72,13 +68,13 @@ void _showDevCard() {
     AlertDialog(
       backgroundColor: AppColors.surface,
       contentPadding: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(borderRadius: AppThemeConstants.borderRadius),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           // خط علوي
           Container(
-            height: 3,
+            height: 2,
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [AppColors.primary, AppColors.primaryAccent],
@@ -140,13 +136,18 @@ void _showDevCard() {
                 _devRow(Icons.code, 'github.com/m7mdite'),
                 _devRow(Icons.phone_android_rounded,
                     'مطوّر Flutter · خبرة عدة سنوات'),
-                const SizedBox(height: 12),
-                Center(
-                  child: Text('© 2026 — جميع الحقوق محفوظة',
-                      style: TextStyle(
-                          fontSize: 10, color: AppColors.textSecondary)),
-                ),
+                
               ],
+            ),
+          ),
+          Container(
+            height: 2,
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [AppColors.primary, AppColors.primaryAccent],
+              ),
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(16)),
             ),
           ),
         ],

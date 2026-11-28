@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../../controllers/post_controllers/post_controller.dart';
 import '../../../controllers/theme_controller.dart';
 import '../../../models/posts_models/post_model.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 
@@ -94,7 +95,7 @@ class _EditPostScreenState extends State<EditPostScreen> {
                 Container(
                   decoration: BoxDecoration(
                     color: AppColors.surface, // ✅
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: AppThemeConstants.borderRadius,
                     border: Border.all(color: AppColors.borderColor), // ✅
                   ),
                   child: TextField(
@@ -147,7 +148,8 @@ class _EditPostScreenState extends State<EditPostScreen> {
                   icon: const Icon(Icons.add_photo_alternate),
                   label: const Text('إضافة صور'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary, // ✅
+                    shape: ContinuousRectangleBorder(borderRadius: AppThemeConstants.borderRadius),
+                    backgroundColor: AppColors.primary, 
                     foregroundColor: AppColors.white,
                   ),
                 ),
@@ -175,7 +177,7 @@ class _EditPostScreenState extends State<EditPostScreen> {
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius:AppThemeConstants.borderRadius,
                   child: imageBuilder(index),
                 ),
               ),

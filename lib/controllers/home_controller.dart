@@ -1,15 +1,16 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../models/dashboard_model.dart';
+import '../models/home_model.dart';
 import '../services/remote/api_result.dart';
-import '../services/remote/dashboard_remote.dart';
+import '../services/remote/home_remote.dart';
 import '../utils/app_constants/status_request.dart';
 
 class HomeController extends GetxController {
-  final DashboardRemote remote = DashboardRemote(Get.find());
-  Rx<DashboardModel?> dashboard = Rx<DashboardModel?>(null);
+  final HomeRemote remote = HomeRemote(Get.find());
+  Rx<HomeModel?> dashboard = Rx<HomeModel?>(null);
   Rx<StatusRequest> statusRequest = StatusRequest.none.obs;
   RxBool isLoading = false.obs;
 
@@ -31,7 +32,7 @@ class HomeController extends GetxController {
       final result = await remote.getDashboard();
       switch (result) {
         case ApiSuccess(data: final body):
-          dashboard.value = DashboardModel.fromJson(body['data']);
+          dashboard.value = HomeModel.fromJson(body['data']);
           statusRequest.value = StatusRequest.success;
           _startAdvAutoScroll();
         case ApiFailure(:final status, :final message):

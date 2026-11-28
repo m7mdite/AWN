@@ -10,12 +10,9 @@ import '../../services/functions/show_snack.dart';
 import '../../services/remote/crud.dart';
 import '../../utils/app_constants/colors_constant.dart';
 
-/// رفع صور الحالة (قبل / بعد المعالجة) من طرف الطالب.
 class CasePhotosController extends GetxController {
   final Crud _crud = Get.find<Crud>();
 
-  /// يعرض خيارات (كاميرا / معرض) ويرجع الصورة المختارة.
-  /// نضغط الصورة (جودة 80، عرض أقصى 1600) حتى لا نتجاوز حد 5 ميجا بالسيرفر.
   Future<File?> pickImage() async {
     final ImageSource? source = await Get.bottomSheet<ImageSource>(
       Container(
@@ -34,12 +31,21 @@ class CasePhotosController extends GetxController {
             const SizedBox(height: 8),
             ListTile(
               leading: Icon(Icons.camera_alt, color: AppColors.primary),
-              title: Text('الكاميرا', style: TextStyle(color: AppColors.textPrimary)),
+              title: Text(
+                'الكاميرا',
+                style: TextStyle(color: AppColors.textPrimary),
+              ),
               onTap: () => Get.back(result: ImageSource.camera),
             ),
             ListTile(
-              leading: Icon(Icons.photo_library_rounded, color: AppColors.primary),
-              title: Text('المعرض', style: TextStyle(color: AppColors.textPrimary)),
+              leading: Icon(
+                Icons.photo_library_rounded,
+                color: AppColors.primary,
+              ),
+              title: Text(
+                'المعرض',
+                style: TextStyle(color: AppColors.textPrimary),
+              ),
               onTap: () => Get.back(result: ImageSource.gallery),
             ),
           ],
@@ -56,8 +62,6 @@ class CasePhotosController extends GetxController {
     return picked == null ? null : File(picked.path);
   }
 
-  /// يرفع الصورة. [which] = 'before' | 'after'.
-  /// يرجع الصور المحدثة، أو null عند الفشل (مع إظهار رسالة السيرفر).
   Future<CasePhotosUpdate?> upload({
     required String requestId,
     required String which,
@@ -81,7 +85,9 @@ class CasePhotosController extends GetxController {
         if (data is Map) {
           out = CasePhotosUpdate(
             photos: CasePhotos.fromJson(
-              data['photos'] is Map ? data['photos'] as Map : <String, dynamic>{},
+              data['photos'] is Map
+                  ? data['photos'] as Map
+                  : <String, dynamic>{},
             ),
             retake: RetakeRequest.tryParse(data['retake_request']),
           );

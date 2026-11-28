@@ -14,7 +14,6 @@ class LocalUserStorage extends GetxService {
   final SecureStorageService _secureStorage = Get.find<SecureStorageService>();
   String? _cachedToken;
   String? _cachedRole;
-  // أضف هذا الـ getter المتزامن
 String? getRoleSync() => _cachedRole ?? _box.read(_roleKey);
 
   bool get _useSecureStorage => !kIsWeb && !Platform.isWindows;
@@ -87,7 +86,6 @@ String? getRoleSync() => _cachedRole ?? _box.read(_roleKey);
   }
 
   // ============ بيانات المستخدم (تخزين عادي) ============
-  // (جميع دوال save/get التالية متطابقة مع النسخة السابقة)
   Future<void> saveId(String id) async =>
       await _box.write('${_profilePrefix}id', id);
   String? getId() => _box.read('${_profilePrefix}id');

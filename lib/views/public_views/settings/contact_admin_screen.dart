@@ -4,11 +4,12 @@ import 'package:get/get.dart';
 
 import '../../../controllers/conversations_controllers/conversations_controller.dart';
 import '../../../controllers/public_controllers/admins_controller.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 
 class ContactAdminScreen extends StatelessWidget {
-  final AdminsController controller = Get.put(AdminsController());
+  final ContactAdminController controller = Get.put(ContactAdminController());
 
   ContactAdminScreen({super.key});
 
@@ -37,7 +38,7 @@ class ContactAdminScreen extends StatelessWidget {
               final admin = controller.admins[index];
               return Card(
                 elevation: 2,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                shape: RoundedRectangleBorder(borderRadius: AppThemeConstants.borderRadius),
                 child: ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   leading: CircleAvatar(

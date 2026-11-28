@@ -42,7 +42,6 @@ class RequestRemote {
       _crud.deleteData(ApiLink.requests, id);
 
   /// التنبؤ بإمكانية علاج الحالة (اختياري).
-  /// عند النجاح: data = {prediction, prediction_code, confidence}
   Future<ApiResult> predictTreatment(Map<String, dynamic> data) =>
       _crud.postData(ApiLink.predictTreatment, data);
 

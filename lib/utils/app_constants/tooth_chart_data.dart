@@ -2,14 +2,11 @@ import 'dart:ui' show Offset;
 
 import 'tooth_constants.dart';
 
-/// نوع مخطط الأسنان المعروض.
 enum ToothChartSet { adult, child }
 
-/// بيانات مخطط واحد: الصورة، نسبة أبعادها، ومراكز الأسنان كنسب (0..1)
-/// من عرض الصورة وارتفاعها. لأنها نسب، تبقى صحيحة على أي حجم شاشة.
 class ToothChartData {
   final String asset;
-  final double aspectRatio; // العرض ÷ الارتفاع للصورة الأصلية
+  final double aspectRatio;
   final Map<String, Offset> teeth;
 
   const ToothChartData({
@@ -107,8 +104,6 @@ class ToothChartData {
   }
 }
 
-/// المخطط المناسب للعمر: 13 فأكثر أو غير معروف ← بالغين، وغير ذلك ← أطفال
-/// (6–12 سنة أسنان مختلطة، يبدّل المستخدم يدوياً عند الحاجة).
 ToothChartSet toothChartSetForAge(String? age) {
   final a = int.tryParse((age ?? '').trim());
   if (a == null) return ToothChartSet.adult;

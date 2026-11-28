@@ -22,12 +22,10 @@ class AdminModel {
   factory AdminModel.fromJson(Map<String, dynamic> json) {
     final profile = json['profile'] ?? {};
 
-    // ✅ profile_photo ممكن توصل كـ String مباشر، أو كـ Map فيها المسار
     String? extractPhotoUrl(dynamic value) {
       if (value == null) return null;
       if (value is String) return value.isEmpty ? null : value;
       if (value is Map) {
-        // جرب المفاتيح الشائعة يلي ممكن الباك يرجعها
         final url =
             value['url'] ??
             value['path'] ??

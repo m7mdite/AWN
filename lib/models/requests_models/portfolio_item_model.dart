@@ -1,6 +1,5 @@
 import '../../server_config.dart';
 
-/// حالة مكتملة داخل معرض الحالات (بورتفوليو).
 class PortfolioItem {
   final String id;
   final String? caseType;
@@ -8,7 +7,7 @@ class PortfolioItem {
   final String? completedAt;
   final String? beforeUrl;
   final String? afterUrl;
-  final int? rating; // يظهر فقط ببورتفوليو الطالب
+  final int? rating; 
 
   const PortfolioItem({
     required this.id,
@@ -29,8 +28,6 @@ class PortfolioItem {
         afterUrl: ServerConfig.fixUrl(json['after_url']?.toString()),
         rating: (json['rating'] as num?)?.toInt(),
       );
-
-  /// التاريخ بصيغة yyyy-MM-dd (أو فارغ).
   String get dateLabel {
     final d = completedAt;
     if (d == null || d.length < 10) return '';

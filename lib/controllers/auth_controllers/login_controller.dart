@@ -89,7 +89,6 @@ class LoginControllerImp extends LoginController {
       _ => null,
     };
 
-    // نتحقق من الدور قبل حفظ أي شيء، حتى لا يبقى توكن لمستخدم غير مخصص له التطبيق
     if (route == null) {
       showsnack(title: "خطأ", message: "هذا التطبيق غير مخصص لك");
       return;

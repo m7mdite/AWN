@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/notifications_controllers/notification_controller.dart';
 import '../../models/public_models/notification_model.dart';
+import '../../utils/app_constants/app_theme_constants.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../widgets/custom_app_bar.dart';
 
@@ -30,7 +31,7 @@ class NotificationsView extends GetView<NotificationController> {
                     padding: const EdgeInsets.all(2),
                     decoration: BoxDecoration(
                       color: AppColors.error,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: AppThemeConstants.borderRadius,
                     ),
                     constraints: const BoxConstraints(
                       minWidth: 16,
@@ -154,7 +155,7 @@ class NotificationsView extends GetView<NotificationController> {
           decoration: BoxDecoration(
             // ✅ الإشعار المقروء يأخذ cardColor، وغير المقروء يأخذ primary50
             color: notification.isRead ? AppColors.cardColor : AppColors.primary50,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: AppThemeConstants.borderRadius,
             boxShadow: [
               BoxShadow(
                 color: AppColors.grey.withValues(alpha: 0.1),
@@ -251,7 +252,7 @@ class NotificationsView extends GetView<NotificationController> {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: AppThemeConstants.borderRadius,
       ),
       child: Icon(iconData, color: color, size: 24),
     );

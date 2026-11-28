@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 import '../../models/posts_models/post_model.dart';
 import '../../models/posts_models/comment_model.dart';
 import '../../services/remote/api_result.dart';
@@ -66,8 +67,9 @@ class PostController extends GetxController {
       switch (result) {
         case ApiSuccess(data: final body):
           final List<dynamic> data = body['data'] ?? [];
-          final newPosts =
-              data.map((json) => PostModel.fromJson(json)).toList();
+          final newPosts = data
+              .map((json) => PostModel.fromJson(json))
+              .toList();
 
           if (refresh) {
             posts.value = newPosts;
@@ -98,7 +100,7 @@ class PostController extends GetxController {
     }
   }
 
-  /// جلب المنشورات الشخصية (بدون pagination، GET /posts/my).
+  /// جلب المنشورات الشخصية
   Future<void> fetchMyPosts() async {
     isLoadingMy.value = true;
     try {
@@ -124,8 +126,9 @@ class PostController extends GetxController {
       switch (result) {
         case ApiSuccess(data: final body):
           final List<dynamic> data = body['data'] ?? [];
-          pendingPosts.value =
-              data.map((json) => PostModel.fromJson(json)).toList();
+          pendingPosts.value = data
+              .map((json) => PostModel.fromJson(json))
+              .toList();
         case ApiFailure(:final message):
           _error(message, 'فشل جلب البوستات المعلقة');
       }
@@ -198,7 +201,7 @@ class PostController extends GetxController {
             myPosts.refresh();
           }
 
-          Get.back(); // إغلاق شاشة التعديل
+          Get.back();
           Get.snackbar('نجاح', 'تم تحديث المنشور');
         case ApiFailure(:final message):
           _error(message, 'فشل التعديل');
@@ -234,7 +237,8 @@ class PostController extends GetxController {
   // ============================================================
   // لايك / ديسلايك
   // ============================================================
-  Future<void> likePost(String postId) => _react(remote.likePost(postId), postId);
+  Future<void> likePost(String postId) =>
+      _react(remote.likePost(postId), postId);
 
   Future<void> dislikePost(String postId) =>
       _react(remote.dislikePost(postId), postId);
@@ -257,8 +261,6 @@ class PostController extends GetxController {
     }
   }
 
-  /// تحديث العدّادات في كل القوائم التي قد يظهر فيها البوست
-  /// (الفيد العام + منشوراتي) لتجنب التضارب.
   void _updateLikeCountsEverywhere(String postId, int? likes, int? dislikes) {
     final feedIndex = posts.indexWhere((p) => p.sId == postId);
     if (feedIndex != -1) {
@@ -287,8 +289,9 @@ class PostController extends GetxController {
           final data = body['data'];
           selectedPost.value = PostModel.fromJson(data['post']);
           final List<dynamic> commentsJson = data['comments'] ?? [];
-          postComments.value =
-              commentsJson.map((c) => CommentModel.fromJson(c)).toList();
+          postComments.value = commentsJson
+              .map((c) => CommentModel.fromJson(c))
+              .toList();
         case ApiFailure(:final message):
           _error(message, 'فشل تحميل تفاصيل البوست');
       }

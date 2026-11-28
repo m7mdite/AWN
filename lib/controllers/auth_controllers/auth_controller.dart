@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../app_route.dart';
 import 'login_controller.dart';
 import 'register_controller.dart';
+
 class AuthController extends GetxController {
   final LoginControllerImp loginController = Get.find();
   final RegisterControllerImp registerController = Get.find();
@@ -14,12 +15,10 @@ class AuthController extends GetxController {
   late PageController pageController;
   RxInt currentPage = 0.obs;
 
-  // Login controllers
   TextEditingController get loginEmailController => loginController.email;
   TextEditingController get loginPasswordController => loginController.password;
   GlobalKey<FormState> get loginFormKey => loginController.formStateLogin;
 
-  // Register controllers
   TextEditingController get registerFirstNameController =>
       registerController.firstName;
   TextEditingController get registerFatherNameController =>
@@ -42,9 +41,6 @@ class AuthController extends GetxController {
     super.onInit();
   }
 
- 
-  
-  
   void loginAsGuest() {
     Get.offAllNamed(AppRroute.mainScreenGuest);
   }
@@ -57,23 +53,24 @@ class AuthController extends GetxController {
       curve: Curves.easeInOut,
     );
   }
-  void goToLogin() {
-  currentPage.value = 0;
-  pageController.animateToPage(
-    0,
-    duration: const Duration(milliseconds: 400),
-    curve: Curves.easeInOut,
-  );
-}
 
-void goToRegister() {
-  currentPage.value = 1;
-  pageController.animateToPage(
-    1,
-    duration: const Duration(milliseconds: 400),
-    curve: Curves.easeInOut,
-  );
-}
+  void goToLogin() {
+    currentPage.value = 0;
+    pageController.animateToPage(
+      0,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  void goToRegister() {
+    currentPage.value = 1;
+    pageController.animateToPage(
+      1,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
+    );
+  }
 
   void togglePage(int index) {
     currentPage.value = index;
@@ -82,14 +79,12 @@ void goToRegister() {
 
   void toggleMode() {
     if (isLogin.value) {
-      // الانتقال إلى صفحة إنشاء الحساب (الصفحة الثانية)
       pageController.animateToPage(
         1,
         duration: const Duration(milliseconds: 400),
         curve: Curves.easeOutCubic,
       );
     } else {
-      // الانتقال إلى صفحة تسجيل الدخول (الصفحة الأولى)
       pageController.animateToPage(
         0,
         duration: const Duration(milliseconds: 400),
@@ -107,7 +102,6 @@ void goToRegister() {
 
   void register() {
     if (registerFormKey.currentState!.validate()) {
-      // تمرير القيم المختارة إلى RegisterController
       registerController.gender = gender.value;
       registerController.role = role.value;
       registerController.register();

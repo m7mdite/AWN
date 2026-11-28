@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../controllers/patient_controller/patient_request_controller.dart';
 import '../../controllers/requests_controllers/fill_request_controller.dart';
 
@@ -17,14 +18,15 @@ import '../widgets/default_no_data.dart';
 import '../widgets/requests/request_card.dart';
 import 'dialog_request/dialog_send_request.dart';
 
-/// أسماء التبويبات الأربعة، بنفس ترتيب الـ PageView (0..3)
 enum _RequestTab { pending, processing, completed, rejected }
 
 class PatientRequestScreen extends StatelessWidget {
-  final PatientRequestControllerImp controller =
-      Get.put(PatientRequestControllerImp());
-  final FillRequestControllerImp controllerr =
-      Get.put(FillRequestControllerImp());
+  final PatientRequestControllerImp controller = Get.put(
+    PatientRequestControllerImp(),
+  );
+  final FillRequestControllerImp controllerr = Get.put(
+    FillRequestControllerImp(),
+  );
   final UnifiedSettingController settingController =
       Get.find<UnifiedSettingController>();
 
@@ -123,7 +125,6 @@ class PatientRequestScreen extends StatelessWidget {
                     color: isActive ? AppColors.primary : AppColors.black,
                   ),
                 ),
-                // ✅ نفس مؤشر الـ Divider تحت كل تبويب فعّال (كان بس للمرفوضة)
                 Divider(
                   endIndent: 30,
                   indent: 30,
@@ -182,24 +183,22 @@ class PatientRequestScreen extends StatelessWidget {
         controller.showRequest(controller.requestListPending[index]);
         break;
       case _RequestTab.processing:
-        controller
-            .showProcessingRequest(controller.requestListProcessing[index]);
+        controller.showProcessingRequest(
+          controller.requestListProcessing[index],
+        );
         break;
       case _RequestTab.completed:
-        // ⚠️ عدّل اسم الدالة/القائمة إذا كانت مختلفة بالـ Controller عندك
-        controller.showProcessingRequest(controller.requestListCompleted[index]);
+        controller.showProcessingRequest(
+          controller.requestListCompleted[index],
+        );
         break;
       case _RequestTab.rejected:
-        // ⚠️ عدّل اسم الدالة/القائمة إذا كانت مختلفة بالـ Controller عندك
         controller.showProcessingRequest(controller.requestListRejected[index]);
         break;
     }
   }
 }
 
-/// ================================================================
-/// زر "تقديم طلب" — فُصل بويدجت منفصل لتقليل حجم build() الرئيسي
-/// ================================================================
 class _SendRequestButton extends StatelessWidget {
   final PatientRequestControllerImp controller;
   const _SendRequestButton({required this.controller});
@@ -224,7 +223,7 @@ class _SendRequestButton extends StatelessWidget {
             fit: BoxFit.cover,
             colorFilter: ColorFilter.linearToSrgbGamma(),
           ),
-          borderRadius:AppThemeConstants.borderRadius,
+          borderRadius: AppThemeConstants.borderRadius,
           border: Border(
             right: BorderSide(color: AppColors.success),
             bottom: BorderSide(color: AppColors.success),

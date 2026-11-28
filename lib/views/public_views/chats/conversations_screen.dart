@@ -7,6 +7,7 @@ import '../../../models/conversations_models/conversation_model.dart';
 import '../../../services/functions/show_image_preview.dart';
 import '../../../services/local_storge/local_user_storage.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 
@@ -220,7 +221,7 @@ class ConversationsScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: AppThemeConstants.borderRadius,
         border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Row(

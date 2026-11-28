@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../controllers/public_controllers/portfolio_controller.dart';
 import '../../../models/requests_models/portfolio_item_model.dart';
 import '../../../services/functions/show_image_preview.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../public_views/portfolio_screen.dart';
 
@@ -131,13 +132,13 @@ class PortfolioCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: AppThemeConstants.borderRadius,
       onTap: () => showPortfolioDetail(item),
       child: Container(
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: AppColors.cardColor,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: AppThemeConstants.borderRadius,
           border: Border.all(color: AppColors.borderColor),
         ),
         child: Column(

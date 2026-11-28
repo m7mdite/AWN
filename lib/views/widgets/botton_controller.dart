@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../utils/app_constants/app_theme_constants.dart';
 import '../../utils/app_constants/colors_constant.dart';
 
 class BottonContainer extends StatelessWidget {
@@ -42,12 +43,7 @@ class BottonContainer extends StatelessWidget {
             color: !selected ? AppColors.successAccent : AppColors.primaryAccent,
             width: 1,
           ),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.elliptical(100, 10),
-            bottomLeft: Radius.elliptical(10, 100),
-            topRight: Radius.elliptical(10, 100),
-            bottomRight: Radius.elliptical(100, 10),
-          ),
+          borderRadius: AppThemeConstants.borderRadius,
           boxShadow: [
             BoxShadow(
               color: const Color.fromARGB(87, 0, 0, 0),

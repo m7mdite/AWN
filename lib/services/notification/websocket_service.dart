@@ -1,4 +1,3 @@
-// services/notification/websocket_service.dart
 import 'dart:convert';
 import 'dart:io';
 
@@ -6,9 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+
 import '../../api_link.dart';
+
 import 'package:permission_handler/permission_handler.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
+
 import '../../controllers/student_controllers/student_requests_controller.dart';
 
 import '../../controllers/conversations_controllers/chat_controller.dart';
@@ -17,16 +19,12 @@ import '../../controllers/notifications_controllers/notification_controller.dart
 import '../../models/public_models/notification_model.dart';
 import 'websocket_events.dart';
 
-/// عنوان سيرفر الـ Socket.IO.
-
 class WebSocketService extends GetxService {
   static WebSocketService get to => Get.find();
   int _initAttempts = 0;
-  bool _isLoggedOut = false; 
-  
+  bool _isLoggedOut = false;
 
-  // late IO.Socket _socket;
-io.Socket? _socket;
+  io.Socket? _socket;
   final RxString connectionStatus = 'غير متصل'.obs;
   final RxBool isConnected = false.obs;
 
@@ -45,31 +43,17 @@ io.Socket? _socket;
     _initController();
   }
 
-  // ---------------------------------------------------------------------
-  // ربط NotificationController
-  // (قد يُسجَّل بعد هذا الـ service حسب ترتيب Get.put في main.dart،
-  // فبنعيد المحاولة لحد ما يصير جاهز).
-  // ---------------------------------------------------------------------
-  // void _initController() {
-  //   if (Get.isRegistered<NotificationController>()) {
-  //     _notificationController = Get.find<NotificationController>();
-  //     debugPrint('✅ NotificationController جاهز');
-  //   } else {
-  //     debugPrint('⚠️ NotificationController غير مسجل بعد، إعادة محاولة...');
-  //     Future.delayed(const Duration(milliseconds: 500), _initController);
-  //   }
-  // }
   void _initController() {
-  if (Get.isRegistered<NotificationController>()) {
-    _notificationController = Get.find<NotificationController>();
-    debugPrint('✅ NotificationController جاهز');
-  } else if (_initAttempts < 10) { // ✅ حد أقصى
-    _initAttempts++;
-    Future.delayed(const Duration(milliseconds: 500), _initController);
-  } else {
-    debugPrint('❌ فشل إيجاد NotificationController بعد 10 محاولات');
+    if (Get.isRegistered<NotificationController>()) {
+      _notificationController = Get.find<NotificationController>();
+      debugPrint('✅ NotificationController جاهز');
+    } else if (_initAttempts < 10) {
+      _initAttempts++;
+      Future.delayed(const Duration(milliseconds: 500), _initController);
+    } else {
+      debugPrint('❌ فشل إيجاد NotificationController بعد 10 محاولات');
+    }
   }
-}
 
   Future<bool> _ensureController() async {
     int attempts = 0;
@@ -113,16 +97,17 @@ io.Socket? _socket;
       return;
     }
 
-    const androidSettings =
-        AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidSettings = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
     const iosSettings = DarwinInitializationSettings();
     const initSettings = InitializationSettings(
       android: androidSettings,
       iOS: iosSettings,
     );
 
-    await _notificationPlugin.initialize(settings: 
-      initSettings,
+    await _notificationPlugin.initialize(
+      settings: initSettings,
       onDidReceiveNotificationResponse: _handleNotificationTap,
     );
   }
@@ -138,7 +123,8 @@ io.Socket? _socket;
 
     await _notificationPlugin
         .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
+          AndroidFlutterLocalNotificationsPlugin
+        >()
         ?.createNotificationChannel(channel);
   }
 
@@ -180,11 +166,11 @@ io.Socket? _socket;
     final notificationId = _getNextNotificationId();
     debugPrint('📢 عرض إشعار برقم: $notificationId');
 
-    await _notificationPlugin.show(id: 
-      notificationId,
-     title: notification.title,body: 
-      notification.body,notificationDetails: 
-      notificationDetails,
+    await _notificationPlugin.show(
+      id: notificationId,
+      title: notification.title,
+      body: notification.body,
+      notificationDetails: notificationDetails,
       payload: jsonEncode(notification.payload),
     );
   }
@@ -208,62 +194,36 @@ io.Socket? _socket;
   // ---------------------------------------------------------------------
   // الاتصال
   // ---------------------------------------------------------------------
-  // Future<void> connect(String userId) async {
-  //   _isLoggedOut = false;
-  //   _userId = userId;
-  //   await initializeNotifications();
-  //   await _ensureController();
 
-  //   try {
-  //     // ✅ ملاحظة: extraHeaders غير موثوق دائماً مع transport 'websocket' فقط
-  //     // (لا تُرسَل على كل المنصات، خصوصاً الويب والموبايل). تمرير userId
-  //     // عبر query أضمن ويوصل فعلياً بالـ handshake.
-  //     _socket = IO.io(
-  //       _kSocketBaseUrl,
-  //       IO.OptionBuilder()
-  //           .setTransports(['websocket'])
-  //           .setQuery({'userId': userId})
-  //           .disableAutoConnect()
-  //           .build(),
-  //     );
-
-  //     _registerEventHandlers();
-  //     _socket!.connect();
-  //   } catch (e) {
-  //     debugPrint('❌ خطأ بالاتصال: $e');
-  //     connectionStatus.value = 'خطأ في الاتصال';
-  //   }
-  // }
   Future<void> connect(String userId) async {
-  _isLoggedOut = false;
-  _userId = userId;
-  
-  // ✅ إذا في socket قديم، اسكره أولاً
-  if (_socket != null) {
-    _socket!.disconnect();
-    _socket!.dispose();
-    _socket = null;
-  }
-  
-  await initializeNotifications();
-  await _ensureController();
+    _isLoggedOut = false;
+    _userId = userId;
 
-  try {
-    _socket = io.io(
-      ApiLink.kSocketBaseUrl,
-      io.OptionBuilder()
-          .setTransports(['websocket'])
-          .setQuery({'userId': userId})
-          .disableAutoConnect()
-          .build(),
-    );
-    _registerEventHandlers();
-    _socket!.connect(); // ✅ null-safe
-  } catch (e) {
-    debugPrint('❌ خطأ بالاتصال: $e');
-    connectionStatus.value = 'خطأ في الاتصال';
+    if (_socket != null) {
+      _socket!.disconnect();
+      _socket!.dispose();
+      _socket = null;
+    }
+
+    await initializeNotifications();
+    await _ensureController();
+
+    try {
+      _socket = io.io(
+        ApiLink.kSocketBaseUrl,
+        io.OptionBuilder()
+            .setTransports(['websocket'])
+            .setQuery({'userId': userId})
+            .disableAutoConnect()
+            .build(),
+      );
+      _registerEventHandlers();
+      _socket!.connect();
+    } catch (e) {
+      debugPrint('❌ خطأ بالاتصال: $e');
+      connectionStatus.value = 'خطأ في الاتصال';
+    }
   }
-}
 
   void _registerEventHandlers() {
     _socket!
@@ -296,34 +256,24 @@ io.Socket? _socket;
     connectionStatus.value = 'خطأ في الاتصال';
   }
 
-  // void _attemptReconnect() {
-  //   Future.delayed(const Duration(seconds: 5), () {
-  //     if (!isConnected.value && _userId != null) {
-  //       connect(_userId!);
-  //     }
-  //   });
-  // }
   void _attemptReconnect() {
-  Future.delayed(const Duration(seconds: 5), () {
-    if (!isConnected.value && _userId != null && !_isLoggedOut) { // ✅
-      connect(_userId!);
-    }
-  });
-}
+    Future.delayed(const Duration(seconds: 5), () {
+      if (!isConnected.value && _userId != null && !_isLoggedOut) {
+        // ✅
+        connect(_userId!);
+      }
+    });
+  }
 
-  /// إشعار عام (يجي من notifyAll بالباك عبر حدث 'notify').
-  /// ✅ صار يمر بنفس مسار باقي الإشعارات: إشعار نظام حقيقي (يظهر
-  /// بالبرداية + صوت) + إضافة لصفحة الإشعارات، بدل Snackbar داخلي بس
-  /// كان بيختفي إذا التطبيق مو مفتوح بالفورغراوند.
   Future<void> _handleNotify(dynamic data) async {
     final title = data['title'] ?? 'إشعار جديد';
-  final body = data['body'] ?? 'لديك إشعار جديد';
+    final body = data['body'] ?? 'لديك إشعار جديد';
 
     await _handleAndPersist(
       data: data,
       type: SocketEvents.notify,
-      title:title?? '📢 إشعار جديد',
-      body: body??"",
+      title: title ?? '📢 إشعار جديد',
+      body: body ?? "",
     );
   }
 
@@ -336,7 +286,8 @@ io.Socket? _socket;
       data: data,
       type: SocketEvents.requestAccepted,
       title: '✅ تم قبول طلب العلاج',
-      body: (data is Map ? data['message'] : null) ??
+      body:
+          (data is Map ? data['message'] : null) ??
           'تم قبول طلب العلاج الخاص بك',
       payload: {
         'date': data['date'],
@@ -354,13 +305,12 @@ io.Socket? _socket;
       data: data,
       type: SocketEvents.verifyAccepted,
       title: '✅ تم توثيق حسابك',
-      body: (data is Map ? data['message'] : null) ??
+      body:
+          (data is Map ? data['message'] : null) ??
           'تم توثيق حسابك وتحديث بياناتك بنجاح',
       payload: data is Map ? Map<String, dynamic>.from(data) : null,
     );
   }
-
-  
 
   Future<void> _handleUpdateCaseType(dynamic data) async {
     debugPrint('📩 updatecasetype: $data');
@@ -370,7 +320,6 @@ io.Socket? _socket;
       title: 'تحديث نوع الحالة',
       body: (data is Map ? data['message'] : null) ?? 'تم تحديث نوع الحالة',
     );
-    // حتى يظهر للطالب زر "تعيين مشرف" مباشرة بدون إعادة فتح الصفحة
     if (Get.isRegistered<StudentRequestsControllerImp>()) {
       Get.find<StudentRequestsControllerImp>().getProcessingRequest();
     }
@@ -391,7 +340,6 @@ io.Socket? _socket;
       }
 
       if (Get.isRegistered<ChatController>() && data is Map) {
-        // ChatController نفسها بتقرر إذا الرسالة تخص المحادثة المفتوحة حالياً
         Get.find<ChatController>().handleIncomingMessage(data);
       }
     } catch (e, stackTrace) {
@@ -401,9 +349,6 @@ io.Socket? _socket;
     }
   }
 
-  /// دالة موحّدة تبني NotificationModel، تعرض إشعار نظام، وتضيفه
-  /// للـ NotificationController — أو تحفظه محلياً كخطة بديلة عند أي فشل.
-  /// هاي الدالة بتلخص المنطق المكرر اللي كان بكل handler لحاله.
   Future<void> _handleAndPersist({
     required dynamic data,
     required String type,
@@ -437,29 +382,30 @@ io.Socket? _socket;
       if (data is Map<String, dynamic>) _saveToLocalStorage(data);
     }
   }
-Future<void> disconnect() async {
-  _isLoggedOut = true;
-  _userId = null;
-  if (isConnected.value && _socket != null) { // ✅ null check
-    _socket!.disconnect();
-    await Future.delayed(const Duration(milliseconds: 500));
-    _socket!.dispose();
-    _socket = null; // ✅ امسحه بعد dispose
+
+  Future<void> disconnect() async {
+    _isLoggedOut = true;
+    _userId = null;
+    if (isConnected.value && _socket != null) {
+      _socket!.disconnect();
+      await Future.delayed(const Duration(milliseconds: 500));
+      _socket!.dispose();
+      _socket = null;
+    }
+    isConnected.value = false;
+    connectionStatus.value = 'غير متصل';
   }
-  isConnected.value = false;
-  connectionStatus.value = 'غير متصل';
-}
+
   @override
-void onClose() {
-  // لا تستخدم await هون، بس نادي disconnect بدون انتظار
-  _isLoggedOut = true;
-  _userId = null;
-  if (_socket != null) {
-    _socket!.disconnect();
-    _socket!.dispose();
-    _socket = null;
+  void onClose() {
+    _isLoggedOut = true;
+    _userId = null;
+    if (_socket != null) {
+      _socket!.disconnect();
+      _socket!.dispose();
+      _socket = null;
+    }
+    isConnected.value = false;
+    super.onClose();
   }
-  isConnected.value = false;
-  super.onClose();
-}
 }

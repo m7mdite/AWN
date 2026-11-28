@@ -16,8 +16,9 @@ class CommentController extends GetxController {
       switch (result) {
         case ApiSuccess(data: final body):
           final List<dynamic> data = body['data'] ?? [];
-          comments.value =
-              data.map((json) => CommentModel.fromJson(json)).toList();
+          comments.value = data
+              .map((json) => CommentModel.fromJson(json))
+              .toList();
         case ApiFailure(:final message):
           Get.snackbar('خطأ', message ?? 'فشل تحميل التعليقات');
       }

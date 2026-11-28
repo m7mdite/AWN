@@ -14,7 +14,6 @@ class MainPatientBinding extends Bindings {
     Get.lazyPut<RequestRemote>(() => RequestRemote());
     Get.lazyPut<PostRemote>(() => PostRemote(Get.find()));
     Get.lazyPut<UnifiedProfileRemote>(() => UnifiedProfileRemote(Get.find()));
-    
     Get.lazyPut<HomePatientControllerImp>(() => HomePatientControllerImp());
     Get.lazyPut<PatientRequestControllerImp>(() => PatientRequestControllerImp());
     Get.lazyPut<PostController>(() => PostController());

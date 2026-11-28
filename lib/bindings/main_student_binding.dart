@@ -1,4 +1,3 @@
-// bindings/main_student_binding.dart
 import 'package:get/get.dart';
 import '../controllers/post_controllers/post_controller.dart';
 import '../controllers/student_controllers/main_student_controller.dart';

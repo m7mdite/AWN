@@ -102,12 +102,7 @@ Future<void> showProfileDialog(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
             color: AppColors.surface,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.elliptical(1, 10),
-              topRight: Radius.elliptical(10, 1),
-              bottomLeft: Radius.elliptical(10, 1),
-              bottomRight: Radius.elliptical(1, 10),
-            ),
+            borderRadius: AppThemeConstants.borderRadius,
             border: Border.all(color: AppColors.borderColor, width: 1.5),
           ),
           child: ProfileView(
@@ -252,7 +247,7 @@ class _ProfilePageBody extends StatelessWidget {
                               horizontal: 14, vertical: 4),
                           decoration: BoxDecoration(
                             color: AppColors.primary50,
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: AppThemeConstants.borderRadius,
                           ),
                           child: Text(
                             _roleTitle(profile.role ?? ""),
@@ -288,7 +283,7 @@ class _ProfilePageBody extends StatelessWidget {
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 12),
                                   shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(30)),
+                                      borderRadius: AppThemeConstants.borderRadius,),
                                   elevation: 0,
                                 ),
                               ),
@@ -306,7 +301,7 @@ class _ProfilePageBody extends StatelessWidget {
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 12),
                                   shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(30)),
+                                      borderRadius: AppThemeConstants.borderRadius,),
                                 ),
                               ),
                             ),
@@ -367,7 +362,7 @@ class _ProfilePageBody extends StatelessWidget {
                           Card(
                             elevation: 0,
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20)),
+                                borderRadius: AppThemeConstants.borderRadius),
                             color: AppColors.cardColor,
                             child: Padding(
                               padding: const EdgeInsets.all(16),
@@ -434,7 +429,7 @@ class _ProfileDialogBody extends StatelessWidget {
                       spreadRadius: 1,
                     )
                   ],
-                  borderRadius: BorderRadius.circular(100),
+                  borderRadius: AppThemeConstants.borderRadius,
                   image: DecorationImage(
                     image: AssetImage(AppImages.authBackground),
                     fit: BoxFit.cover,
@@ -594,12 +589,7 @@ class _ProfileDialogBody extends StatelessWidget {
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: AppColors.cardColor,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.elliptical(1, 10),
-                  topRight: Radius.elliptical(10, 1),
-                  bottomLeft: Radius.elliptical(10, 1),
-                  bottomRight: Radius.elliptical(1, 10),
-                ),
+                borderRadius: AppThemeConstants.borderRadius,
                 border: Border.all(
                   color: AppColors.primary,
                   width: 1,
@@ -647,7 +637,7 @@ Widget _sectionTitle(String title) {
 Widget _infoCard(List<Widget> children) {
   return Card(
     elevation: 0,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+    shape: RoundedRectangleBorder(borderRadius: AppThemeConstants.borderRadius),
     color: AppColors.cardColor,
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

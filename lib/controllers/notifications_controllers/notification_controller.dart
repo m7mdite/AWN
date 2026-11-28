@@ -1,4 +1,3 @@
-// controllers/notifications_controllers/notification_controller.dart
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -21,10 +20,11 @@ class NotificationController extends GetxController {
 
   void _loadNotifications() {
     final savedNotifications = _storage.read<List>('notifications') ?? [];
-    notifications.value = savedNotifications
-        .map((json) => NotificationModel.fromJson(json))
-        .toList()
-      ..sort((a, b) => b.receivedAt.compareTo(a.receivedAt));
+    notifications.value =
+        savedNotifications
+            .map((json) => NotificationModel.fromJson(json))
+            .toList()
+          ..sort((a, b) => b.receivedAt.compareTo(a.receivedAt));
 
     _updateUnreadCount();
   }
@@ -34,7 +34,6 @@ class NotificationController extends GetxController {
     _saveNotifications();
     _updateUnreadCount();
 
-    // إظهار Snackbar للإشعار الفوري
     Get.snackbar(
       notification.title,
       notification.body,
@@ -88,7 +87,6 @@ class NotificationController extends GetxController {
     );
   }
 
- 
   void navigateToNotification(Map<String, dynamic> payload) {
     debugPrint('📍 navigateToNotification: $payload');
 

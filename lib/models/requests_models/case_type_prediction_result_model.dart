@@ -1,14 +1,3 @@
-// models/requests_models/case_type_prediction_result_model.dart
-
-/// موديل نتيجة التنبؤ بنوع المعالجة من endpoint:
-/// POST /api/treatment-ml/predict-with-image
-/// {
-///   "case_type_id": "...",
-///   "case_type_name": "غير معروف",
-///   "probability": "50.00%",
-///   "image_used": false,
-///   "all_probabilities": ["50.00%"]
-/// }
 class CaseTypePredictionResult {
   final String caseTypeId;
   final String caseTypeName;
@@ -30,7 +19,8 @@ class CaseTypePredictionResult {
       caseTypeName: json['case_type_name']?.toString() ?? 'غير معروف',
       probability: json['probability']?.toString() ?? '',
       imageUsed: json['image_used'] == true,
-      allProbabilities: (json['all_probabilities'] as List?)
+      allProbabilities:
+          (json['all_probabilities'] as List?)
               ?.map((e) => e.toString())
               .toList() ??
           const [],

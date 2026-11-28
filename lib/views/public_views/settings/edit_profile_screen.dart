@@ -5,6 +5,7 @@ import 'dart:io';
 import '../../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../../services/local_storge/local_user_storage.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 
@@ -137,12 +138,7 @@ class UnifiedEditProfileScreenState extends State<EditProfileScreen> {
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
                           color: AppColors.white.withValues(alpha: 0.95),
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.elliptical(80, 10),
-                            bottomLeft: Radius.elliptical(10, 80),
-                            topRight: Radius.elliptical(10, 80),
-                            bottomRight: Radius.elliptical(80, 10),
-                          ),
+                          borderRadius: AppThemeConstants.borderRadius,
                           border: Border.all(color: AppColors.primary, width: 1.5),
                           boxShadow: [BoxShadow(color: AppColors.black12, blurRadius: 8)],
                         ),

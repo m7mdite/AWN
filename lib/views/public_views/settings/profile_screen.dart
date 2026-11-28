@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import '../../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../../services/functions/show_image_preview.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../../utils/app_constants/status_request.dart';
 import '../../widgets/custom_app_bar.dart';
@@ -112,7 +113,7 @@ class ProfileScreen extends StatelessWidget {
                               begin: Alignment.centerLeft,
                               end: Alignment.centerRight,
                             ),
-                            borderRadius: BorderRadius.circular(30),
+                            borderRadius: AppThemeConstants.borderRadius,
                           ),
                           child: Text(
                             controller.getRoleTitle(),
@@ -344,12 +345,7 @@ class ProfileScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: AppColors.white.withValues(alpha: 0.9),
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.elliptical(40, 6),
-          bottomLeft: Radius.elliptical(6, 40),
-          topRight: Radius.elliptical(6, 40),
-          bottomRight: Radius.elliptical(40, 6),
-        ),
+        borderRadius: AppThemeConstants.borderRadius,
         border: Border.all(
           color: isVerified ? AppColors.success.shade300 : AppColors.primaryAccent.withAlpha(100),
           width: 1.5,
@@ -365,12 +361,7 @@ class ProfileScreen extends StatelessWidget {
       ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.elliptical(40, 6),
-          bottomLeft: Radius.elliptical(6, 40),
-          topRight: Radius.elliptical(6, 40),
-          bottomRight: Radius.elliptical(40, 6),
-        ),
+        borderRadius:AppThemeConstants.borderRadius,
         child: Row(
           children: [
             Container(
@@ -429,12 +420,7 @@ class ProfileScreen extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.elliptical(60, 10),
-          bottomLeft: Radius.elliptical(10, 60),
-          topRight: Radius.elliptical(10, 60),
-          bottomRight: Radius.elliptical(60, 10),
-        ),
+        borderRadius: AppThemeConstants.borderRadius,
         border: Border.all(color: AppColors.primary200, width: 1.2),
         boxShadow: [
           BoxShadow(

@@ -7,7 +7,6 @@ class FeedBinding extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<PostController>(() => PostController());
-    // إذا كان PostController يحتاج إلى Remote، فسجله أيضاً
     Get.lazyPut<PostRemote>(() => PostRemote(Get.find()));
   }
 }

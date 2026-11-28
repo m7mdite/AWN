@@ -45,7 +45,7 @@ class PendingPostsButton extends StatelessWidget {
                           horizontal: 5, vertical: 1),
                       decoration: BoxDecoration(
                         color: AppColors.error,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: AppThemeConstants.borderRadius,
                         border: Border.all(color: AppColors.white, width: 1),
                       ),
                       constraints:

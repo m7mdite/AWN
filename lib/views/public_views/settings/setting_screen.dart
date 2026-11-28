@@ -10,6 +10,7 @@ import '../../../server_config.dart';
 import '../../../services/functions/upload_picture.dart';
 import '../../../services/notification/websocket_service.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
+import '../../../utils/app_constants/app_theme_constants.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../splash_screen.dart';
 import '../../widgets/build_developer_credit.dart';
@@ -156,7 +157,7 @@ class SettingScreen extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: AppColors.primary100,
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: AppThemeConstants.borderRadius,
                               ),
                               child: Text(
                                 controller.getRoleTitle(),

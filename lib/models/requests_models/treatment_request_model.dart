@@ -3,7 +3,7 @@ import 'case_photos_model.dart';
 import 'appointment_model.dart';
 
 class TreatmentRequestModel {
-   CasePhotos? photos;
+  CasePhotos? photos;
   RetakeRequest? retakeRequest;
   AppointmentInfo? appointment;
 
@@ -17,17 +17,22 @@ class TreatmentRequestModel {
   CaseType? caseType;
   List<StageEvaluation>? stageEvaluations;
   CourseInfo? courseInfo;
-  int? rating; 
-  String? feedback; 
+  int? rating;
+  String? feedback;
 
   Course? courseInfoAlt;
+  String? rejectionNote; 
+  String? rejectedAt;
+  String? completedAt;
   String? caseTypeId;
 
   TreatmentRequestModel({
     this.sId,
     this.patient,
-        this.appointment,
-
+    this.appointment,
+this.rejectionNote,
+    this.rejectedAt,
+    this.completedAt,
     this.status,
     this.requestion,
     this.overseer,
@@ -40,102 +45,88 @@ class TreatmentRequestModel {
     this.photos,
     this.retakeRequest,
     this.caseTypeId,
-    this.rating, // إضافة خاصية التقييم
-    this.feedback, // إضافة خاصية التعليقات
+    this.rating,
+    this.feedback,
   });
 
-  // fromJson موحد يتعامل مع كلا النوعين
   factory TreatmentRequestModel.fromJson(Map<String, dynamic> json) {
-
     return TreatmentRequestModel(
       sId: json['_id'],
-      photos: json['photos'] is Map ? CasePhotos.fromJson(json['photos'] as Map) : null,
+      photos: json['photos'] is Map
+          ? CasePhotos.fromJson(json['photos'] as Map)
+          : null,
       retakeRequest: RetakeRequest.tryParse(json['retake_request']),
       appointment: AppointmentInfo.tryParse(json['appointment']),
 
-      rating: json['rating'], // إضافة خاصية التقييم
-      feedback: json['feedback'], // إضافة خاصية التعليقات
-      // patient - موجود في كلا النوعين
+      rating: json['rating'],
+      feedback: json['feedback'],
       patient: json['patient'] != null
           ? Patient.fromJson(json['patient'] as Map<String, dynamic>)
           : null,
-
-      // status - فقط في TreatmentRequestProcessingSModel
       status: json['status'],
 
-      // requestion - موجود في كلا النوعين
       requestion: json['Requestion'] != null
           ? Requestion.fromJson(json['Requestion'])
           : null,
 
-      // overseer - فقط في TreatmentRequestProcessingSModel
-      overseer:
-          json['overseer'] != null ? Patient.fromJson(json['overseer']) : null,
+      overseer: json['overseer'] != null
+          ? Patient.fromJson(json['overseer'])
+          : null,
 
-      // student - فقط في TreatmentRequestProcessingSModel
-      student:
-          json['student'] != null ? Patient.fromJson(json['student']) : null,
+      student: json['student'] != null
+          ? Patient.fromJson(json['student'])
+          : null,
 
-      // dateOfAccepting - فقط في TreatmentRequestProcessingSModel
       dateOfAccepting: json['date_of_accepting'],
 
-      // caseType - موجود في كلا النوعين لكن بشكل مختلف
       caseType: json['case_type'] != null && json['case_type'] is Map
           ? CaseType.fromJson(json['case_type'])
           : null,
 
-      // stageEvaluations - فقط في TreatmentRequestProcessingSModel
       stageEvaluations: json['stage_evaluations'] != null
           ? (json['stage_evaluations'] as List)
-              .map((v) => StageEvaluation.fromJson(v))
-              .toList()
+                .map((v) => StageEvaluation.fromJson(v))
+                .toList()
           : null,
 
-      // courseInfo - فقط في TreatmentRequestProcessingSModel
       courseInfo: json['course_info'] != null && json['course_info'] is Map
           ? CourseInfo.fromJson(json['course_info'])
           : null,
 
-      // courseInfoAlt - فقط في PendingRequestModel
       courseInfoAlt: json['course_info'] != null && json['course_info'] is Map
           ? Course.fromJson(json['course_info'])
           : null,
-
-      // caseTypeId - إذا كان case_type عبارة عن String فقط (في PendingRequestModel)
+          rejectionNote: json['note']?.toString(),
+      rejectedAt: json['rejected_At']?.toString(),
+      completedAt: json['completedAt']?.toString(),
       caseTypeId: json['case_type'] is String ? json['case_type'] : null,
     );
   }
 
-  @override
-String toString() {
-  return 'TreatmentRequestModel(\n'
-      '  sId: $sId,\n'
-      '  patient: ${patient != null ? patient!.toJson() : 'null'},\n'
-      '  status: $status,\n'
-      '  requestion: ${requestion != null ? requestion!.toJson() : 'null'},\n'
-      '  overseer: ${overseer != null ? overseer!.toJson() : 'null'},\n'
-      '  student: ${student != null ? student!.toJson() : 'null'},\n'
-      '  dateOfAccepting: $dateOfAccepting,\n'
-      '  caseType: ${caseType != null ? caseType!.toJson() : caseTypeId},\n'
-      '  stageEvaluations: ${stageEvaluations != null ? stageEvaluations!.map((v) => v.toJson()).toList() : 'null'},\n'
-      '  courseInfo: ${courseInfo != null ? courseInfo!.toJson() : 'null'},\n'
-      '  courseInfoAlt: ${courseInfoAlt != null ? courseInfoAlt!.toJson() : 'null'},\n'
-      '  caseTypeId: $caseTypeId,\n'
-      '  rating: $rating,\n'
-      '  feedback: $feedback\n'
-      ')';
-}
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     if (caseType != null) data['case_type'] = caseType!.toJson();
-    if (requestion!.painSeverity != null) data['pain_severity'] = requestion!.painSeverity;
+    if (requestion!.painSeverity != null) {
+      data['pain_severity'] = requestion!.painSeverity;
+    }
     if (requestion!.painTime != null) data['pain_time'] = requestion!.painTime;
-    if (requestion!.toothLocation != null) data['tooth_location'] = requestion!.toothLocation;
+    if (requestion!.toothLocation != null) {
+      data['tooth_location'] = requestion!.toothLocation;
+    }
     if (requestion!.gender != null) data['gender'] = requestion!.gender;
-    if (requestion!.isPregnant != null && requestion!.gender == "female") data['is_pregnant'] = requestion!.isPregnant;
-    if (requestion!.chronicDiseases != null && requestion!.chronicDiseases != "") data['chronic_diseases'] = requestion!.chronicDiseases;
-    if (requestion!.medicines != null && requestion!.medicines != "") data['medicines'] = requestion!.medicines;
-    if (requestion!.previousTreatment != null) data['previous_treatment'] = requestion!.previousTreatment;
+    if (requestion!.isPregnant != null && requestion!.gender == "female") {
+      data['is_pregnant'] = requestion!.isPregnant;
+    }
+    if (requestion!.chronicDiseases != null &&
+        requestion!.chronicDiseases != "") {
+      data['chronic_diseases'] = requestion!.chronicDiseases;
+    }
+    if (requestion!.medicines != null && requestion!.medicines != "") {
+      data['medicines'] = requestion!.medicines;
+    }
+    if (requestion!.previousTreatment != null) {
+      data['previous_treatment'] = requestion!.previousTreatment;
+    }
     if (requestion!.notes != null) data['notes'] = requestion!.notes;
     if (requestion!.age != null) data['age'] = requestion!.age;
     if (requestion!.photo != null) data['photo'] = requestion!.photo!.toJson();
@@ -143,12 +134,13 @@ String toString() {
     return data;
   }
 
-  // Getters للوصول السهل
   String? getPatientFullName() {
     if (patient != null) {
-      final parts = [patient!.firstName, patient!.fatherName, patient!.lastName]
-          .where((part) => part != null && part.isNotEmpty)
-          .join(' ');
+      final parts = [
+        patient!.firstName,
+        patient!.fatherName,
+        patient!.lastName,
+      ].where((part) => part != null && part.isNotEmpty).join(' ');
       return parts.isNotEmpty ? parts : null;
     }
     return null;
@@ -170,8 +162,6 @@ String toString() {
     return status != null || stageEvaluations != null;
   }
 }
-
-// باقي الكلاسات المساعدة كما هي...
 
 class Patient {
   String? user;
@@ -215,7 +205,6 @@ class Requestion {
   String? updatedAt;
 
   Requestion({
-    
     this.painSeverity,
     this.painTime,
     this.toothLocation,
@@ -232,7 +221,7 @@ class Requestion {
   });
 
   Requestion.fromJson(Map<String, dynamic> json) {
-        allowPortfolio = json['allow_portfolio'] == true;
+    allowPortfolio = json['allow_portfolio'] == true;
 
     painSeverity = json['pain_severity'];
     painTime = json['pain_time'];
@@ -280,7 +269,7 @@ class Photo {
 
   Photo.fromJson(Map<String, dynamic> json) {
     publicId = json['publicId'];
-   url = ServerConfig.fixUrl(json['url']);
+    url = ServerConfig.fixUrl(json['url']);
   }
 
   Map<String, dynamic> toJson() {
@@ -303,8 +292,7 @@ class CaseType {
   }
 
   String toJson() {
-    
-    return sId??"";
+    return sId ?? "";
   }
 }
 

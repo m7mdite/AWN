@@ -8,8 +8,8 @@ import 'package:image_picker/image_picker.dart';
 import '../../utils/app_constants/colors_constant.dart';
 
 Future<File?> uploadPicture() async {
-  Completer<File?> completer = Completer(); // لإنتظار النتيجة
-  
+  Completer<File?> completer = Completer();
+
   await Get.bottomSheet(
     backgroundColor: AppColors.background,
     Column(
@@ -25,13 +25,14 @@ Future<File?> uploadPicture() async {
               children: [
                 IconButton(
                   onPressed: () async {
-                    final pickedFile = await ImagePicker()
-                        .pickImage(source: ImageSource.camera);
+                    final pickedFile = await ImagePicker().pickImage(
+                      source: ImageSource.camera,
+                    );
                     if (pickedFile != null) {
-                      completer.complete(File(pickedFile.path)); // أكمل مع الصورة
+                      completer.complete(File(pickedFile.path));
                       Get.back();
                     } else {
-                      completer.complete(null); // أكمل بدون صورة
+                      completer.complete(null);
                       Get.back();
                     }
                   },
@@ -44,19 +45,24 @@ Future<File?> uploadPicture() async {
               children: [
                 IconButton(
                   onPressed: () async {
-                    final pickedFile = await ImagePicker()
-                        .pickImage(source: ImageSource.gallery);
+                    final pickedFile = await ImagePicker().pickImage(
+                      source: ImageSource.gallery,
+                    );
                     if (pickedFile != null) {
-                      completer.complete(File(pickedFile.path)); // أكمل مع الصورة
+                      completer.complete(File(pickedFile.path));
                       Get.back();
                     } else {
-                      completer.complete(null); // أكمل بدون صورة
+                      completer.complete(null);
                       Get.back();
                     }
                   },
-                  icon: Icon(Icons.photo_library_rounded, size: 60, color: AppColors.primary),
+                  icon: Icon(
+                    Icons.photo_library_rounded,
+                    size: 60,
+                    color: AppColors.primary,
+                  ),
                 ),
-                Text("المعرض")
+                Text("المعرض"),
               ],
             ),
           ],
@@ -65,6 +71,6 @@ Future<File?> uploadPicture() async {
       ],
     ),
   );
-  
-  return completer.future; // إنتظر النتيجة
+
+  return completer.future;
 }

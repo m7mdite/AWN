@@ -90,12 +90,7 @@ class PredictionResultDialog extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.white,
                       border: Border.all(width: 1.5, color: color),
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.elliptical(100, 10),
-                        bottomLeft: Radius.elliptical(10, 100),
-                        topRight: Radius.elliptical(10, 100),
-                        bottomRight: Radius.elliptical(100, 10),
-                      ),
+                      borderRadius: AppThemeConstants.borderRadius,
                     ),
                     child: Text('إغلاق', style: TextStyle(color: color)),
                   ),

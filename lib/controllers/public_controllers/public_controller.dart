@@ -5,7 +5,7 @@ import '../../services/remote/public_remotes/public_remote.dart';
 import '../../utils/app_constants/status_request.dart';
 
 class PublicController extends GetxController {
-  late StatusRequest statusRequest;
+   StatusRequest statusRequest = StatusRequest.none;
   PublicRemote publicRemote = PublicRemote(Get.find());
   ProfileModel? otherProfile;
 
@@ -45,7 +45,6 @@ class PublicController extends GetxController {
     );
   }
 
-  /// تنفيذ طلب POST يرجع نجاح/فشل، مع عرض رسالة السيرفر عند الفشل.
   Future<bool> _submit(
     Future<ApiResult> Function() request, {
     required String fallbackError,

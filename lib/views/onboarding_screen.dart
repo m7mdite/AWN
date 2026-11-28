@@ -178,7 +178,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               )
             : null,
         color: isActive ? null : AppColors.grey300,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: AppThemeConstants.borderRadius,
         boxShadow: isActive
             ? [
                 BoxShadow(
@@ -209,7 +209,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       ? [AppColors.success.shade600, AppColors.success.shade400]
                       : [AppColors.primary700, AppColors.primary500],
                 ),
-                borderRadius: BorderRadius.circular(30),
+                borderRadius: AppThemeConstants.borderRadius,
                 boxShadow: [
                   BoxShadow(
                     color: (isLast

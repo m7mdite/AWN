@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:get/get.dart';
 
 import '../../server_config.dart';
-import '../../services/local_storge/local_user_storage.dart'; // المستورد الجديد
+import '../../services/local_storge/local_user_storage.dart';
 import '../../services/remote/public_remotes/unified_profile_remote.dart';
 import '../../services/remote/crud.dart';
 import '../../utils/app_constants/status_request.dart';
@@ -14,7 +14,7 @@ import '../../services/session_service.dart';
 import '../../services/notification/websocket_service.dart';
 
 class UnifiedSettingController extends GetxController {
-  final localStorage = Get.find<LocalUserStorage>(); // استخدم الكلاس الموحد
+  final localStorage = Get.find<LocalUserStorage>();
   WebSocketService webSocketService = Get.find<WebSocketService>();
 
   final UnifiedProfileRemote remote = UnifiedProfileRemote(Get.find());
@@ -26,7 +26,6 @@ class UnifiedSettingController extends GetxController {
   RxBool isLoading = false.obs;
   RxBool isVerified = false.obs;
 
-  // بيانات إضافية حسب الدور
   RxString universityNumber = "".obs;
   RxString category = "".obs;
   RxInt completedCases = 0.obs;
@@ -39,8 +38,8 @@ class UnifiedSettingController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadLocalData(); // عرض البيانات المخزنة محليًا أولاً
-    // fetchProfileData(); // ثم جلب أحدث البيانات من السيرفر
+    loadLocalData();
+    fetchProfileData();
   }
 
   void loadLocalData() async {
@@ -61,7 +60,6 @@ class UnifiedSettingController extends GetxController {
     }
   }
 
-  // جلب البيانات من السيرفر وحفظها محليًا (مع تحديث الواجهة)
   Future<void> fetchProfileData() async {
     isLoading.value = true;
     statusRequest.value = StatusRequest.loading;
@@ -86,7 +84,6 @@ class UnifiedSettingController extends GetxController {
     }
   }
 
-  /// تحديث القيم المعروضة وحفظها محليًا من بيانات السيرفر.
   Future<void> _applyProfileData(Map data) async {
     fullName.value =
         "${data['first_name'] ?? ''} ${data['father_name'] ?? ''} ${data['last_name'] ?? ''}";
@@ -111,7 +108,6 @@ class UnifiedSettingController extends GetxController {
     await localStorage.saveAllFromJson(Map<String, dynamic>.from(data));
   }
 
-  // دالة منفصلة للتحديث (لـ RefreshIndicator)
   Future<void> refreshProfileData() async {
     await fetchProfileData();
   }
@@ -126,7 +122,7 @@ class UnifiedSettingController extends GetxController {
         case ApiSuccess(data: final body):
           statusRequest.value = StatusRequest.success;
           profilePicture.value =
-    ServerConfig.fixUrl(body['data']?['profile_photo']?['url']) ?? "";
+              ServerConfig.fixUrl(body['data']?['profile_photo']?['url']) ?? "";
           await localStorage.saveProfilePicture(profilePicture.value);
           Get.snackbar('نجاح', 'تم تحديث الصورة');
         case ApiFailure(:final status, :final message):
@@ -203,45 +199,10 @@ class UnifiedSettingController extends GetxController {
       SubmitDialog(
         title: "تسجيل الخروج",
         question: "هل أنت متأكد من رغبتك بتسجيل الخروج؟",
-        // onTapSubmit: () async {
-        //   // 1. قطع الـ WebSocket أولاً وانتظر
-        //   await webSocketService.disconnect();
-        //   // 2. انتظر إضافي عشان يوصل للسيرفر
-        //   await Future.delayed(const Duration(milliseconds: 800));
 
-        //   // 3. مسح البيانات
-        //   await localStorage.clearAll();
-        //   GetStorage().remove('app_theme');
-
-        //   if (Get.isRegistered<ThemeController>()) {
-        //     Get.find<ThemeController>().currentTheme = AppThemeType.blue;
-        //     Get.forceAppUpdate();
-        //   }
-
-        //   // 4. الانتقال بعد ما كل شي اتمسح
-        //   Get.offAllNamed(AppRroute.register);
-        // },
         onTapSubmit: () async {
           await SessionService.logout();
         },
-        // onTapSubmit: () async {
-        //   // 1. قطع الـ WebSocket
-        //  await webSocketService.disconnect();
-
-        //   // 2. مسح بيانات المستخدم
-        //   await localStorage.clearAll();
-
-        //   // 3. مسح الثيم ورجعه للافتراضي
-        //   GetStorage().remove('app_theme');
-        //   if (Get.isRegistered<ThemeController>()) {
-        //     final themeController = Get.find<ThemeController>();
-        //     themeController.currentTheme = AppThemeType.blue;
-        //     Get.forceAppUpdate();
-        //   }
-
-        //   // 4. الانتقال مباشرة بدون deleteAll
-        //   Get.offAllNamed(AppRroute.register);
-        // },
       ),
     );
   }

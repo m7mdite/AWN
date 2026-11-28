@@ -4,9 +4,6 @@ import '../../api_link.dart';
 import '../../models/requests_models/portfolio_item_model.dart';
 import '../../services/remote/crud.dart';
 
-/// يجلب معرض الحالات المكتملة لمستخدم معيّن ([userId] أو 'me' لملفي).
-/// - صاحب الملف: كل الحالات مع صفحات.
-/// - غيره: آخر 3 حالات فقط (السيرفر يحدد ذلك).
 class PortfolioController extends GetxController {
   final String userId;
   PortfolioController(this.userId);
