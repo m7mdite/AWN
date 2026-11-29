@@ -6,7 +6,7 @@ import '../../controllers/requests_controllers/fill_request_controller.dart';
 
 import '../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../utils/app_constants/app_images_constant.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../public_views/chats/conversations_screen.dart';
 import '../public_views/notifications_view.dart';
@@ -223,7 +223,7 @@ class _SendRequestButton extends StatelessWidget {
             fit: BoxFit.cover,
             colorFilter: ColorFilter.linearToSrgbGamma(),
           ),
-          borderRadius: AppThemeConstants.borderRadius,
+          borderRadius: AppShapes.borderRadius,
           border: Border(
             right: BorderSide(color: AppColors.success),
             bottom: BorderSide(color: AppColors.success),

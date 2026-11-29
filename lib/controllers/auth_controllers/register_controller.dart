@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import '../../app_route.dart';
 import '../../models/auth_models/register_model.dart';
 import '../../services/remote/api_result.dart';
-import '../../services/remote/public_remotes/auth_remote.dart';
+import '../../services/remote/auth_remote.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../../utils/app_constants/status_request.dart';
 import '../../utils/validators/register_validator.dart';
@@ -70,7 +70,7 @@ class RegisterControllerImp extends RegisterController {
         case ApiSuccess(data: final body):
           statusRequest = StatusRequest.success;
           Get.offAllNamed(
-            AppRroute.login,
+            AppRoute.login,
             arguments: {'email': body['data']['email']},
           );
         case ApiFailure(:final status, :final message):
@@ -109,7 +109,7 @@ class RegisterControllerImp extends RegisterController {
 
   @override
   goToLogin() {
-    Get.offAndToNamed(AppRroute.login);
+    Get.offAndToNamed(AppRoute.login);
   }
 
   bool confirmPass = false;

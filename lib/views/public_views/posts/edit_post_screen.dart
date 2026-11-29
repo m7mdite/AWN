@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../controllers/post_controllers/post_controller.dart';
+import '../../../controllers/public_controllers/post_controller.dart';
 import '../../../controllers/theme_controller.dart';
 import '../../../models/posts_models/post_model.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 
@@ -76,7 +76,7 @@ class _EditPostScreenState extends State<EditPostScreen> {
     return GetBuilder<ThemeController>(
       builder: (_) {
         return Scaffold(
-          backgroundColor: AppColors.background, // ✅
+          backgroundColor: AppColors.background,  
           appBar: CustomAppBar(
             title: 'تعديل المنشور',
             actions: [
@@ -94,18 +94,18 @@ class _EditPostScreenState extends State<EditPostScreen> {
                 // ===== حقل النص =====
                 Container(
                   decoration: BoxDecoration(
-                    color: AppColors.surface, // ✅
-                    borderRadius: AppThemeConstants.borderRadius,
-                    border: Border.all(color: AppColors.borderColor), // ✅
+                    color: AppColors.surface,  
+                    borderRadius: AppShapes.borderRadius,
+                    border: Border.all(color: AppColors.borderColor),  
                   ),
                   child: TextField(
                     controller: contentController,
                     maxLines: 5,
-                    style: TextStyle(color: AppColors.textPrimary), // ✅
+                    style: TextStyle(color: AppColors.textPrimary),  
                     decoration: InputDecoration(
                       hintText: 'عدل المحتوى...',
                       hintStyle:
-                          TextStyle(color: AppColors.textSecondary), // ✅
+                          TextStyle(color: AppColors.textSecondary),  
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.all(12),
                     ),
@@ -148,7 +148,7 @@ class _EditPostScreenState extends State<EditPostScreen> {
                   icon: const Icon(Icons.add_photo_alternate),
                   label: const Text('إضافة صور'),
                   style: ElevatedButton.styleFrom(
-                    shape: ContinuousRectangleBorder(borderRadius: AppThemeConstants.borderRadius),
+                    shape: ContinuousRectangleBorder(borderRadius: AppShapes.borderRadius),
                     backgroundColor: AppColors.primary, 
                     foregroundColor: AppColors.white,
                   ),
@@ -177,7 +177,7 @@ class _EditPostScreenState extends State<EditPostScreen> {
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: ClipRRect(
-                  borderRadius:AppThemeConstants.borderRadius,
+                  borderRadius:AppShapes.borderRadius,
                   child: imageBuilder(index),
                 ),
               ),
@@ -188,7 +188,7 @@ class _EditPostScreenState extends State<EditPostScreen> {
                   onTap: () => onRemove(index),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: AppColors.error, // ✅
+                      color: AppColors.error,  
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.close,

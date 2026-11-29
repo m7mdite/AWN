@@ -4,11 +4,11 @@ import 'package:get/get.dart';
 import '../../models/requests_models/treatment_request_model.dart';
 import '../../services/remote/api_result.dart';
 import '../../services/remote/public_remotes/request_remote.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../../utils/app_constants/status_request.dart';
 import '../../views/patient_views/dialog_request/dialog_update_request.dart';
-import '../../views/widgets/botton_controller.dart';
+import '../../views/widgets/app_button.dart';
 import '../../views/widgets/dialog/submit_dialog.dart';
 import '../../views/widgets/requests/show_request.dart';
 import '../requests_controllers/fill_request_controller.dart';
@@ -162,7 +162,7 @@ class PatientRequestControllerImp extends PatientRequestController {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              BottonContainer(
+              AppButton(
                 body: "حذف",
                 onTap: () {
                   Get.dialog(
@@ -177,7 +177,7 @@ class PatientRequestControllerImp extends PatientRequestController {
                   );
                 },
               ),
-              BottonContainer(
+              AppButton(
                 body: "تعديل",
                 onTap: () {
                   Get.snackbar(
@@ -229,7 +229,7 @@ class PatientRequestControllerImp extends PatientRequestController {
           decoration: BoxDecoration(
             border: Border.all(color: AppColors.white, width: 1.5),
             color: const Color.fromARGB(40, 255, 255, 255),
-            borderRadius: AppThemeConstants.borderRadius,
+            borderRadius: AppShapes.borderRadius,
           ),
           
         ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class AppThemeConstants {
+class AppShapes {
   static const BorderRadius borderRadius = BorderRadius.only(
     topLeft: Radius.elliptical(100, 10),
     bottomLeft: Radius.elliptical(10, 100),

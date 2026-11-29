@@ -5,7 +5,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import '../../../models/posts_models/post_model.dart';
 import '../../../services/functions/show_image_preview.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import 'edit_post_screen.dart';
 import 'post_detail_screen.dart';
@@ -36,7 +36,7 @@ class PostCard extends StatelessWidget {
       color: AppColors.background,
       margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: AppThemeConstants.borderRadius),
+      shape: RoundedRectangleBorder(borderRadius: AppShapes.borderRadius),
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -118,7 +118,7 @@ class PostCard extends StatelessWidget {
                           showImagePreview('${images[i].url}');
                         },
                         child: ClipRRect(
-                          borderRadius: AppThemeConstants.borderRadius,
+                          borderRadius: AppShapes.borderRadius,
                           child: CachedNetworkImage(
                             imageUrl: '${images[i].url}',
                             fit: BoxFit.cover,
@@ -176,7 +176,7 @@ class PostCard extends StatelessWidget {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: AppThemeConstants.borderRadius,
+      borderRadius: AppShapes.borderRadius,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Row(

@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../../controllers/post_controllers/post_controller.dart';
+import '../../../controllers/public_controllers/post_controller.dart';
 import '../../../controllers/theme_controller.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 
@@ -48,7 +48,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     return GetBuilder<ThemeController>(
       builder: (_) {
         return Scaffold(
-          backgroundColor: AppColors.background, // ✅
+          backgroundColor: AppColors.background,  
           appBar: CustomAppBar(
             title: 'نشر منشور جديد',
             centerTitle: true,
@@ -77,7 +77,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                         Container(
                           decoration: BoxDecoration(
                             color: AppColors.surface,
-                            borderRadius: AppThemeConstants.borderRadius,
+                            borderRadius: AppShapes.borderRadius,
                             border: Border.all(color: AppColors.borderColor),
                           ),
                           child: TextField(
@@ -110,7 +110,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                                       padding: const EdgeInsets.only(right: 8),
                                       child: ClipRRect(
                                         borderRadius:
-                                            AppThemeConstants.borderRadius,
+                                            AppShapes.borderRadius,
                                         child: Image.file(
                                           File(selectedImages[index].path),
                                           width: 100,
@@ -126,7 +126,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                                         onTap: () => removeImage(index),
                                         child: Container(
                                           decoration: BoxDecoration(
-                                            color: AppColors.error, // ✅
+                                            color: AppColors.error,  
                                             shape: BoxShape.circle,
                                           ),
                                           child: const Icon(
@@ -152,7 +152,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
 
                           style: ElevatedButton.styleFrom(
                             shape: ContinuousRectangleBorder(
-                                borderRadius: AppThemeConstants.borderRadius,
+                                borderRadius: AppShapes.borderRadius,
                             ),
                             backgroundColor: AppColors.cardColor,
                             foregroundColor: AppColors.textPrimary,

@@ -7,24 +7,24 @@ import '../../controllers/public_controllers/public_controller.dart';
 import '../../models/public_models/profile_model.dart';
 import '../../services/functions/show_image_preview.dart';
 import '../../utils/app_constants/app_images_constant.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../../utils/app_constants/status_request.dart';
 import '../widgets/dialog/report_user_dialog.dart';
 import '../widgets/portfolio/portfolio_section.dart';
 
-enum ProfileViewMode { page, dialog }
+enum OtherUserProfileView { page, dialog }
 /// ============================================================
 class ProfileView extends StatelessWidget {
   final String? userId;
   final ProfileModel? profile;
-  final ProfileViewMode mode;
+  final OtherUserProfileView mode;
 
   const ProfileView({
     super.key,
     this.userId,
     this.profile,
-    this.mode = ProfileViewMode.page,
+    this.mode = OtherUserProfileView.page,
   }) : assert(userId != null || profile != null,
             'لازم تمرر إما userId أو profile');
 
@@ -55,7 +55,7 @@ class ProfileView extends StatelessWidget {
           return _ErrorState(mode: mode);
         }
 
-        return mode == ProfileViewMode.page
+        return mode == OtherUserProfileView.page
             ? _ProfilePageBody(
                 profile: resolved,
                 onRefresh: () async {
@@ -70,15 +70,7 @@ class ProfileView extends StatelessWidget {
   }
 }
 
-/// ============================================================
-/// دالة مساعدة لفتح البروفايل كديالوغ من أي مكان بالتطبيق
-/// (تحل محل: Get.dialog(Container(... ViewOtherProfile ...)))
-///
-/// ✅ تحافظ على نفس شكل الديالوغ القديم (الإطار، الحواف، الخلفية)
-/// ✅ لكن بدون أي مشاكل طفح (Overflow) لأنها:
-///    - تحدد ارتفاع/عرض أقصى عبر ConstrainedBox
-///    - تسمح بالسكرول الداخلي فقط عند الحاجة
-///    - المحتوى يتقلّص (shrink-wrap) لحجمه الفعلي بدل أخذ كل الشاشة
+
 /// ============================================================
 Future<void> showProfileDialog(
   BuildContext context, {
@@ -93,7 +85,6 @@ Future<void> showProfileDialog(
         vertical: Get.height * 0.08,
       ),
       child: ConstrainedBox(
-        // ✅ حد أقصى للارتفاع والعرض => ما في احتمال Overflow إطلاقًا
         constraints: BoxConstraints(
           maxHeight: Get.height * 0.85,
           maxWidth: Get.width * 0.92,
@@ -102,13 +93,13 @@ Future<void> showProfileDialog(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
             color: AppColors.surface,
-            borderRadius: AppThemeConstants.borderRadius,
+            borderRadius: AppShapes.borderRadius,
             border: Border.all(color: AppColors.borderColor, width: 1.5),
           ),
           child: ProfileView(
             userId: userId,
             profile: profile,
-            mode: ProfileViewMode.dialog,
+            mode: OtherUserProfileView.dialog,
           ),
         ),
       ),
@@ -118,7 +109,7 @@ Future<void> showProfileDialog(
 
 /// ================= حالة التحميل =================
 class _LoadingState extends StatelessWidget {
-  final ProfileViewMode mode;
+  final OtherUserProfileView mode;
   const _LoadingState({required this.mode});
 
   @override
@@ -126,7 +117,7 @@ class _LoadingState extends StatelessWidget {
     final indicator = Center(
       child: CircularProgressIndicator(color: AppColors.primary),
     );
-    if (mode == ProfileViewMode.dialog) {
+    if (mode == OtherUserProfileView.dialog) {
       return SizedBox(height: 220, child: indicator);
     }
     return Scaffold(
@@ -138,7 +129,7 @@ class _LoadingState extends StatelessWidget {
 
 /// ================= حالة الخطأ =================
 class _ErrorState extends StatelessWidget {
-  final ProfileViewMode mode;
+  final OtherUserProfileView mode;
   const _ErrorState({required this.mode});
 
   @override
@@ -156,7 +147,7 @@ class _ErrorState extends StatelessWidget {
       ],
     );
 
-    if (mode == ProfileViewMode.dialog) {
+    if (mode == OtherUserProfileView.dialog) {
       return SizedBox(
         height: 220,
         child: Center(child: content),
@@ -247,7 +238,7 @@ class _ProfilePageBody extends StatelessWidget {
                               horizontal: 14, vertical: 4),
                           decoration: BoxDecoration(
                             color: AppColors.primary50,
-                            borderRadius: AppThemeConstants.borderRadius,
+                            borderRadius: AppShapes.borderRadius,
                           ),
                           child: Text(
                             _roleTitle(profile.role ?? ""),
@@ -283,7 +274,7 @@ class _ProfilePageBody extends StatelessWidget {
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 12),
                                   shape: RoundedRectangleBorder(
-                                      borderRadius: AppThemeConstants.borderRadius,),
+                                      borderRadius: AppShapes.borderRadius,),
                                   elevation: 0,
                                 ),
                               ),
@@ -301,7 +292,7 @@ class _ProfilePageBody extends StatelessWidget {
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 12),
                                   shape: RoundedRectangleBorder(
-                                      borderRadius: AppThemeConstants.borderRadius,),
+                                      borderRadius: AppShapes.borderRadius,),
                                 ),
                               ),
                             ),
@@ -362,7 +353,7 @@ class _ProfilePageBody extends StatelessWidget {
                           Card(
                             elevation: 0,
                             shape: RoundedRectangleBorder(
-                                borderRadius: AppThemeConstants.borderRadius),
+                                borderRadius: AppShapes.borderRadius),
                             color: AppColors.cardColor,
                             child: Padding(
                               padding: const EdgeInsets.all(16),
@@ -429,7 +420,7 @@ class _ProfileDialogBody extends StatelessWidget {
                       spreadRadius: 1,
                     )
                   ],
-                  borderRadius: AppThemeConstants.borderRadius,
+                  borderRadius: AppShapes.borderRadius,
                   image: DecorationImage(
                     image: AssetImage(AppImages.authBackground),
                     fit: BoxFit.cover,
@@ -493,7 +484,7 @@ class _ProfileDialogBody extends StatelessWidget {
                   side: BorderSide(
                       color: AppColors.primary, width: 2, strokeAlign: 3),
                   shape: const RoundedRectangleBorder(
-                    borderRadius: AppThemeConstants.borderRadius,
+                    borderRadius: AppShapes.borderRadius,
                   ),
                 ),
               ),
@@ -516,7 +507,7 @@ class _ProfileDialogBody extends StatelessWidget {
                   side: BorderSide(
                       color: AppColors.error, width: 2, strokeAlign: 3),
                   shape: const RoundedRectangleBorder(
-                    borderRadius: AppThemeConstants.borderRadius,
+                    borderRadius: AppShapes.borderRadius,
                   ),
                 ),
               ),
@@ -589,7 +580,7 @@ class _ProfileDialogBody extends StatelessWidget {
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 color: AppColors.cardColor,
-                borderRadius: AppThemeConstants.borderRadius,
+                borderRadius: AppShapes.borderRadius,
                 border: Border.all(
                   color: AppColors.primary,
                   width: 1,
@@ -637,7 +628,7 @@ Widget _sectionTitle(String title) {
 Widget _infoCard(List<Widget> children) {
   return Card(
     elevation: 0,
-    shape: RoundedRectangleBorder(borderRadius: AppThemeConstants.borderRadius),
+    shape: RoundedRectangleBorder(borderRadius: AppShapes.borderRadius),
     color: AppColors.cardColor,
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

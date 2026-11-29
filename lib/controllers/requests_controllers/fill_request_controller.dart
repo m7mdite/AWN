@@ -3,8 +3,9 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../models/requests_models/treatment_model.dart';
 import '../../services/remote/api_result.dart';
-import '../../views/widgets/botton_controller.dart';
+import '../../views/widgets/app_button.dart';
 import '../../views/widgets/dialog/case_type_prediction_dialog.dart';
 import '../../views/widgets/dialog/prediction_result_dialog.dart';
 
@@ -15,7 +16,7 @@ import '../../services/functions/upload_picture.dart';
 import '../../services/remote/public_remotes/request_remote.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../../utils/app_constants/status_request.dart';
-import '../../views/request_views/modified_request.dart';
+import '../../views/widgets/requests/request_form_screen.dart';
 
 abstract class FillRequestController extends GetxController {
   void canselSendRequest();
@@ -49,7 +50,7 @@ class FillRequestControllerImp extends FillRequestController {
         ? bottomNavigationBar = Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              BottonContainer(
+              AppButton(
                 body: "send",
                 paddingHorizontal: 20,
                 paddingVertical: 5,
@@ -57,7 +58,7 @@ class FillRequestControllerImp extends FillRequestController {
                   sendRequest();
                 },
               ),
-              BottonContainer(
+              AppButton(
                 body: "cancel",
                 paddingHorizontal: 20,
                 paddingVertical: 5,
@@ -70,7 +71,7 @@ class FillRequestControllerImp extends FillRequestController {
         : Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              BottonContainer(
+              AppButton(
                 body: "update",
                 paddingHorizontal: 20,
                 paddingVertical: 5,
@@ -78,7 +79,7 @@ class FillRequestControllerImp extends FillRequestController {
                   // updateRequest();
                 },
               ),
-              BottonContainer(
+              AppButton(
                 body: "cancel",
                 paddingHorizontal: 20,
                 paddingVertical: 5,
@@ -88,7 +89,7 @@ class FillRequestControllerImp extends FillRequestController {
               ),
             ],
           );
-    await Get.dialog(ModifiedRequest());
+    await Get.dialog(RequestFormScreen());
   }
 
   RxInt currentStep = 0.obs;

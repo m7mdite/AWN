@@ -5,7 +5,7 @@ import 'package:mytooth/utils/app_constants/colors_constant.dart';
 
 import '../../server_config.dart';
 import '../../services/notification/websocket_service.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 
 class ServerSetupScreen extends StatefulWidget {
   final Widget Function() next;
@@ -109,7 +109,7 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       shape: BeveledRectangleBorder(
-                        borderRadius: AppThemeConstants.borderRadius,
+                        borderRadius: AppShapes.borderRadius,
                       ),
                     ),
                     onPressed: _testing
@@ -128,7 +128,7 @@ class _ServerSetupScreenState extends State<ServerSetupScreen> {
                         : () => setState(() => _manual = !_manual),
                     style: OutlinedButton.styleFrom(
                       shape: ContinuousRectangleBorder(
-                        borderRadius: AppThemeConstants.borderRadius,
+                        borderRadius: AppShapes.borderRadius,
                       ),
                     ),
                     child: const Text('إدخال IP يدوياً'),

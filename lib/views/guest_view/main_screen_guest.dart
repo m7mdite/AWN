@@ -47,7 +47,7 @@ class MainScreenGuest extends StatelessWidget {
                       question: "هذه الميزة متاحة فقط للمستخدمين المسجلين.",
                       agreeBottontitle: "تسجيل الدخول",
                       onTapSubmit: () {
-                        Get.offAllNamed(AppRroute.auth);
+                        Get.offAllNamed(AppRoute.auth);
                       },
                     ));
                   }}

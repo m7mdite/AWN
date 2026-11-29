@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import '../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../controllers/student_controllers/student_requests_controller.dart';
 import '../../controllers/theme_controller.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../public_views/chats/conversations_screen.dart';
 import '../public_views/notifications_view.dart';
@@ -66,7 +66,7 @@ class StudentRequestsScreen extends StatelessWidget {
                         width: 1,
                         color: AppColors.primary,
                         strokeAlign: 10),
-                    borderRadius: AppThemeConstants.borderRadius,
+                    borderRadius: AppShapes.borderRadius,
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.primary.withValues(alpha: 0.2), 
@@ -79,17 +79,17 @@ class StudentRequestsScreen extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       FaIcon(FontAwesomeIcons.tooth,
-                          color: AppColors.primary), // ✅
+                          color: AppColors.primary),  
                       Text(
                         "  طلباتي",
-                        style: TextStyle(color: AppColors.textPrimary), // ✅
+                        style: TextStyle(color: AppColors.textPrimary),  
                       ),
                     ],
                   ),
                 ),
               ),
               body: RefreshIndicator(
-                color: AppColors.primary, // ✅
+                color: AppColors.primary,  
                 onRefresh: () async {
                   controller.getPendingRequests();
                 },

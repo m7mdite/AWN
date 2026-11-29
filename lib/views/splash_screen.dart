@@ -32,14 +32,14 @@ class _SplashScreenState extends State<SplashScreen> {
   //   print("$role");
   //   print(  "$hasSeenOnboarding");
   //   if (!hasSeenOnboarding) {
-  //     Get.offAllNamed(AppRroute.onboarding);
+  //     Get.offAllNamed(AppRoute.onboarding);
   //   } else if (token != null && token.isNotEmpty) {
 
   //     // يوجد توكن → انتقل إلى الصفحة المناسبة حسب الدور
   //     _navigateToHome(role);
   //   } else {
   //     // لا يوجد توكن → انتقل إلى صفحة التسجيل
-  //     Get.offAllNamed(AppRroute.auth);
+  //     Get.offAllNamed(AppRoute.auth);
   //   }
   // }
   Future<void> _checkLoginStatus() async {
@@ -54,16 +54,15 @@ class _SplashScreenState extends State<SplashScreen> {
   print("$hasSeenOnboarding");
 
   if (!hasSeenOnboarding) {
-    Get.offAllNamed(AppRroute.onboarding);
+    Get.offAllNamed(AppRoute.onboarding);
   } else if (token != null && token.isNotEmpty) {
-    // ✅ أعد الاتصال بالـ WebSocket إذا في توكن
     final userId = storage.getId();
     if (userId != null && userId.isNotEmpty) {
       Get.find<WebSocketService>().connect(userId);
     }
     _navigateToHome(role);
   } else {
-    Get.offAllNamed(AppRroute.auth);
+    Get.offAllNamed(AppRoute.auth);
   }
 }
 
@@ -71,14 +70,14 @@ class _SplashScreenState extends State<SplashScreen> {
     switch (role) {
       
       case 'student':
-        Get.offAllNamed(AppRroute.mainScreenStudent);
+        Get.offAllNamed(AppRoute.mainScreenStudent);
         break;
       case 'patient':
-        Get.offAllNamed(AppRroute.mainScreenPatient);
+        Get.offAllNamed(AppRoute.mainScreenPatient);
         break;
       
       default:
-        Get.offAllNamed(AppRroute.auth);
+        Get.offAllNamed(AppRoute.auth);
         break ;
     }
   }

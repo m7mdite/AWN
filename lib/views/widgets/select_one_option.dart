@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 
 class SelectOneOption extends StatelessWidget {
@@ -22,7 +22,7 @@ class SelectOneOption extends StatelessWidget {
           border: selectOption
               ? Border.all(color: AppColors.white, width: 2)
               : Border.all(),
-          borderRadius: AppThemeConstants.borderRadius,
+          borderRadius: AppShapes.borderRadius,
           image: DecorationImage(
               image: AssetImage("images/images_asnan/asnan6.jpeg"),
               fit: BoxFit.cover,

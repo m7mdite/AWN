@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../controllers/public_controllers/public_controller.dart';
+import '../../../services/session_service.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 
@@ -11,7 +12,7 @@ class ChangePasswordScreen extends StatelessWidget {
   final TextEditingController oldPasswordController = TextEditingController();
   final TextEditingController newPasswordController = TextEditingController();
   final TextEditingController confirmPasswordController = TextEditingController();
-  final PublicController controller = Get.find(); // أو PublicController
+  final PublicController controller = Get.find(); 
 
   ChangePasswordScreen({super.key});
 
@@ -62,7 +63,7 @@ class ChangePasswordScreen extends StatelessWidget {
                   padding: EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     color: AppColors.white70,
-                    borderRadius: AppThemeConstants.borderRadius,
+                    borderRadius: AppShapes.borderRadius,
                     border: Border.all(color: AppColors.primary, width: 1.5),
                     boxShadow: [BoxShadow(color: AppColors.black12, blurRadius: 8)],
                   ),
@@ -75,7 +76,7 @@ class ChangePasswordScreen extends StatelessWidget {
                         decoration: InputDecoration(
                           labelText: 'كلمة المرور الحالية',
                           prefixIcon: Icon(Icons.lock_outline),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(borderRadius: AppShapes.borderRadius),
                         ),
                       ),
                       SizedBox(height: 20),
@@ -86,7 +87,7 @@ class ChangePasswordScreen extends StatelessWidget {
                         decoration: InputDecoration(
                           labelText: 'كلمة المرور الجديدة',
                           prefixIcon: Icon(Icons.lock_open),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(borderRadius: AppShapes.borderRadius),
                         ),
                       ),
                       SizedBox(height: 20),
@@ -97,7 +98,7 @@ class ChangePasswordScreen extends StatelessWidget {
                         decoration: InputDecoration(
                           labelText: 'تأكيد كلمة المرور الجديدة',
                           prefixIcon: Icon(Icons.lock_outline),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          border: OutlineInputBorder(borderRadius: AppShapes.borderRadius),
                         ),
                       ),
                       SizedBox(height: 40),
@@ -111,7 +112,7 @@ class ChangePasswordScreen extends StatelessWidget {
                           foregroundColor: AppColors.white,
                           padding: EdgeInsets.symmetric(horizontal: 30, vertical: 14),
                           shape: RoundedRectangleBorder(
-                            borderRadius: AppThemeConstants.borderRadius,
+                            borderRadius: AppShapes.borderRadius,
                           ),
                         ),
                       ),
@@ -148,8 +149,9 @@ class ChangePasswordScreen extends StatelessWidget {
     // استدعاء دالة تغيير كلمة المرور من الـ Controller
     bool success = await controller.changePassword(oldPass, newPass);
     if (success) {
-      Get.back(); // العودة للإعدادات
-      Get.snackbar('نجاح', 'تم تغيير كلمة المرور بنجاح');
+      // الباك أبطل التوكن الحالي، فنُنهي الجلسة محليًا ونطلب تسجيل دخول جديد
+      await SessionService.endSessionLocally(
+          message: 'تم تغيير كلمة المرور بنجاح، سجّل الدخول من جديد');
     } else {
       Get.snackbar('فشل', 'فشل تغيير كلمة المرور. تأكد من صحة الكلمة الحالية');
     }

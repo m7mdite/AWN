@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 
 /// زر دائري "مضيء" (بستايل ضوء/lightbulb) لتشغيل أي عملية تنبؤ اختيارية.
 /// قابل لإعادة الاستخدام: التنبؤ بإمكانية العلاج (كهرماني/lightbulb
@@ -25,7 +25,7 @@ class PredictionLightButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: isLoading ? null : onTap,
-      borderRadius: AppThemeConstants.borderRadius,
+      borderRadius: AppShapes.borderRadius,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

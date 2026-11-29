@@ -137,27 +137,27 @@ class UnifiedSettingController extends GetxController {
   }
 
   void toEditProfile() {
-    Get.toNamed(AppRroute.unifiedEditProfile);
+    Get.toNamed(AppRoute.unifiedEditProfile);
   }
 
   void toShowProfile() {
-    Get.toNamed(AppRroute.unifiedProfileScreen);
+    Get.toNamed(AppRoute.unifiedProfileScreen);
   }
 
   void toChangePassword() {
-    Get.toNamed(AppRroute.changePassword);
+    Get.toNamed(AppRoute.changePassword);
   }
 
   void toPrivacyPolicy() {
-    Get.toNamed(AppRroute.privacyPolicy);
+    Get.toNamed(AppRoute.privacyPolicy);
   }
 
   void toContactSupport() {
-    Get.toNamed(AppRroute.contactSupport);
+    Get.toNamed(AppRoute.contactSupport);
   }
 
   void toVerifypage() {
-    Get.toNamed(AppRroute.viewVerify);
+    Get.toNamed(AppRoute.viewVerify);
   }
 
   Future<void> uploadVerifyDocument() async {

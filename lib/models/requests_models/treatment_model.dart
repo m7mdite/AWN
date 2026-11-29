@@ -36,11 +36,14 @@ class CaseType {
     caseType = json['case_type'];
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = sId;
-    data['case_type'] = caseType;
-    return data;
+  // Map<String, dynamic> toJson() {
+  //   final Map<String, dynamic> data = <String, dynamic>{};
+  //   data['_id'] = sId;
+  //   data['case_type'] = caseType;
+  //   return data;
+  // }
+  String toJson() {
+    return sId ?? "";
   }
 }
 

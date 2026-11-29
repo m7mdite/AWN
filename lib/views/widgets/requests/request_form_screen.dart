@@ -3,24 +3,24 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 
-import '../../controllers/patient_controller/patient_request_controller.dart';
-import '../../controllers/requests_controllers/fill_request_controller.dart';
-import '../../utils/app_constants/app_images_constant.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
-import '../../utils/app_constants/colors_constant.dart';
-import '../widgets/botton_controller.dart';
-import '../widgets/prediction_light_button.dart';
-import '../widgets/select_one_option.dart';
-import '../widgets/tooth_picker_field.dart';
+import '../../../controllers/patient_controller/patient_request_controller.dart';
+import '../../../controllers/requests_controllers/fill_request_controller.dart';
+import '../../../utils/app_constants/app_images_constant.dart';
+import '../../../utils/app_constants/app_shapes.dart';
+import '../../../utils/app_constants/colors_constant.dart';
+import '../app_button.dart';
+import '../prediction_light_button.dart';
+import '../select_one_option.dart';
+import '../tooth_picker_field.dart';
 
-class ModifiedRequest extends StatelessWidget {
+class RequestFormScreen extends StatelessWidget {
   final FillRequestControllerImp controller = Get.put(
     FillRequestControllerImp(),
   );
   final PatientRequestControllerImp patientRequestControllerImp =
       Get.find<PatientRequestControllerImp>();
   final Widget? bottomNavigationBar;
-  ModifiedRequest({super.key, this.bottomNavigationBar});
+  RequestFormScreen({super.key, this.bottomNavigationBar});
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +39,7 @@ class ModifiedRequest extends StatelessWidget {
         ),
         color: const Color.fromARGB(0, 255, 255, 255),
         border: Border.all(color: AppColors.white, width: 2, strokeAlign: 10),
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
       ),
       child: Scaffold(
         bottomNavigationBar: bottomNavigationBar,
@@ -100,7 +100,7 @@ class ModifiedRequest extends StatelessWidget {
                                             5
                                       ? AppColors.warning.shade100
                                       : AppColors.success.shade100,
-                                  borderRadius: AppThemeConstants.borderRadius,
+                                  borderRadius: AppShapes.borderRadius,
                                 ),
                                 child: Text(
                                   'القيمة المختارة: ${controller.selectedPainSeverity.value}',
@@ -339,7 +339,7 @@ class ModifiedRequest extends StatelessWidget {
                         Text("هل هي حامل؟ "),
                         Row(
                           children: [
-                            BottonContainer(
+                            AppButton(
                               body: "لا",
                               selected:
                                   controller
@@ -357,7 +357,7 @@ class ModifiedRequest extends StatelessWidget {
                               },
                             ),
                             SizedBox(width: 20),
-                            BottonContainer(
+                            AppButton(
                               body: "نعم",
                               selected:
                                   controller
@@ -389,46 +389,6 @@ class ModifiedRequest extends StatelessWidget {
                     },
                   ),
                   BreakContainer(),
-                  // Row(
-                  //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  //   children: [
-                  //     Text("اختر السن المراد معالجته من هنا"),
-                  //     InkWell(
-                  //       onTap: () {
-                  //         showToothLocationMap();
-                  //       },
-                  //       child: Column(
-                  //         children: [
-                  //           FaIcon(
-                  //             FontAwesomeIcons.tooth,
-                  //             color: AppColors.primary,
-                  //           ),
-                  //           Text(
-                  //             "تلميح!",
-                  //             style: TextStyle(color: AppColors.primary),
-                  //           ),
-                  //         ],
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
-                  // SizedBox(height: 10),
-                  // RowContainerWithTitle(
-                  //   title: "رقم السن :  ",
-                  //   text: controller
-                  //       .treatmentRequestModel
-                  //       .requestion!
-                  //       .toothLocation,
-                  //   onChanged: (p0) {
-                  //     controller
-                  //             .treatmentRequestModel
-                  //             .requestion!
-                  //             .toothLocation =
-                  //         p0;
-                  //   },
-                  // ),
-
-                  // زر اختيار السن: يفتح نافذة فيها المخطط بدل عرضه داخل النموذج
                   ToothPickerField(
                     selected: controller
                         .treatmentRequestModel
@@ -505,7 +465,7 @@ class ModifiedRequest extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       Text("هل تعاني من أمراض مزمنة؟  "),
-                      BottonContainer(
+                      AppButton(
                         body: "نعم",
                         selected: controller.chronicDiseases == true,
                         onTap: () {
@@ -513,7 +473,7 @@ class ModifiedRequest extends StatelessWidget {
                           controller.update();
                         },
                       ),
-                      BottonContainer(
+                      AppButton(
                         body: "لا",
                         selected: controller.chronicDiseases == false,
                         onTap: () {
@@ -545,7 +505,7 @@ class ModifiedRequest extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       Text("هل تتناول أدوية أو مكملات؟"),
-                      BottonContainer(
+                      AppButton(
                         body: "لا",
                         selected: controller.medicines == false,
                         onTap: () {
@@ -553,7 +513,7 @@ class ModifiedRequest extends StatelessWidget {
                           controller.update();
                         },
                       ),
-                      BottonContainer(
+                      AppButton(
                         body: "نعم",
                         selected: controller.medicines == true,
                         onTap: () {
@@ -582,7 +542,7 @@ class ModifiedRequest extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       Text("      هل تمت معالجته سابقًا؟"),
-                      BottonContainer(
+                      AppButton(
                         body: "لا",
                         selected: controller.previousTreatment == false,
                         onTap: () {
@@ -595,7 +555,7 @@ class ModifiedRequest extends StatelessWidget {
                           controller.update();
                         },
                       ),
-                      BottonContainer(
+                      AppButton(
                         body: "نعم",
                         selected: controller.previousTreatment == true,
                         onTap: () {
@@ -789,11 +749,11 @@ class SelectFromItems extends StatelessWidget {
             isExpanded: false,
             icon: FaIcon(FontAwesomeIcons.tooth, color: AppColors.primary),
             menuMaxHeight: Get.height * 0.5,
-            borderRadius: AppThemeConstants.borderRadius,
+            borderRadius: AppShapes.borderRadius,
             decoration: InputDecoration(
               border: OutlineInputBorder(
                 gapPadding: 10,
-                borderRadius: AppThemeConstants.borderRadius,
+                borderRadius: AppShapes.borderRadius,
                 borderSide: BorderSide.none,
               ),
             ),

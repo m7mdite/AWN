@@ -47,7 +47,7 @@ class ConversationsController extends GetxController {
 
   void goToChat(String conversationId, OtherPartyProfile otherPartyProfile) {
     Get.toNamed(
-      AppRroute.chat,
+      AppRoute.chat,
       arguments: {
         'conversationId': conversationId,
         'otherPartyProfile': otherPartyProfile,

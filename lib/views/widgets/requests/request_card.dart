@@ -6,7 +6,7 @@ import '../../../controllers/public_controllers/unified_setting_controller.dart'
 import '../../../controllers/theme_controller.dart';
 import '../../../models/requests_models/treatment_request_model.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../../utils/app_constants/tooth_chart_data.dart';
 import '../../../utils/app_constants/tooth_constants.dart';
@@ -21,18 +21,16 @@ class RequestCard extends StatelessWidget {
 
   RequestCard({super.key, required this.requestModel, this.onTap});
 
-  // ✅ لون الـ divider والخلفية الداخلية حسب الثيم
   Color get _innerBg => AppColors.cardColor;
   Color get _dividerColor => AppColors.borderColor;
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ThemeController>(
-      // ✅
+       
       builder: (_) {
         final String role = settingController.role.value;
 
-        // لون الـ gender border/shadow — ثابت دلالياً (مو ثيم)
         final Color genderColor = requestModel.requestion!.gender == 'male'
             ? AppColors.primary
             : requestModel.requestion!.gender == 'female'
@@ -52,8 +50,8 @@ class RequestCard extends StatelessWidget {
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.linearToSrgbGamma(),
               ),
-              color: AppColors.cardColor, // ✅ بدل white
-              borderRadius: AppThemeConstants.borderRadius,
+              color: AppColors.cardColor,  
+              borderRadius: AppShapes.borderRadius,
               boxShadow: [
                 BoxShadow(color: genderColor, blurRadius: 20, spreadRadius: 1),
               ],
@@ -77,7 +75,7 @@ class RequestCard extends StatelessWidget {
                         return Text(
                           name.isEmpty ? "غير محدد" : name,
                           style: TextStyle(
-                            color: AppColors.textPrimary, // ✅
+                            color: AppColors.textPrimary,  
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
                             shadows: [
@@ -99,7 +97,7 @@ class RequestCard extends StatelessWidget {
                 Divider(
                   color: _dividerColor,
                   height: 8,
-                ), // ✅ بدل Container أبيض
+                ),
                 // ===== المادة والحالة =====
                 Row(
                   mainAxisSize: MainAxisSize.min,
@@ -118,10 +116,24 @@ class RequestCard extends StatelessWidget {
                         ),
                       ),
                     ],
+                    if(requestModel.courseInfo == null)...[
+                      Text(
+                        "العمر",
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                      Flexible(
+                        child: _infoChip(
+                          requestModel.requestion!.age ?? "",
+                        ),
+                      ),
+                    ],
                     Container(
                       width: 2,
                       height: 20,
-                      color: _dividerColor, // ✅
+                      color: _dividerColor,  
                       margin: const EdgeInsets.symmetric(horizontal: 4),
                     ),
                     Text(
@@ -137,7 +149,7 @@ class RequestCard extends StatelessWidget {
                   ],
                 ),
 
-                Divider(color: _dividerColor, height: 8), // ✅
+                Divider(color: _dividerColor, height: 8),  
                 // ===== شدة الألم ووقته =====
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -168,7 +180,7 @@ class RequestCard extends StatelessWidget {
                                       ? (i < 2
                                             ? AppColors.errorAccent
                                             : AppColors.error)
-                                      : _innerBg, // ✅
+                                      : _innerBg,  
                                   border: Border.all(color: AppColors.primary),
                                   borderRadius: BorderRadius.circular(30),
                                 ),
@@ -193,7 +205,7 @@ class RequestCard extends StatelessWidget {
                   ],
                 ),
 
-                Divider(color: _dividerColor, height: 8), // ✅
+                Divider(color: _dividerColor, height: 8),  
                                 CaseProgressStrip(requestModel: requestModel),
 
                 // ===== تنبيه المشرف =====
@@ -217,13 +229,12 @@ class RequestCard extends StatelessWidget {
     );
   }
 
-  // ✅ chip نصي موحد
   Widget _infoChip(String text) {
     return Container(
       padding: const EdgeInsets.all(2),
       margin: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: AppColors.cardColor, // ✅
+        color: AppColors.cardColor,  
         boxShadow: [
           BoxShadow(
             color: AppColors.borderColor,
@@ -232,19 +243,18 @@ class RequestCard extends StatelessWidget {
             offset: const Offset(1, 1),
           ),
         ],
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
       ),
-      child: Text(text, style: TextStyle(color: AppColors.textPrimary)), // ✅
+      child: Text(text, style: TextStyle(color: AppColors.textPrimary)),  
     );
   }
 
-  // ✅ chip يقبل widget داخله
   Widget _infoChipWidget(Widget child) {
     return Container(
       padding: const EdgeInsets.all(2),
       margin: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: AppColors.cardColor, // ✅
+        color: AppColors.cardColor,  
         boxShadow: [
           BoxShadow(
             color: AppColors.borderColor,
@@ -253,7 +263,7 @@ class RequestCard extends StatelessWidget {
             offset: const Offset(1, 1),
           ),
         ],
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
       ),
       child: child,
     );

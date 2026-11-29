@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 
-class BottonContainer extends StatelessWidget {
+class AppButton extends StatelessWidget {
   final String body;
   final void Function()? onTap;
   final bool selected;
@@ -11,7 +11,7 @@ class BottonContainer extends StatelessWidget {
   final double? paddingVertical;
   final double? fontSize;
   final Color? color;
-  const BottonContainer(
+  const AppButton(
       {super.key,
       required this.body,
       this.onTap,
@@ -43,7 +43,7 @@ class BottonContainer extends StatelessWidget {
             color: !selected ? AppColors.successAccent : AppColors.primaryAccent,
             width: 1,
           ),
-          borderRadius: AppThemeConstants.borderRadius,
+          borderRadius: AppShapes.borderRadius,
           boxShadow: [
             BoxShadow(
               color: const Color.fromARGB(87, 0, 0, 0),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../controllers/public_controllers/public_controller.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 
 class ReportUserDialog extends StatefulWidget {
@@ -56,7 +56,7 @@ class _ReportUserDialogState extends State<ReportUserDialog> {
         padding: EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: AppThemeConstants.borderRadius,
+          borderRadius: AppShapes.borderRadius,
           border: Border.all(color: AppColors.errorAccent, width: 1.5, strokeAlign: 10),
           boxShadow: [BoxShadow(color: AppColors.black12, blurRadius: 10)],
         ),
@@ -118,7 +118,7 @@ class _ReportUserDialogState extends State<ReportUserDialog> {
                 elevation: 5,
                 padding: EdgeInsets.symmetric(horizontal: 30, vertical: 12),
                 shape: RoundedRectangleBorder(
-                  borderRadius:AppThemeConstants.borderRadius
+                  borderRadius:AppShapes.borderRadius
                 ),
               ),
             ),

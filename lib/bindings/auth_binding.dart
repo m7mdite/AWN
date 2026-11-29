@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import '../controllers/auth_controllers/auth_controller.dart';
 import '../controllers/auth_controllers/login_controller.dart';
-import '../services/remote/public_remotes/auth_remote.dart';
+import '../services/remote/auth_remote.dart';
 import '../controllers/auth_controllers/register_controller.dart';
 
 class AuthBinding extends Bindings {

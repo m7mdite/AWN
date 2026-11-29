@@ -10,7 +10,7 @@ import '../../controllers/student_controllers/main_student_controller.dart';
 import '../../models/home_model.dart';
 import '../../services/local_storge/local_user_storage.dart';
 import '../../utils/app_constants/app_images_constant.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../patient_views/dialog_request/dialog_send_request.dart';
 import '../widgets/custom_app_bar.dart';
@@ -28,7 +28,7 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background, // ✅
+      backgroundColor: AppColors.background,  
       appBar: CustomAppBar(
         title: "الرئيسية",
         actions: [
@@ -38,7 +38,7 @@ class HomeScreen extends StatelessWidget {
               final localStorage = Get.find<LocalUserStorage>();
               final String? token = await localStorage.getToken();
               if (token != null) {
-                Get.toNamed(AppRroute.conversations);
+                Get.toNamed(AppRoute.conversations);
               } else {
                 submitGuest();
               }
@@ -50,7 +50,7 @@ class HomeScreen extends StatelessWidget {
               final localStorage = Get.find<LocalUserStorage>();
               final String? token = await localStorage.getToken();
               if (token != null) {
-                Get.toNamed(AppRroute.notificationsView);
+                Get.toNamed(AppRoute.notificationsView);
               } else {
                 submitGuest();
               }
@@ -66,7 +66,7 @@ class HomeScreen extends StatelessWidget {
               final localStorage = Get.find<LocalUserStorage>();
               final String? token = await localStorage.getToken();
               if (token != null) {
-                Get.toNamed(AppRroute.unifiedProfileScreen);
+                Get.toNamed(AppRoute.unifiedProfileScreen);
               } else {
                 submitGuest();
               }
@@ -209,7 +209,7 @@ class HomeScreen extends StatelessWidget {
               ),
               border: Border.all(
                   color: AppColors.primary, width: 2, strokeAlign: 10),
-              borderRadius: AppThemeConstants.borderRadius,
+              borderRadius: AppShapes.borderRadius,
               boxShadow: [
                 BoxShadow(
                   color: AppColors.primary300,
@@ -254,7 +254,7 @@ class HomeScreen extends StatelessWidget {
                           horizontal: 10, vertical: 3),
                       decoration: BoxDecoration(
                         color: AppColors.white24,
-                        borderRadius: AppThemeConstants.borderRadius,
+                        borderRadius: AppShapes.borderRadius,
                       ),
                       child: Text(
                         'الإجمالي: ${stats.total ?? 0}',
@@ -446,7 +446,7 @@ class HomeScreen extends StatelessWidget {
                           color: adv.image?.url == null
                               ? AppColors.primary400
                               : null,
-                          borderRadius: AppThemeConstants.borderRadius,
+                          borderRadius: AppShapes.borderRadius,
                           boxShadow: [
                             BoxShadow(
                                 color: AppColors.black12,
@@ -463,7 +463,7 @@ class HomeScreen extends StatelessWidget {
                               child: Container(
                                 padding: const EdgeInsets.all(12),
                                 decoration: const BoxDecoration(
-                                  borderRadius: AppThemeConstants.borderRadius,
+                                  borderRadius: AppShapes.borderRadius,
                                   gradient: LinearGradient(
                                     begin: Alignment.bottomCenter,
                                     end: Alignment.topCenter,
@@ -502,7 +502,7 @@ class HomeScreen extends StatelessWidget {
                           color: controller.currentAdvIndex.value == i
                               ? AppColors.primary
                               : AppColors.grey300,
-                          borderRadius: AppThemeConstants.borderRadius,
+                          borderRadius: AppShapes.borderRadius,
                         ),
                       ));
                 }),
@@ -540,13 +540,13 @@ class HomeScreen extends StatelessWidget {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: AppThemeConstants.borderRadius,
+      borderRadius: AppShapes.borderRadius,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
           color: AppColors.surface.withValues(alpha: 0.9),
           border: Border.all(width: 1, color: color, strokeAlign: 10),
-          borderRadius: AppThemeConstants.borderRadius,
+          borderRadius: AppShapes.borderRadius,
           boxShadow: [
             BoxShadow(
               color: color.withValues(alpha: 0.2),
@@ -609,7 +609,7 @@ class HomeScreen extends StatelessWidget {
                             }
                           }
 
-                          // Get.toNamed(AppRroute.feed);
+                          // Get.toNamed(AppRoute.feed);
                         } else {
                           Get.dialog(SubmitDialog(
                             title: "تنبيه",
@@ -617,7 +617,7 @@ class HomeScreen extends StatelessWidget {
                                 "هذه الميزة متاحة فقط للمستخدمين المسجلين.",
                             agreeBottontitle: "تسجيل الدخول",
                             onTapSubmit: () {
-                              Get.offAllNamed(AppRroute.auth);
+                              Get.offAllNamed(AppRoute.auth);
                             },
                           ));
                         }
@@ -647,8 +647,8 @@ class HomeScreen extends StatelessWidget {
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: AppColors.cardColor
-                            .withValues(alpha: 0.95), // ✅ بدل white
-                        borderRadius: AppThemeConstants.borderRadius,
+                            .withValues(alpha: 0.95),  
+                        borderRadius: AppShapes.borderRadius,
                         border: Border.all(color: AppColors.primary, width: 1),
                         boxShadow: [
                           BoxShadow(
@@ -683,7 +683,7 @@ class HomeScreen extends StatelessWidget {
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 12,
-                                    color: AppColors.textPrimary, // ✅
+                                    color: AppColors.textPrimary,  
                                   ),
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -693,7 +693,7 @@ class HomeScreen extends StatelessWidget {
                           const SizedBox(height: 6),
                           if (firstImageUrl != null) ...[
                             ClipRRect(
-                              borderRadius: AppThemeConstants.borderRadius,
+                              borderRadius: AppShapes.borderRadius,
                               child: Image.network(
                                 firstImageUrl,
                                 height: 120,
@@ -715,7 +715,7 @@ class HomeScreen extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 13,
-                              color: AppColors.textPrimary, // ✅
+                              color: AppColors.textPrimary,  
                             ),
                           ),
                           const SizedBox(height: 6),
@@ -727,7 +727,7 @@ class HomeScreen extends StatelessWidget {
                               Text('${post.countLikes ?? 0}',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: AppColors.textSecondary, // ✅
+                                    color: AppColors.textSecondary,  
                                   )),
                               const SizedBox(width: 12),
                               Icon(Icons.comment_outlined,
@@ -736,7 +736,7 @@ class HomeScreen extends StatelessWidget {
                               Text('${post.countComments ?? 0}',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: AppColors.textSecondary, // ✅
+                                    color: AppColors.textSecondary,  
                                   )),
                             ],
                           ),
@@ -761,7 +761,7 @@ void submitGuest() {
       question: "هذه الميزة متاحة فقط للمستخدمين المسجلين.",
       agreeBottontitle: "تسجيل الدخول",
       onTapSubmit: () {
-        Get.offAllNamed(AppRroute.auth);
+        Get.offAllNamed(AppRoute.auth);
       },
     ),
   );

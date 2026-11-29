@@ -26,7 +26,7 @@ class CustomPhotoAppBar extends StatelessWidget {
               color: AppColors.white,
               spreadRadius: 5,
               blurRadius: 5,
-              offset: Offset(0, 3), // تغيير اتجاه الظل
+              offset: Offset(0, 3), 
             ),
             BoxShadow(
               color: AppColors.white,

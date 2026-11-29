@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../views/request_views/modified_request.dart';
-import '../../../views/widgets/botton_controller.dart';
+import '../../widgets/requests/request_form_screen.dart';
+import '../../widgets/app_button.dart';
 
 class DialogUpdateRequest extends StatelessWidget {
   final void Function()? update;
@@ -9,14 +9,14 @@ class DialogUpdateRequest extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ModifiedRequest(
+    return RequestFormScreen(
       bottomNavigationBar: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         mainAxisSize: MainAxisSize.min,
         children: [
           
-          BottonContainer(body: "تعديل", onTap: (){update!();},paddingHorizontal: 20,paddingVertical: 5,),
-          BottonContainer(
+          AppButton(body: "تعديل", onTap: (){update!();},paddingHorizontal: 20,paddingVertical: 5,),
+          AppButton(
             body: "إلغاء",
             onTap: (){
               cancel!();

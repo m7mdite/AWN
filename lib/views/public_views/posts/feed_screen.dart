@@ -3,11 +3,11 @@ import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 
 import '../../../app_route.dart';
-import '../../../controllers/post_controllers/post_controller.dart';
+import '../../../controllers/public_controllers/post_controller.dart';
 import '../../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../../controllers/theme_controller.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_photo_app_bar.dart';
@@ -64,7 +64,7 @@ class _FeedScreenState extends State<FeedScreen> {
     return GetBuilder<ThemeController>(
       builder: (_) {
         return Scaffold(
-          backgroundColor: AppColors.background, // ✅
+          backgroundColor: AppColors.background,  
           appBar: CustomAppBar(
             leading: Obx(
               () => CustomPhotoAppBar(pic: profilePic.profilePicture.value),
@@ -101,17 +101,16 @@ class _FeedScreenState extends State<FeedScreen> {
                                 horizontal: 20,
                               ),
                               decoration: BoxDecoration(
-                                // ✅ خلفية الثيم بدل الصورة الثابتة
                                 image: DecorationImage(
                                   image: AssetImage(AppImages.authBackground),
                                   fit: BoxFit.cover,
                                 ),
-                                borderRadius: AppThemeConstants.borderRadius,
+                                borderRadius: AppShapes.borderRadius,
                                 border: Border(
                                   right: BorderSide(color: AppColors.primary),
                                   bottom: BorderSide(
                                     color: AppColors.primary,
-                                  ), // ✅
+                                  ),  
                                 ),
                               ),
                               child: Center(
@@ -166,19 +165,19 @@ class _FeedScreenState extends State<FeedScreen> {
                                 selected: isSelected,
                                 onSelected: (_) =>
                                     controller.setFilter(option.value),
-                                backgroundColor: AppColors.cardColor, // ✅
+                                backgroundColor: AppColors.cardColor,  
                                 selectedColor: AppColors.primary100,
                                 checkmarkColor: AppColors.primary,
                                 labelStyle: TextStyle(
                                   color: isSelected
                                       ? AppColors.primary800
-                                      : AppColors.textSecondary, // ✅
+                                      : AppColors.textSecondary,  
                                   fontWeight: isSelected
                                       ? FontWeight.bold
                                       : FontWeight.normal,
                                 ),
                                 shape: ContinuousRectangleBorder(
-                                  borderRadius: AppThemeConstants.borderRadius,
+                                  borderRadius: AppShapes.borderRadius,
                                   side: BorderSide(
                                     color: isSelected? AppColors.primary:AppColors.borderColor
                                   )
@@ -187,7 +186,7 @@ class _FeedScreenState extends State<FeedScreen> {
                                 //   side: BorderSide(
                                 //     color: isSelected
                                 //         ? AppColors.primary
-                                //         : AppColors.borderColor, // ✅
+                                //         : AppColors.borderColor,  
                                 //     width: 1.5,
                                 //   ),
                                 // ),
@@ -204,7 +203,7 @@ class _FeedScreenState extends State<FeedScreen> {
                 // ===== قائمة البوستات =====
                 Expanded(
                   child: RefreshIndicator(
-                    color: AppColors.primary, // ✅
+                    color: AppColors.primary,  
                     onRefresh: () => controller.currentFilter.value == 'me'
                         ? controller.fetchMyPosts()
                         : controller.fetchPosts(refresh: true),
@@ -227,7 +226,7 @@ class _FeedScreenState extends State<FeedScreen> {
                               'لسا ما نشرت أي منشور حتى الآن',
                               style: TextStyle(
                                 color: AppColors.textSecondary,
-                              ), // ✅
+                              ),  
                             ),
                           );
                         }
@@ -249,7 +248,7 @@ class _FeedScreenState extends State<FeedScreen> {
                                     onDislike: () =>
                                         controller.dislikePost(post.sId!),
                                     onComment: () => Get.toNamed(
-                                      AppRroute.postDetail,
+                                      AppRoute.postDetail,
                                       arguments: post.sId,
                                     ),
                                     onEdit: () => Get.to(
@@ -279,7 +278,7 @@ class _FeedScreenState extends State<FeedScreen> {
                             'لا توجد بوستات بعد، كن أول من ينشر!',
                             style: TextStyle(
                               color: AppColors.textSecondary,
-                            ), // ✅
+                            ),  
                           ),
                         );
                       }
@@ -313,7 +312,7 @@ class _FeedScreenState extends State<FeedScreen> {
                                   onDislike: () =>
                                       controller.dislikePost(post.sId!),
                                   onComment: () => Get.toNamed(
-                                    AppRroute.postDetail,
+                                    AppRoute.postDetail,
                                     arguments: post.sId,
                                   ),
                                   onEdit: () =>

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../views/widgets/auth_text_form_field.dart';
 
 import '../../controllers/auth_controllers/auth_controller.dart';
@@ -19,7 +19,7 @@ class LoginForm extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
           color: AppColors.white.withValues(alpha: 0.92),
-          borderRadius: AppThemeConstants.borderRadius,
+          borderRadius: AppShapes.borderRadius,
           border: Border.all(color: AppColors.white, width: 1.5),
           boxShadow: [
             BoxShadow(
@@ -61,7 +61,7 @@ class LoginForm extends StatelessWidget {
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
                     ),
-                    borderRadius: AppThemeConstants.borderRadius,
+                    borderRadius: AppShapes.borderRadius,
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.primary300.withValues(alpha: 0.4),
@@ -72,7 +72,7 @@ class LoginForm extends StatelessWidget {
                   ),
                   child: InkWell(
                     onTap: () => controller.login(),
-                    borderRadius: AppThemeConstants.borderRadius,
+                    borderRadius: AppShapes.borderRadius,
                     child: const Center(
                       child: Text(
                         "تسجيل الدخول",

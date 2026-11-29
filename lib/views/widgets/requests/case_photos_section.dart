@@ -7,14 +7,9 @@ import '../../../controllers/public_controllers/unified_setting_controller.dart'
 import '../../../models/requests_models/case_photos_model.dart';
 import '../../../models/requests_models/treatment_request_model.dart';
 import '../../../services/functions/show_image_preview.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 
-/// قسم "صور الحالة" (قبل / بعد المعالجة) داخل تفاصيل الطلب.
-/// - الطالب + طلب قيد المعالجة: يقدر يضيف أو يستبدل.
-///     * صورة قبل: مقفلة بعد أول تقييم مرحلي.
-///     * صورة بعد: تتطلب وجود صورة قبل، وتقبل الاستبدال حتى الإنهاء.
-/// - باقي الأدوار / الطلبات المكتملة: عرض فقط.
 class CasePhotosSection extends StatefulWidget {
   final TreatmentRequestModel requestModel;
   const CasePhotosSection({super.key, required this.requestModel});
@@ -73,7 +68,7 @@ class _CasePhotosSectionState extends State<CasePhotosSection> {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: AppColors.cardColor,
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
         border: Border.all(color: AppColors.borderColor),
       ),
       child: Column(
@@ -134,7 +129,7 @@ class _CasePhotosSectionState extends State<CasePhotosSection> {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: AppColors.warning.withValues(alpha: 0.12),
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
         border: Border.all(color: AppColors.warning),
       ),
       child: Row(
@@ -170,7 +165,7 @@ class _CasePhotosSectionState extends State<CasePhotosSection> {
         AspectRatio(
           aspectRatio: 1,
           child: ClipRRect(
-            borderRadius: AppThemeConstants.borderRadius,
+            borderRadius: AppShapes.borderRadius,
             child: photo == null
                 ? _emptyBox('لا توجد صورة')
                 : GestureDetector(

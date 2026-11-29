@@ -17,7 +17,7 @@ import 'services/session_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
-  await ServerConfig.load(); // لازم قبل أي شي بيستخدم ApiLink
+  await ServerConfig.load(); 
 
   Get.put(SecureStorageService(), permanent: true);
   Get.put(LocalUserStorage(), permanent: true);
@@ -26,8 +26,6 @@ Future<void> main() async {
   Crud.onSessionExpired = SessionService.expireSession;
   Get.put(NotificationController(), permanent: true);
   Get.put(UnifiedProfileRemote(Get.find()), permanent: true);
-
-  // WebSocketService: شوف الملاحظة تحت
   Get.put(WebSocketService(), permanent: true);
 
   runApp(const MyApp());
@@ -44,11 +42,11 @@ class MyApp extends StatelessWidget {
           locale: const Locale('ar'),
           initialBinding: GeneralBinding(),
           debugShowCheckedModeBanner: false,
-          title: 'final',
+          title: 'AWN',
           getPages: routes,
           // أول تشغيل: شاشة الإعداد. بعدها: splash العادي
           initialRoute:
-              ServerConfig.isConfigured ? AppRroute.splash : '/server-setup',
+              ServerConfig.isConfigured ? AppRoute.splash : '/server-setup',
         );
       },
     );

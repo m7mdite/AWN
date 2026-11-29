@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:get/get.dart';
 import '../../../app_route.dart';
-import '../../../controllers/post_controllers/post_controller.dart';
+import '../../../controllers/public_controllers/post_controller.dart';
 import '../../../controllers/theme_controller.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 import 'post_card.dart';
@@ -31,14 +31,14 @@ class _PendingPostsScreenState extends State<PendingPostsScreen> {
     return GetBuilder<ThemeController>(
       builder: (_) {
         return Scaffold(
-          backgroundColor: AppColors.background, // ✅
+          backgroundColor: AppColors.background,  
           appBar: CustomAppBar(
             title: "المنشورات المعلقة",
             centerTitle: true,
             notifacation: false,
           ),
           body: RefreshIndicator(
-            color: AppColors.primary, // ✅
+            color: AppColors.primary,  
             onRefresh: () => controller.fetchPendingPosts(),
             child: Obx(() {
               if (controller.isLoadingPending.value &&
@@ -53,14 +53,14 @@ class _PendingPostsScreenState extends State<PendingPostsScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Icon(Icons.hourglass_empty,
-                          size: 64, color: AppColors.grey400), // ✅
+                          size: 64, color: AppColors.grey400),  
                       const SizedBox(height: 16),
                       Text(
                         'لا توجد منشورات معلقة',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w500,
-                          color: AppColors.textSecondary, // ✅
+                          color: AppColors.textSecondary,  
                         ),
                       ),
                     ],
@@ -82,12 +82,12 @@ class _PendingPostsScreenState extends State<PendingPostsScreen> {
                           margin: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 8),
                           decoration: BoxDecoration(
-                            color: AppColors.cardColor, // ✅
+                            color: AppColors.cardColor,  
                             border: Border.all(
                               color: AppColors.warning.withValues(alpha: 0.5),
                               width: 2,
                             ),
-                            borderRadius: AppThemeConstants.borderRadius,
+                            borderRadius: AppShapes.borderRadius,
                             boxShadow: [
                               BoxShadow(
                                 color: AppColors.warning.withValues(alpha: 0.1),
@@ -104,7 +104,7 @@ class _PendingPostsScreenState extends State<PendingPostsScreen> {
                                 onDislike: () =>
                                     controller.dislikePost(post.sId!),
                                 onComment: () => Get.toNamed(
-                                    AppRroute.postDetail,
+                                    AppRoute.postDetail,
                                     arguments: post.sId),
                               ),
                               // badge "قيد الانتظار"
@@ -116,7 +116,7 @@ class _PendingPostsScreenState extends State<PendingPostsScreen> {
                                       horizontal: 10, vertical: 4),
                                   decoration: BoxDecoration(
                                     color: AppColors.warning,
-                                    borderRadius: AppThemeConstants.borderRadius,
+                                    borderRadius: AppShapes.borderRadius,
                                   ),
                                   child: const Text(
                                     'قيد الانتظار',

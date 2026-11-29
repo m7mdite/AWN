@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/notifications_controllers/notification_controller.dart';
 import '../../models/public_models/notification_model.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../widgets/custom_app_bar.dart';
 
@@ -31,7 +31,7 @@ class NotificationsView extends GetView<NotificationController> {
                     padding: const EdgeInsets.all(2),
                     decoration: BoxDecoration(
                       color: AppColors.error,
-                      borderRadius: AppThemeConstants.borderRadius,
+                      borderRadius: AppShapes.borderRadius,
                     ),
                     constraints: const BoxConstraints(
                       minWidth: 16,
@@ -50,7 +50,7 @@ class NotificationsView extends GetView<NotificationController> {
             ],
           )),
           PopupMenuButton<String>(
-            color: AppColors.surface, // ✅
+            color: AppColors.surface,  
             onSelected: (value) {
               switch (value) {
                 case 'mark_all_read':
@@ -66,14 +66,14 @@ class NotificationsView extends GetView<NotificationController> {
                 value: 'mark_all_read',
                 child: Text(
                   'تحديد الكل كمقروء',
-                  style: TextStyle(color: AppColors.textPrimary), // ✅
+                  style: TextStyle(color: AppColors.textPrimary),  
                 ),
               ),
               PopupMenuItem(
                 value: 'delete_all',
                 child: Text(
                   'حذف الكل',
-                  style: TextStyle(color: AppColors.textPrimary), // ✅
+                  style: TextStyle(color: AppColors.textPrimary),  
                 ),
               ),
             ],
@@ -109,7 +109,7 @@ class NotificationsView extends GetView<NotificationController> {
             'لا توجد إشعارات',
             style: TextStyle(
               fontSize: 18,
-              color: AppColors.textSecondary, // ✅
+              color: AppColors.textSecondary,  
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -118,7 +118,7 @@ class NotificationsView extends GetView<NotificationController> {
             'سيتم عرض الإشعارات الجديدة هنا',
             style: TextStyle(
               fontSize: 14,
-              color: AppColors.textSecondary, // ✅
+              color: AppColors.textSecondary,  
             ),
           ),
         ],
@@ -153,9 +153,8 @@ class NotificationsView extends GetView<NotificationController> {
         child: Container(
           margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           decoration: BoxDecoration(
-            // ✅ الإشعار المقروء يأخذ cardColor، وغير المقروء يأخذ primary50
             color: notification.isRead ? AppColors.cardColor : AppColors.primary50,
-            borderRadius: AppThemeConstants.borderRadius,
+            borderRadius: AppShapes.borderRadius,
             boxShadow: [
               BoxShadow(
                 color: AppColors.grey.withValues(alpha: 0.1),
@@ -186,7 +185,7 @@ class NotificationsView extends GetView<NotificationController> {
                                     ? FontWeight.normal
                                     : FontWeight.bold,
                                 fontSize: 16,
-                                color: AppColors.textPrimary, // ✅
+                                color: AppColors.textPrimary,  
                               ),
                             ),
                           ),
@@ -194,7 +193,7 @@ class NotificationsView extends GetView<NotificationController> {
                             _formatTime(notification.receivedAt),
                             style: TextStyle(
                               fontSize: 11,
-                              color: AppColors.textSecondary, // ✅
+                              color: AppColors.textSecondary,  
                             ),
                           ),
                         ],
@@ -204,7 +203,7 @@ class NotificationsView extends GetView<NotificationController> {
                         notification.body,
                         style: TextStyle(
                           fontSize: 14,
-                          color: AppColors.textSecondary, // ✅ بدل grey[700]/grey[900]
+                          color: AppColors.textSecondary, 
                         ),
                       ),
                       if (!notification.isRead)
@@ -252,7 +251,7 @@ class NotificationsView extends GetView<NotificationController> {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
       ),
       child: Icon(iconData, color: color, size: 24),
     );
@@ -278,10 +277,10 @@ class NotificationsView extends GetView<NotificationController> {
   void _showDeleteAllDialog() {
     Get.dialog(
       AlertDialog(
-        backgroundColor: AppColors.surface, // ✅
+        backgroundColor: AppColors.surface,  
         title: Text(
           'حذف الكل',
-          style: TextStyle(color: AppColors.textPrimary), // ✅
+          style: TextStyle(color: AppColors.textPrimary),  
         ),
         content: Text(
           'هل أنت متأكد من حذف جميع الإشعارات؟',

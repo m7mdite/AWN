@@ -34,7 +34,7 @@ import 'views/student_views/view_verify_page.dart';
 import 'views/widgets/ai/ai_chat_screen.dart';
 
 List<GetPage<dynamic>> routes = [
-  GetPage(name: AppRroute.onboarding, page: () => OnboardingScreen()),
+  GetPage(name: AppRoute.onboarding, page: () => OnboardingScreen()),
   GetPage(
     name: "/",
     page: () => SplashScreen(),
@@ -46,91 +46,91 @@ List<GetPage<dynamic>> routes = [
   // ========== AUTH ==========
 
   GetPage(
-    name: AppRroute.auth,
+    name: AppRoute.auth,
     page: () => AuthScreen(),
     binding: AuthBinding(),
   ),
 
   // مستخدمان في Get.offAllNamed داخل الـ controllers (بعد التسجيل/تسجيل الخروج)
   GetPage(
-    name: AppRroute.login,
+    name: AppRoute.login,
     page: () => AuthScreen(),
     binding: AuthBinding(),
   ),
   GetPage(
-    name: AppRroute.register,
+    name: AppRoute.register,
     page: () => AuthScreen(),
     binding: AuthBinding(),
   ),
 
   // ========== GENERAL ==========
-  GetPage(name: AppRroute.splash, page: () => const SplashScreen()),
-  GetPage(name: AppRroute.mainScreenGuest, page: () => MainScreenGuest()),
-  GetPage(name: AppRroute.notificationsView, page: () => NotificationsView()),
-  GetPage(name: AppRroute.conversations, page: () => const ConversationsScreen()),
-  GetPage(name: AppRroute.aiChat,page: () => AiChatScreen(),binding: AiChatBinding()),
-  GetPage(name: AppRroute.changePassword, page: () => ChangePasswordScreen()),
-  GetPage(name: AppRroute.privacyPolicy, page: () => PrivacyPolicyScreen()),
-  GetPage(name: AppRroute.contactSupport, page: () => ContactAdminScreen()),
+  GetPage(name: AppRoute.splash, page: () => const SplashScreen()),
+  GetPage(name: AppRoute.mainScreenGuest, page: () => MainScreenGuest()),
+  GetPage(name: AppRoute.notificationsView, page: () => NotificationsView()),
+  GetPage(name: AppRoute.conversations, page: () => const ConversationsScreen()),
+  GetPage(name: AppRoute.aiChat,page: () => AiChatScreen(),binding: AiChatBinding()),
+  GetPage(name: AppRoute.changePassword, page: () => ChangePasswordScreen()),
+  GetPage(name: AppRoute.privacyPolicy, page: () => PrivacyPolicyScreen()),
+  GetPage(name: AppRoute.contactSupport, page: () => ContactAdminScreen()),
 
   // ================================================== CHAT (with arguments) ==========
   GetPage(
-      name: AppRroute.chat,
+      name: AppRoute.chat,
       page: () {
         final args = Get.arguments as Map<String, dynamic>;
         return ChatScreen(otherPartyProfile: args['otherPartyProfile'],conversationId: args['conversationId']);
         }),
   // =========================================================== POSTS (Feed) ==========
-  GetPage(name: AppRroute.feed, page: () => FeedScreen(), binding: FeedBinding()),
-  GetPage(name: AppRroute.createPost, page: () => CreatePostScreen()),
-  GetPage(name: AppRroute.postDetail,page: () => PostDetailScreen(postId: Get.arguments)),
-  GetPage(name: AppRroute.pendingPosts, page: () => const PendingPostsScreen()),
+  GetPage(name: AppRoute.feed, page: () => FeedScreen(), binding: FeedBinding()),
+  GetPage(name: AppRoute.createPost, page: () => CreatePostScreen()),
+  GetPage(name: AppRoute.postDetail,page: () => PostDetailScreen(postId: Get.arguments)),
+  GetPage(name: AppRoute.pendingPosts, page: () => const PendingPostsScreen()),
 
   // ======================================================= UNIFIED SETTINGS & PROFILE ==========
   GetPage(
-    name: AppRroute.unifiedSetting,
+    name: AppRoute.unifiedSetting,
     page: () => SettingScreen(),
     binding: UnifiedSettingBinding(),
   ),
   GetPage(
-    name: AppRroute.unifiedProfileScreen,
+    name: AppRoute.unifiedProfileScreen,
     page: () => ProfileScreen(),
   ),
   GetPage(
-    name: AppRroute.unifiedEditProfile,
+    name: AppRoute.unifiedEditProfile,
     page: () => EditProfileScreen(),
   ),
 
   // ========================================================================== STUDENT ==========
   GetPage(
-    name: AppRroute.mainScreenStudent,
+    name: AppRoute.mainScreenStudent,
     page: () => MainScreenStudent(),
     binding: MainStudentBinding(),
   ),
  
   GetPage(
-    name: AppRroute.studentRequests,
+    name: AppRoute.studentRequests,
     page: () => StudentRequestsScreen(),
     binding: StudentRequestsBinding(),
   ),
   GetPage(
-    name: AppRroute.showOwnedStudentRequest,
+    name: AppRoute.showOwnedStudentRequest,
     page: () => ShowOwnedStudentRequest(),
   ),
   GetPage(
-    name: AppRroute.viewVerify,
+    name: AppRoute.viewVerify,
     page: () => ViewVerifyPage(),
   ),
 
   // ========== PATIENT ==========
   GetPage(
-    name: AppRroute.mainScreenPatient,
+    name: AppRoute.mainScreenPatient,
     page: () => MainScreenPatient(),
     binding: MainPatientBinding(),
   ),
 ];
 
-class AppRroute {
+class AppRoute {
   static const String onboarding = '/onboarding';
   // ========== AUTH ==========
   static const String login = "/login";

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 
 import '../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../utils/app_constants/app_images_constant.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 
 class ViewVerifyPage extends StatelessWidget {
@@ -74,7 +74,7 @@ class ViewVerifyPage extends StatelessWidget {
                     padding: EdgeInsets.all(20),
                     decoration: BoxDecoration(
                       color: AppColors.white.withValues(alpha: 0.95),
-                      borderRadius: AppThemeConstants.borderRadius,
+                      borderRadius: AppShapes.borderRadius,
                       border: Border.all(color: AppColors.primary, width: 1.5),
                       boxShadow: [BoxShadow(color: AppColors.black12, blurRadius: 10)],
                     ),
@@ -105,14 +105,14 @@ class ViewVerifyPage extends StatelessWidget {
                             height: 180,
                             width: double.infinity,
                             decoration: BoxDecoration(
-                              borderRadius: AppThemeConstants.borderRadius,
+                              borderRadius: AppShapes.borderRadius,
                               border: Border.all(color: AppColors.primary, width: 2, style: BorderStyle.solid),
                               color: AppColors.white,
                               boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.2), blurRadius: 8)],
                             ),
                             child: controller.document != null
                                 ? ClipRRect(
-                                    borderRadius: AppThemeConstants.borderRadius,
+                                    borderRadius: AppShapes.borderRadius,
                                     child: Image.file(
                                       controller.document!,
                                       fit: BoxFit.cover,
@@ -150,7 +150,7 @@ class ViewVerifyPage extends StatelessWidget {
                             elevation: 5,
                             padding: EdgeInsets.symmetric(horizontal: 30, vertical: 14),
                             shape: RoundedRectangleBorder(
-                              borderRadius: AppThemeConstants.borderRadius,
+                              borderRadius: AppShapes.borderRadius,
                             ),
                           ),
                         ),

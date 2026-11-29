@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 
@@ -70,7 +70,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 padding: EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: AppColors.white.withValues(alpha: 0.95),
-                  borderRadius: AppThemeConstants.borderRadius,
+                  borderRadius: AppShapes.borderRadius,
                   border: Border.all(color: AppColors.primary, width: 1.5),
                   boxShadow: [BoxShadow(color: AppColors.black12, blurRadius: 10)],
                 ),
@@ -117,7 +117,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                           foregroundColor: AppColors.white,
                           padding: EdgeInsets.symmetric(horizontal: 30, vertical: 12),
                           shape: RoundedRectangleBorder(
-                            borderRadius: AppThemeConstants.borderRadius,
+                            borderRadius: AppShapes.borderRadius,
                           ),
                         ),
                       ),

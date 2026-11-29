@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../utils/app_constants/app_images_constant.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../../utils/app_constants/tooth_chart_data.dart';
-import 'botton_controller.dart';
+import 'app_button.dart';
 import 'tooth_chart.dart';
 
-/// زر "اختيار السن" بنفس تصميم أزرار التطبيق (BottonContainer).
+/// زر "اختيار السن" بنفس تصميم أزرار التطبيق (AppButton).
 /// عند الضغط يفتح نافذة فيها مخطط الأسنان، فلا يأخذ المخطط مساحة من النموذج.
 class ToothPickerField extends StatelessWidget {
   /// رقم السن الحالي (أو فارغ).
@@ -35,7 +35,7 @@ class ToothPickerField extends StatelessWidget {
     return Column(
       children: [
         Center(
-          child: BottonContainer(
+          child: AppButton(
             body: _hasSelection
                 ? 'السن المحدد: ${toothDisplayName(selected)}'
                 : 'اختيار السن المراد معالجته',
@@ -107,7 +107,7 @@ class _ToothDialogState extends State<_ToothDialog> {
         decoration: BoxDecoration(
           color: AppColors.transparent,
           border: Border.all(width: 3.5, color: AppColors.borderColor),
-          borderRadius: AppThemeConstants.borderRadius,
+          borderRadius: AppShapes.borderRadius,
         ),
         child: Container(
           decoration: BoxDecoration(
@@ -214,7 +214,7 @@ class _ToothDialogState extends State<_ToothDialog> {
         decoration: BoxDecoration(
           color: AppColors.white,
           border: Border.all(width: 1.5, color: color),
-          borderRadius: AppThemeConstants.borderRadius,
+          borderRadius: AppShapes.borderRadius,
         ),
         child: Text(label, style: TextStyle(color: color)),
       ),

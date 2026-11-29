@@ -6,7 +6,7 @@ import '../../app_route.dart';
 import '../../services/notification/websocket_service.dart';
 import '../../services/local_storge/local_user_storage.dart';
 import '../../services/remote/api_result.dart';
-import '../../services/remote/public_remotes/auth_remote.dart';
+import '../../services/remote/auth_remote.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../../utils/app_constants/status_request.dart';
 
@@ -84,8 +84,8 @@ class LoginControllerImp extends LoginController {
 
     final user = response['data'];
     final String? route = switch (user['role']) {
-      'student' => AppRroute.mainScreenStudent,
-      'patient' => AppRroute.mainScreenPatient,
+      'student' => AppRoute.mainScreenStudent,
+      'patient' => AppRoute.mainScreenPatient,
       _ => null,
     };
 
@@ -117,7 +117,7 @@ class LoginControllerImp extends LoginController {
 
   @override
   void goToRegister() {
-    Get.offAndToNamed(AppRroute.register);
+    Get.offAndToNamed(AppRoute.register);
   }
 
   @override

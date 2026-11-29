@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 import '../services/remote/public_remotes/post_remote.dart';
-import '../controllers/post_controllers/post_controller.dart';
+import '../controllers/public_controllers/post_controller.dart';
 
 class FeedBinding extends Bindings {
   @override

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../controllers/student_controllers/student_requests_controller.dart';
 import '../../../models/requests_models/treatment_request_model.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
-import '../botton_controller.dart';
+import '../../../utils/app_constants/app_shapes.dart';
+import '../app_button.dart';
 import '../dialog/submit_dialog.dart';
 import 'show_request.dart';
 
@@ -23,7 +23,7 @@ class StudentDunningRequest extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              BottonContainer(
+              AppButton(
                 paddingVertical: 5,
                 paddingHorizontal: 15,
                 body: "المطالبة بالحالة",
@@ -108,7 +108,7 @@ class StudentSelectOverseer extends StatelessWidget {
                 );
               }).toList(),
               focusColor: const Color.fromARGB(45, 158, 158, 158),
-              borderRadius: AppThemeConstants.borderRadius,
+              borderRadius: AppShapes.borderRadius,
               onChanged: (newId) {
                 if (newId != null) {
                   controller.selectOverseer = newId;

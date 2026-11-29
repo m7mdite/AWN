@@ -259,7 +259,7 @@ class WebSocketService extends GetxService {
   void _attemptReconnect() {
     Future.delayed(const Duration(seconds: 5), () {
       if (!isConnected.value && _userId != null && !_isLoggedOut) {
-        // ✅
+        
         connect(_userId!);
       }
     });

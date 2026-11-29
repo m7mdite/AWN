@@ -1,65 +1,74 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 
-Widget buildDeveloperCredit() {
-  return Center(
-    child: GestureDetector(
-      onTap: () => _showDevCard(),
-      child: Container(
 
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius:AppThemeConstants.borderRadius,
-          border: Border.all(color: AppColors.borderColor, width: 1.5,strokeAlign: 8),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 26,
-              height: 26,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.primary,
+
+class DeveloperCredit extends StatelessWidget {
+  const new({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: GestureDetector(
+        onTap: () => _showDevCard(),
+        child: Container(
+    
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius:AppShapes.borderRadius,
+            border: Border.all(color: AppColors.borderColor, width: 1.5,strokeAlign: 8),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 26,
+                height: 26,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.primary,
+                ),
+                child: const Icon(Icons.code_rounded,
+                    size: 13, color: AppColors.white),
               ),
-              child: const Icon(Icons.code_rounded,
-                  size: 13, color: AppColors.white),
-            ),
-            const SizedBox(width: 8),
-            Flexible(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('أبو مصعب',
-                      style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.textPrimary)),
-                  Text('مطوّر التطبيق',
-                      style: TextStyle(
-                          fontSize: 10, color: AppColors.textSecondary)),
-                ],
+              const SizedBox(width: 8),
+              Flexible(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('أبو مصعب',
+                        style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.textPrimary)),
+                    Text('مطوّر التطبيق',
+                        style: TextStyle(
+                            fontSize: 10, color: AppColors.textSecondary)),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Container(
-              width: 5,
-              height: 5,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.success,
+              const SizedBox(width: 8),
+              Container(
+                width: 5,
+                height: 5,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.success,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 void _showDevCard() {
@@ -68,7 +77,7 @@ void _showDevCard() {
     AlertDialog(
       backgroundColor: AppColors.surface,
       contentPadding: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: AppThemeConstants.borderRadius),
+      shape: RoundedRectangleBorder(borderRadius: AppShapes.borderRadius),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

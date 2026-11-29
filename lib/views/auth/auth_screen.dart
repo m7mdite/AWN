@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../controllers/auth_controllers/auth_controller.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../../utils/app_constants/app_images_constant.dart';
 import 'login_form.dart';
@@ -44,7 +44,7 @@ class AuthScreen extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: AppColors.white24,
-                  borderRadius: AppThemeConstants.borderRadius,
+                  borderRadius: AppShapes.borderRadius,
                 ),
                 child: Obx(
                   () => Row(
@@ -99,7 +99,7 @@ class AuthScreen extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 10),
           decoration: BoxDecoration(
             color: isActive ? AppColors.white : AppColors.transparent,
-            borderRadius: AppThemeConstants.borderRadius,
+            borderRadius: AppShapes.borderRadius,
             boxShadow: isActive
                 ? [
                     BoxShadow(
@@ -136,7 +136,7 @@ class AuthScreen extends StatelessWidget {
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
         ),
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
         border: Border.all(color: AppColors.white54, width: 1.5),
         boxShadow: [
           BoxShadow(
@@ -151,7 +151,7 @@ class AuthScreen extends StatelessWidget {
         onTap: () {
           controller.loginAsGuest();
         },
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
         child: const Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,

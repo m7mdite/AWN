@@ -31,7 +31,6 @@ class DefaultNoData extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // دائرة خلفية بلون العيادة مع الأيقونة
             Container(
               width: 96,
               height: 96,
@@ -75,7 +74,6 @@ class DefaultNoData extends StatelessWidget {
               ),
             ],
 
-            // زر إجراء اختياري (مثال: حجز موعد جديد)
             if (actionLabel != null && onActionPressed != null) ...[
               const SizedBox(height: 20),
               ElevatedButton.icon(
@@ -90,7 +88,7 @@ class DefaultNoData extends StatelessWidget {
                     vertical: 12,
                   ),
                   // shape: RoundedRectangleBorder(
-                  //   borderRadius: AppThemeConstants.borderRadius,
+                  //   borderRadius: AppShapes.borderRadius,
                   // ),
                   elevation: 0,
                 ),
@@ -105,33 +103,3 @@ class DefaultNoData extends StatelessWidget {
 
 
 
-
-
-// import 'package:flutter/material.dart';
-// import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-
-// class DefaultNoData extends StatelessWidget {
-//   const DefaultNoData({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     // bool i=true;
-//     return Column(
-//       mainAxisAlignment: MainAxisAlignment.center,
-//       crossAxisAlignment: CrossAxisAlignment.center,
-//       children: [
-//         Center(
-//           child: Row(
-//             mainAxisAlignment: MainAxisAlignment.center,
-//             children: [
-//               Text("لا يوجد بيانات هنا  "),
-//               FaIcon(
-//                 FontAwesomeIcons.faceSadTear,
-//               ),
-//             ],
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-// }

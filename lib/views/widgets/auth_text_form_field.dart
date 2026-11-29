@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 
 class AuthTextFormField extends StatelessWidget {
@@ -39,7 +39,7 @@ class AuthTextFormField extends StatelessWidget {
               bottom: BorderSide(
                 color: AppColors.primaryAccent,
               )),
-          borderRadius: AppThemeConstants.borderRadius),
+          borderRadius: AppShapes.borderRadius),
       child: TextFormField(
         validator: validator,
         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -62,7 +62,7 @@ class AuthTextFormField extends StatelessWidget {
                     left: BorderSide(
                       color: AppColors.primaryAccent,
                     )),
-                borderRadius:AppThemeConstants.borderRadius,
+                borderRadius:AppShapes.borderRadius,
                 color: AppColors.white,
               ),
               child: Text(

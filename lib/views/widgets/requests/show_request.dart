@@ -6,10 +6,10 @@ import '../../../controllers/public_controllers/public_controller.dart';
 import '../../../controllers/theme_controller.dart';
 import '../../../models/requests_models/treatment_request_model.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../../utils/app_constants/tooth_chart_data.dart';
-import '../../public_views/profile_view.dart';
+import '../../public_views/other_user_profile_view.dart';
 import 'case_photos_section.dart';
 import 'appointment_section.dart';
 import 'stage_evaluations_timeline.dart';
@@ -85,7 +85,7 @@ class _ShowRequestProcessingState extends State<ShowRequest>
                     topRight: Radius.elliptical(15, 120),
                     bottomRight: Radius.elliptical(120, 15),
                   ),
-                  border: Border.all(color: AppColors.primary, width: 2.5), // ✅
+                  border: Border.all(color: AppColors.primary, width: 2.5),  
                   boxShadow: [
                     BoxShadow(
                       color: AppColors.primary.withValues(alpha: 0.2),
@@ -172,7 +172,7 @@ class _ShowRequestProcessingState extends State<ShowRequest>
               ? [
                   AppColors.success.shade700,
                   AppColors.success,
-                ] // ✅ أخضر للمكتملة
+                ]  
               : [AppColors.primary800, AppColors.primary500],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
@@ -244,7 +244,7 @@ class _ShowRequestProcessingState extends State<ShowRequest>
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.success.withValues(alpha: 0.08),
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
         border: Border.all(
           color: AppColors.success.withValues(alpha: 0.4),
           width: 1.5,
@@ -385,9 +385,9 @@ class _ShowRequestProcessingState extends State<ShowRequest>
                 fit: BoxFit.cover,
               )
             : null,
-        color: hasPhoto ? null : AppColors.cardColor, // ✅
-        borderRadius: AppThemeConstants.borderRadius,
-        border: Border.all(color: AppColors.borderColor, width: 1.5), // ✅
+        color: hasPhoto ? null : AppColors.cardColor,  
+        borderRadius: AppShapes.borderRadius,
+        border: Border.all(color: AppColors.borderColor, width: 1.5),  
         boxShadow: [
           BoxShadow(
             color: AppColors.black.withValues(alpha: 0.08),
@@ -489,8 +489,8 @@ class _ShowRequestProcessingState extends State<ShowRequest>
       margin: const EdgeInsets.symmetric(vertical: 5),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.cardColor.withValues(alpha: 0.9), // ✅ بدل white
-        borderRadius: AppThemeConstants.borderRadius,
+        color: AppColors.cardColor.withValues(alpha: 0.9), 
+        borderRadius: AppShapes.borderRadius,
         border: Border.all(
           color: AppColors.primary.withAlpha(100),
           width: 1.5,
@@ -517,14 +517,14 @@ class _ShowRequestProcessingState extends State<ShowRequest>
           const SizedBox(width: 12),
           Text(
             label,
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 13), // ✅
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 13),  
           ),
           const Spacer(),
           Flexible(
             child: Text(
               value,
               style: TextStyle(
-                color: AppColors.textPrimary, // ✅ بدل black87
+                color: AppColors.textPrimary,  
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -600,9 +600,9 @@ class _ShowRequestProcessingState extends State<ShowRequest>
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: AppColors.cardColor.withValues(alpha: 0.9), // ✅
-          borderRadius: AppThemeConstants.borderRadius,
-          border: Border.all(color: AppColors.borderColor, width: 1.5), // ✅
+          color: AppColors.cardColor.withValues(alpha: 0.9),  
+          borderRadius: AppShapes.borderRadius,
+          border: Border.all(color: AppColors.borderColor, width: 1.5),  
         ),
         child: Row(
           children: [
@@ -617,7 +617,7 @@ class _ShowRequestProcessingState extends State<ShowRequest>
               style: TextStyle(
                 color: AppColors.textSecondary,
                 fontSize: 13,
-              ), // ✅
+              ),  
             ),
             const Spacer(),
             Flexible(
@@ -626,7 +626,7 @@ class _ShowRequestProcessingState extends State<ShowRequest>
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
-                  color: AppColors.textPrimary, // ✅
+                  color: AppColors.textPrimary,  
                 ),
                 overflow: TextOverflow.ellipsis,
               ),

@@ -1,6 +1,7 @@
 import '../../server_config.dart';
 import 'case_photos_model.dart';
 import 'appointment_model.dart';
+import 'treatment_model.dart';
 
 class TreatmentRequestModel {
   CasePhotos? photos;
@@ -280,40 +281,40 @@ class Photo {
   }
 }
 
-class CaseType {
-  String? sId;
-  String? caseType;
+// class CaseType {
+//   String? sId;
+//   String? caseType;
 
-  CaseType({this.sId, this.caseType});
+//   CaseType({this.sId, this.caseType});
 
-  CaseType.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
-    caseType = json['case_type'];
-  }
+//   CaseType.fromJson(Map<String, dynamic> json) {
+//     sId = json['_id'];
+//     caseType = json['case_type'];
+//   }
 
-  String toJson() {
-    return sId ?? "";
-  }
-}
+//   String toJson() {
+//     return sId ?? "";
+//   }
+// }
 
-class CourseInfo {
-  String? sId;
-  String? courseName;
+// class CourseInfo {
+//   String? sId;
+//   String? courseName;
 
-  CourseInfo({this.sId, this.courseName});
+//   CourseInfo({this.sId, this.courseName});
 
-  CourseInfo.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
-    courseName = json['course_name'];
-  }
+//   CourseInfo.fromJson(Map<String, dynamic> json) {
+//     sId = json['_id'];
+//     courseName = json['course_name'];
+//   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = sId;
-    data['course_name'] = courseName;
-    return data;
-  }
-}
+//   Map<String, dynamic> toJson() {
+//     final Map<String, dynamic> data = <String, dynamic>{};
+//     data['_id'] = sId;
+//     data['course_name'] = courseName;
+//     return data;
+//   }
+// }
 
 class Course {
   String? sId;

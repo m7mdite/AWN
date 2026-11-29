@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../../utils/app_constants/tooth_chart_data.dart';
 
@@ -137,7 +137,7 @@ class _ToothChartState extends State<ToothChart> {
     selected: _set == s,
     selectedColor: AppColors.primaryAccent,
     shape: ContinuousRectangleBorder(
-      borderRadius: AppThemeConstants.borderRadius,
+      borderRadius: AppShapes.borderRadius,
     ),
     onSelected: (_) => _choose(s),
   );
@@ -194,7 +194,7 @@ class _ToothChartState extends State<ToothChart> {
                     children: [
                       Positioned.fill(
                         child: ClipRRect(
-                          borderRadius: AppThemeConstants.borderRadius,
+                          borderRadius: AppShapes.borderRadius,
                           child: Image.asset(data.asset, fit: BoxFit.fill),
                         ),
                       ),

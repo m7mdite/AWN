@@ -44,7 +44,7 @@ class SessionService {
         Get.find<ThemeController>().currentTheme = AppThemeType.blue;
         Get.forceAppUpdate();
       }
-      Get.offAllNamed(AppRroute.auth);
+      Get.offAllNamed(AppRoute.auth);
       if (message != null) Get.snackbar('تنبيه', message);
     } finally {
       _busy = false;

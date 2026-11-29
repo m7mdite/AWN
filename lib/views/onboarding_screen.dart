@@ -1,58 +1,12 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../app_route.dart';
-import '../utils/app_constants/app_theme_constants.dart';
+import '../controllers/onboarding_controller.dart';
+import '../utils/app_constants/app_shapes.dart';
 
-import '../services/local_storge/local_user_storage.dart';
 import '../utils/app_constants/colors_constant.dart';
 import '../utils/app_constants/onboarding_constants.dart';
 
-class OnboardingController extends GetxController {
-  late PageController pageController;
-  RxInt currentPage = 0.obs;
-  RxDouble parallaxOffset = 0.0.obs;
-      final localStorage = Get.find<LocalUserStorage>();
-
-
-  @override
-  void onInit() {
-    pageController = PageController(viewportFraction: 0.9);
-    super.onInit();
-  }
-
-  @override
-  void onClose() {
-    pageController.dispose();
-    super.onClose();
-  }
-
-  void goToPage(int index) {
-    currentPage.value = index;
-    pageController.animateToPage(
-      index,
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.easeInOutCubic,
-    );
-  }
-
-  void nextPage() async{
-    if (currentPage.value < 3) {
-      goToPage(currentPage.value + 1);
-    } else {
-      await localStorage.saveSeenOnboarding();
-      Get.offAllNamed(AppRroute.auth);
-    }
-  }
-
-  void skip() {
-    Get.offAllNamed(AppRroute.auth);
-  }
-}
-
-// ============================================================
-// الصفحة الرئيسية
-// ============================================================
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -178,7 +132,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               )
             : null,
         color: isActive ? null : AppColors.grey300,
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
         boxShadow: isActive
             ? [
                 BoxShadow(
@@ -209,7 +163,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       ? [AppColors.success.shade600, AppColors.success.shade400]
                       : [AppColors.primary700, AppColors.primary500],
                 ),
-                borderRadius: AppThemeConstants.borderRadius,
+                borderRadius: AppShapes.borderRadius,
                 boxShadow: [
                   BoxShadow(
                     color: (isLast
@@ -380,7 +334,7 @@ class _OnboardingPageState extends State<_OnboardingPage>
                   height: screenHeight * 0.42,
                   width: screenWidth * 0.8,
                   decoration: BoxDecoration(
-                    borderRadius: AppThemeConstants.borderRadius,
+                    borderRadius: AppShapes.borderRadius,
                     border: Border.all(color: AppColors.white,strokeAlign: 10),
                     image: DecorationImage(
                       image: AssetImage(widget.item.image),

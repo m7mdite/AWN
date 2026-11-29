@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import '../controllers/post_controllers/post_controller.dart';
+import '../controllers/public_controllers/post_controller.dart';
 import '../controllers/student_controllers/main_student_controller.dart';
 import '../controllers/student_controllers/student_home_controller.dart';
 import '../controllers/student_controllers/student_requests_controller.dart';

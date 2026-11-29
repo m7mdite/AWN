@@ -10,10 +10,10 @@ import '../../../server_config.dart';
 import '../../../services/functions/upload_picture.dart';
 import '../../../services/notification/websocket_service.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../splash_screen.dart';
-import '../../widgets/build_developer_credit.dart';
+import '../../widgets/developer_credit.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_icon_app_bar.dart';
 import '../../widgets/default_container_profile.dart';
@@ -157,7 +157,7 @@ class SettingScreen extends StatelessWidget {
                               ),
                               decoration: BoxDecoration(
                                 color: AppColors.primary100,
-                                borderRadius: AppThemeConstants.borderRadius,
+                                borderRadius: AppShapes.borderRadius,
                               ),
                               child: Text(
                                 controller.getRoleTitle(),
@@ -296,7 +296,7 @@ class SettingScreen extends StatelessWidget {
                   // === 11. توقيع المطور ===
                   _buildAnimatedItem(
                     position: 10,
-                    child: buildDeveloperCredit(),
+                    child: DeveloperCredit(),
                   ),
 
                   const SizedBox(height: 30),

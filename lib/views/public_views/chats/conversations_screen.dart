@@ -7,7 +7,7 @@ import '../../../models/conversations_models/conversation_model.dart';
 import '../../../services/functions/show_image_preview.dart';
 import '../../../services/local_storge/local_user_storage.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 
@@ -21,7 +21,7 @@ class ConversationsScreen extends StatelessWidget {
     return GetBuilder<ThemeController>(
       builder: (_) {
         return Scaffold(
-          backgroundColor: AppColors.background, // ✅
+          backgroundColor: AppColors.background,  
           appBar: CustomAppBar(
             title: 'المحادثات',
             centerTitle: true,
@@ -45,27 +45,27 @@ class ConversationsScreen extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
-                        color: AppColors.textPrimary, // ✅
+                        color: AppColors.textPrimary,  
                       ),
                     ),
                     subtitle: Text(
                       "مرحبا كيف حالك؟",
-                      style: TextStyle(color: AppColors.textSecondary), // ✅
+                      style: TextStyle(color: AppColors.textSecondary),  
                     ),
                     trailing: Text(
                       "12:30",
                       style: TextStyle(
-                          fontSize: 12, color: AppColors.textSecondary), // ✅
+                          fontSize: 12, color: AppColors.textSecondary),  
                     ),
                   ),
                 ),
               ),
-              Divider(height: 1, color: AppColors.borderColor), // ✅
+              Divider(height: 1, color: AppColors.borderColor),  
 
               // ===== قائمة المحادثات =====
               Expanded(
                 child: RefreshIndicator(
-                  color: AppColors.primary, // ✅
+                  color: AppColors.primary,  
                   onRefresh: () async {
                     controller.fetchConversations();
                   },
@@ -90,7 +90,7 @@ class ConversationsScreen extends StatelessWidget {
                               onPressed: () =>
                                   controller.refreshConversations(),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.primary, // ✅
+                                backgroundColor: AppColors.primary,  
                                 foregroundColor: AppColors.white,
                               ),
                               child: const Text('إعادة المحاولة'),
@@ -103,14 +103,14 @@ class ConversationsScreen extends StatelessWidget {
                       return Center(
                         child: Text(
                           'لا توجد محادثات بعد',
-                          style: TextStyle(color: AppColors.textSecondary), // ✅
+                          style: TextStyle(color: AppColors.textSecondary),  
                         ),
                       );
                     }
                     return ListView.separated(
                       itemCount: controller.conversations.length,
                       separatorBuilder: (_, _) =>
-                          Divider(height: 1, color: AppColors.borderColor), // ✅
+                          Divider(height: 1, color: AppColors.borderColor),  
                       itemBuilder: (context, index) {
                         final conversation = controller.conversations[index];
                         return _buildConversationTile(
@@ -150,7 +150,7 @@ class ConversationsScreen extends StatelessWidget {
          style: TextStyle(
            fontWeight: FontWeight.bold,
            fontSize: 14,
-           color: AppColors.textPrimary, // ✅
+           color: AppColors.textPrimary,  
          ),
          overflow: TextOverflow.ellipsis,
        ),
@@ -163,11 +163,11 @@ class ConversationsScreen extends StatelessWidget {
               conversation.lastMessage ?? 'لا توجد رسائل',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: AppColors.textSecondary), // ✅
+              style: TextStyle(color: AppColors.textSecondary),  
             ),
             trailing: Text(
               "",
-              style: TextStyle(fontSize: 12, color: AppColors.textSecondary), // ✅
+              style: TextStyle(fontSize: 12, color: AppColors.textSecondary),  
             ),
             onTap: () =>
      controller.goToChat(conversation.conversationId!, other),
@@ -176,7 +176,7 @@ class ConversationsScreen extends StatelessWidget {
 
   Widget _buildAvatar(OtherPartyProfile other) {
     return CircleAvatar(
-      backgroundColor: AppColors.primary100, // ✅ خلفية افتراضية حسب الثيم
+      backgroundColor: AppColors.primary100,  
       backgroundImage: other.profilePhoto != null &&
               other.profilePhoto!.url != null &&
               other.profilePhoto!.url != ""
@@ -185,7 +185,7 @@ class ConversationsScreen extends StatelessWidget {
       child: other.profilePhoto == null || other.profilePhoto!.url == null
           ? Text(
               other.fullName != null ? other.fullName![0] : '?',
-              style: TextStyle(color: AppColors.primary700), // ✅
+              style: TextStyle(color: AppColors.primary700),  
             )
           : null,
     );
@@ -221,7 +221,7 @@ class ConversationsScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
         border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Row(

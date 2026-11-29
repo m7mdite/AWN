@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 import '../../../controllers/public_controllers/unified_setting_controller.dart';
 import '../../../services/functions/show_image_preview.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../../utils/app_constants/status_request.dart';
 import '../../widgets/custom_app_bar.dart';
@@ -113,7 +113,7 @@ class ProfileScreen extends StatelessWidget {
                               begin: Alignment.centerLeft,
                               end: Alignment.centerRight,
                             ),
-                            borderRadius: AppThemeConstants.borderRadius,
+                            borderRadius: AppShapes.borderRadius,
                           ),
                           child: Text(
                             controller.getRoleTitle(),
@@ -345,7 +345,7 @@ class ProfileScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: AppColors.white.withValues(alpha: 0.9),
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
         border: Border.all(
           color: isVerified ? AppColors.success.shade300 : AppColors.primaryAccent.withAlpha(100),
           width: 1.5,
@@ -361,7 +361,7 @@ class ProfileScreen extends StatelessWidget {
       ),
       child: InkWell(
         onTap: onTap,
-        borderRadius:AppThemeConstants.borderRadius,
+        borderRadius:AppShapes.borderRadius,
         child: Row(
           children: [
             Container(
@@ -420,7 +420,7 @@ class ProfileScreen extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: AppThemeConstants.borderRadius,
+        borderRadius: AppShapes.borderRadius,
         border: Border.all(color: AppColors.primary200, width: 1.2),
         boxShadow: [
           BoxShadow(

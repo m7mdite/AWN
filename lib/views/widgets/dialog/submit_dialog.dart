@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 
 class SubmitDialog extends StatelessWidget {
@@ -36,7 +36,7 @@ class SubmitDialog extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.transparent,
             border: Border.all(width: 3.5, color: AppColors.borderColor),
-            borderRadius: AppThemeConstants.borderRadius,
+            borderRadius: AppShapes.borderRadius,
           ),
           child: Container(
             // color: const Color.fromARGB(90, 255, 255, 255),
@@ -107,7 +107,7 @@ class SubmitDialog extends StatelessWidget {
                           color: AppColors.white,
                           border:
                               Border.all(width: 1.5, color: AppColors.error),
-                          borderRadius: AppThemeConstants.borderRadius,
+                          borderRadius: AppShapes.borderRadius,
                         ),
                         child: Text(
                           cancelBottonTitle,
@@ -127,7 +127,7 @@ class SubmitDialog extends StatelessWidget {
                           color: AppColors.white,
                           border:
                               Border.all(width: 1.5, color: AppColors.success),
-                          borderRadius: AppThemeConstants.borderRadius,
+                          borderRadius: AppShapes.borderRadius,
                         ),
                         child: Text(
                           agreeBottontitle,

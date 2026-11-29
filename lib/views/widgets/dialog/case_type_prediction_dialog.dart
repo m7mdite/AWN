@@ -3,7 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 
 import '../../../models/requests_models/case_type_prediction_result_model.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 
 class CaseTypePredictionDialog extends StatelessWidget {
@@ -22,7 +22,7 @@ class CaseTypePredictionDialog extends StatelessWidget {
           decoration: BoxDecoration(
             color: const Color.fromARGB(0, 255, 255, 255),
             border: Border.all(width: 3.5, color: AppColors.white),
-            borderRadius: AppThemeConstants.borderRadius,
+            borderRadius: AppShapes.borderRadius,
           ),
           child: Container(
             decoration: BoxDecoration(
@@ -98,7 +98,7 @@ class CaseTypePredictionDialog extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.white,
                       border: Border.all(width: 1.5, color: AppColors.primary),
-                      borderRadius: AppThemeConstants.borderRadius,
+                      borderRadius: AppShapes.borderRadius,
                     ),
                     child: Text('إغلاق',
                         style: TextStyle(color: AppColors.primary)),

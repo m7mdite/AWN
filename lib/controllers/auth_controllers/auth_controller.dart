@@ -42,7 +42,7 @@ class AuthController extends GetxController {
   }
 
   void loginAsGuest() {
-    Get.offAllNamed(AppRroute.mainScreenGuest);
+    Get.offAllNamed(AppRoute.mainScreenGuest);
   }
 
   void goToPage(int index) {

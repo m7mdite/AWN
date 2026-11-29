@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../views/widgets/auth_text_form_field.dart';
 
 import '../../controllers/auth_controllers/auth_controller.dart';
@@ -19,7 +19,7 @@ class RegisterForm extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: AppColors.white.withValues(alpha: 0.92),
-          borderRadius:AppThemeConstants.borderRadius,
+          borderRadius:AppShapes.borderRadius,
           border: Border.all(color: AppColors.white, width: 1.5),
           boxShadow: [
             BoxShadow(
@@ -192,7 +192,7 @@ class RegisterForm extends StatelessWidget {
                       begin: Alignment.centerLeft,
                       end: Alignment.centerRight,
                     ),
-                    borderRadius: AppThemeConstants.borderRadius,
+                    borderRadius: AppShapes.borderRadius,
                     border: Border.all(color: AppColors.primary,strokeAlign: 10),
                     boxShadow: [
                       BoxShadow(
@@ -204,7 +204,7 @@ class RegisterForm extends StatelessWidget {
                   ),
                   child: InkWell(
                     onTap: () => controller.register(),
-                    borderRadius: AppThemeConstants.borderRadius,
+                    borderRadius: AppShapes.borderRadius,
                     child: const Center(
                       child: Text(
                         "إنشاء حساب",

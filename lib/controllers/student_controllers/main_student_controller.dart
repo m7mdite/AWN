@@ -11,13 +11,7 @@ abstract class MainStudentController extends GetxController {}
 class MainStudentControllerImp extends MainStudentController {
   String titleAppBar = "";
 
-  void refreshData() {
-    Get.snackbar(
-      'تحديث',
-      'تم تحديث البيانات',
-      snackPosition: SnackPosition.BOTTOM,
-    );
-  }
+ 
 
   PageController pageController = PageController(initialPage: 0);
   final List<Map<String, dynamic>> listPage = [

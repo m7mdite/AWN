@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../controllers/post_controllers/post_controller.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../controllers/public_controllers/post_controller.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../public_views/posts/pending_posts_screen.dart';
 
@@ -16,12 +16,12 @@ class PendingPostsButton extends StatelessWidget {
 
     return InkWell(
       onTap: () => Get.to(() => const PendingPostsScreen()),
-      borderRadius: AppThemeConstants.borderRadius,
+      borderRadius: AppShapes.borderRadius,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
           color: AppColors.warning.withValues(alpha: 0.08),
-          borderRadius: AppThemeConstants.borderRadius,
+          borderRadius: AppShapes.borderRadius,
           border: const Border(
             right: BorderSide(color: AppColors.warning),
             bottom: BorderSide(color: AppColors.warning),
@@ -45,7 +45,7 @@ class PendingPostsButton extends StatelessWidget {
                           horizontal: 5, vertical: 1),
                       decoration: BoxDecoration(
                         color: AppColors.error,
-                        borderRadius: AppThemeConstants.borderRadius,
+                        borderRadius: AppShapes.borderRadius,
                         border: Border.all(color: AppColors.white, width: 1),
                       ),
                       constraints:

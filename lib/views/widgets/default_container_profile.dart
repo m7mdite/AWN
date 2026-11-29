@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../utils/app_constants/app_theme_constants.dart';
+import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
 
 class DefaultContainerProfile extends StatelessWidget {
@@ -27,7 +27,7 @@ class DefaultContainerProfile extends StatelessWidget {
             color: AppColors.white,
             strokeAlign: 7,
           ),
-          borderRadius: AppThemeConstants.borderRadius
+          borderRadius: AppShapes.borderRadius
         ),
         child: Row(
           // mainAxisSize: MainAxisSize.min,

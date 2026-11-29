@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../controllers/post_controllers/post_controller.dart';
+import '../../../controllers/public_controllers/post_controller.dart';
 import '../../../controllers/theme_controller.dart';
 import '../../../models/posts_models/comment_model.dart';
 import '../../../services/local_storge/local_user_storage.dart';
@@ -43,7 +43,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     return GetBuilder<ThemeController>(
       builder: (_) {
         return Scaffold(
-          backgroundColor: AppColors.background, // ✅
+          backgroundColor: AppColors.background,  
           appBar: CustomAppBar(
             title: "تفاصيل المنشور",
             centerTitle: true,
@@ -80,7 +80,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                       Divider(
                         thickness: 1,
                         height: 1,
-                        color: AppColors.borderColor, // ✅
+                        color: AppColors.borderColor,  
                       ),
                       if (controller.postComments.isEmpty)
                         Padding(
@@ -89,7 +89,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
                             child: Text(
                               'لا توجد تعليقات بعد، كن أول من يعلق',
                               style:
-                                  TextStyle(color: AppColors.textSecondary), // ✅
+                                  TextStyle(color: AppColors.textSecondary),  
                             ),
                           ),
                         )
@@ -117,9 +117,9 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
 
   Widget _buildCommentTile(CommentModel comment) {
     return ListTile(
-      tileColor: AppColors.surface, // ✅
+      tileColor: AppColors.surface,  
       leading: CircleAvatar(
-        backgroundColor: AppColors.grey200, // ✅
+        backgroundColor: AppColors.grey200,  
         backgroundImage: comment.user.profilePhoto != null
             ? NetworkImage('${comment.user.profilePhoto}')
             : null,
@@ -131,7 +131,7 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
         children: [
           Text(
             comment.user.fullName,
-            style: TextStyle(color: AppColors.textPrimary), // ✅
+            style: TextStyle(color: AppColors.textPrimary),  
           ),
           if (comment.user.isVerified) ...[
             const SizedBox(width: 4),
@@ -141,14 +141,14 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
       ),
       subtitle: Text(
         comment.content,
-        style: TextStyle(color: AppColors.textSecondary), // ✅
+        style: TextStyle(color: AppColors.textSecondary),  
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(
             icon: Icon(Icons.thumb_up_outlined,
-                size: 18, color: AppColors.primary), // ✅
+                size: 18, color: AppColors.primary),  
             onPressed: () => controller.likeComment(comment.id),
           ),
           Text(
@@ -164,9 +164,9 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.surface, // ✅ بدل white
+        color: AppColors.surface,   
         border: Border(
-          top: BorderSide(color: AppColors.borderColor), // ✅
+          top: BorderSide(color: AppColors.borderColor),  
         ),
         boxShadow: [
           BoxShadow(color: AppColors.borderColor, blurRadius: 2),
@@ -177,10 +177,10 @@ class _PostDetailScreenState extends State<PostDetailScreen> {
           Expanded(
             child: TextField(
               controller: commentController,
-              style: TextStyle(color: AppColors.textPrimary), // ✅
+              style: TextStyle(color: AppColors.textPrimary),  
               decoration: InputDecoration(
                 hintText: 'اكتب تعليقاً...',
-                hintStyle: TextStyle(color: AppColors.textSecondary), // ✅
+                hintStyle: TextStyle(color: AppColors.textSecondary),  
                 border: InputBorder.none,
               ),
             ),

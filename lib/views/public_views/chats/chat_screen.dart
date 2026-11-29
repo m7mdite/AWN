@@ -6,11 +6,11 @@ import '../../../controllers/theme_controller.dart';
 import '../../../models/conversations_models/conversation_model.dart';
 import '../../../models/conversations_models/message_model.dart';
 import '../../../utils/app_constants/app_images_constant.dart';
-import '../../../utils/app_constants/app_theme_constants.dart';
+import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_icon_app_bar.dart';
-import '../profile_view.dart';
+import '../other_user_profile_view.dart';
 
 class ChatScreen extends StatelessWidget {
   final String conversationId;
@@ -31,13 +31,13 @@ class ChatScreen extends StatelessWidget {
     return GetBuilder<ThemeController>(
       builder: (_) {
         return Scaffold(
-          backgroundColor: AppColors.background, // ✅
+          backgroundColor: AppColors.background,  
           appBar: CustomAppBar(
             actions: [
               CustomIconAppBar(
                 iconData: Icons.menu_outlined,
                 onTap: () => Get.to(
-                    () => ProfileView(userId: otherPartyProfile.userId, mode: ProfileViewMode.page)),
+                    () => ProfileView(userId: otherPartyProfile.userId, mode: OtherUserProfileView.page)),
                     // () => PublicProfileScreen(userId: otherPartyProfile.userId!)),
               )
             ],
@@ -48,7 +48,7 @@ class ChatScreen extends StatelessWidget {
             title: otherPartyProfile.fullName ?? "ماكو اسم",
             titleWidget: InkWell(
               onTap: () => Get.to(
-                  () => ProfileView(userId: otherPartyProfile.userId, mode: ProfileViewMode.page)),
+                  () => ProfileView(userId: otherPartyProfile.userId, mode: OtherUserProfileView.page)),
                   // () => PublicProfileScreen(userId: otherPartyProfile.userId!)),
               borderRadius: BorderRadius.circular(30),
               child: Row(
@@ -76,7 +76,7 @@ class ChatScreen extends StatelessWidget {
           body: Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage(AppImages.authBackground), // ✅ ثيم-أوير
+                image: AssetImage(AppImages.authBackground),  
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.linearToSrgbGamma(),
               ),
@@ -99,7 +99,7 @@ class ChatScreen extends StatelessWidget {
                               horizontal: 20, vertical: 10),
                           decoration: BoxDecoration(
                             color: AppColors.surface, 
-                            borderRadius: AppThemeConstants.borderRadius,
+                            borderRadius: AppShapes.borderRadius,
                           ),
                           child: Text(
                             'لا توجد رسائل بعد، ابدأ المحادثة',
@@ -130,7 +130,6 @@ class ChatScreen extends StatelessWidget {
   Widget _buildMessageBubble(MessageModel message) {
     final isMe = !message.isFromMe;
 
-    // ✅ ألوان الفقاعة حسب الثيم
     final Color myBubbleColor = AppColors.isDark
         ? AppColors.primary.withValues(alpha: 0.85)
         : const Color.fromARGB(217, 68, 137, 255);
@@ -193,7 +192,6 @@ class ChatScreen extends StatelessWidget {
                       SelectableText(
                         message.content,
                         style: TextStyle(
-                          // ✅ النص دايماً مقروء بكل الثيمات
                           color: isMe
                               ? AppColors.white
                               : AppColors.textPrimary,
@@ -210,7 +208,7 @@ class ChatScreen extends StatelessWidget {
                               fontSize: 10,
                               color: isMe
                                   ? AppColors.white70
-                                  : AppColors.textSecondary, // ✅
+                                  : AppColors.textSecondary,  
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -222,7 +220,7 @@ class ChatScreen extends StatelessWidget {
                               size: 16,
                               color: isMe
                                   ? AppColors.white60
-                                  : AppColors.textSecondary, // ✅
+                                  : AppColors.textSecondary,  
                             ),
                           ),
                         ],
@@ -250,9 +248,9 @@ class ChatScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: AppColors.surface, // ✅ بدل white
+        color: AppColors.surface, 
         border: Border(
-          top: BorderSide(color: AppColors.borderColor), // ✅
+          top: BorderSide(color: AppColors.borderColor),  
         ),
         boxShadow: [
           BoxShadow(color: AppColors.borderColor, blurRadius: 2),
@@ -262,7 +260,7 @@ class ChatScreen extends StatelessWidget {
         children: [
           IconButton(
             icon: Icon(Icons.attach_file,
-                color: AppColors.textSecondary), // ✅
+                color: AppColors.textSecondary),  
             onPressed: controller.pickAndSendImage,
           ),
           Expanded(
@@ -270,11 +268,11 @@ class ChatScreen extends StatelessWidget {
               maxLines: 4,
               minLines: 1,
               controller: controller.textController,
-              style: TextStyle(color: AppColors.textPrimary), // ✅
+              style: TextStyle(color: AppColors.textPrimary),  
               decoration: InputDecoration(
                 hintText: 'اكتب رسالة...',
                 hintStyle:
-                    TextStyle(color: AppColors.textSecondary), // ✅
+                    TextStyle(color: AppColors.textSecondary),  
                 border: InputBorder.none,
               ),
             ),

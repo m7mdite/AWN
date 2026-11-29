@@ -5,7 +5,7 @@ import '../../app_route.dart';
 import '../../models/student_models/accept_request_model.dart';
 import '../../services/remote/api_result.dart';
 import '../../services/remote/public_remotes/request_remote.dart';
-import '../../views/widgets/botton_controller.dart';
+import '../../views/widgets/app_button.dart';
 import '../../views/widgets/requests/show_request.dart';
 import '../../views/widgets/requests/student_dunning_request.dart';
 
@@ -164,7 +164,7 @@ class StudentRequestsControllerImp extends StudentRequestsController {
         requestModel: requestModel,
         children: [
           if (requestModel.overseer == null)
-            BottonContainer(
+            AppButton(
               body: "تعيين مشرف",
               onTap: () {
                 if (overseersCourse.isEmpty) {
@@ -197,7 +197,7 @@ class StudentRequestsControllerImp extends StudentRequestsController {
     currentPageIndex.value = 0;
     await getProcessingRequest();
     await getCompletedRequests();
-    Get.toNamed(AppRroute.showOwnedStudentRequest);
+    Get.toNamed(AppRoute.showOwnedStudentRequest);
   }
 
   @override

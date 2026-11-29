@@ -32,11 +32,11 @@ class OnboardingController extends GetxController {
     if (currentPage.value < 3) {
       goToPage(currentPage.value + 1);
     } else {
-      Get.offAllNamed(AppRroute.auth);
+      Get.offAllNamed(AppRoute.auth);
     }
   }
 
   void skip() {
-    Get.offAllNamed(AppRroute.auth);
+    Get.offAllNamed(AppRoute.auth);
   }
 }
