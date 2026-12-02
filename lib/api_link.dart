@@ -38,6 +38,7 @@ class ApiLink {
   static String get getPendingRequest => '$baseApi/request/pending';
   static String get getCompletedRequests => '$baseApi/request/finished';
   static String get getRejectedRequests => '$baseApi/request/rejected';
+    static String get studentLookup => '$baseApi/request/student-lookup';
   static String get getProcessingRequests => '$baseApi/request/processing';
 
   // ========================= treatment

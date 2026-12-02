@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 
 import '../../../controllers/requests_controllers/fill_request_controller.dart';
 import '../../../models/requests_models/target_student_model.dart';
-import '../../../utils/app_constants/app_shapes.dart';
 import '../../../utils/app_constants/colors_constant.dart';
 import '../app_button.dart';
 import 'submit_dialog.dart';
@@ -74,7 +73,7 @@ class _TargetStudentDialogState extends State<TargetStudentDialog> {
               fillColor: AppColors.white,
               contentPadding: const EdgeInsets.symmetric(horizontal: 12),
               border: OutlineInputBorder(
-                borderRadius: AppShapes.borderRadius,
+                borderRadius: BorderRadius.circular(20),
                 borderSide: BorderSide(color: AppColors.primary),
               ),
             ),

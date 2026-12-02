@@ -9,7 +9,8 @@ class DialogSendRequest extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RequestFormScreen(
+        return RequestFormScreen(
+      allowTargetStudent: true,
       bottomNavigationBar: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         mainAxisSize: MainAxisSize.min,

@@ -12,7 +12,7 @@ import '../app_button.dart';
 import '../prediction_light_button.dart';
 import '../select_one_option.dart';
 import '../tooth_picker_field.dart';
-
+import '../dialog/target_student_dialog.dart';
 class RequestFormScreen extends StatelessWidget {
   final FillRequestControllerImp controller = Get.put(
     FillRequestControllerImp(),
@@ -20,7 +20,8 @@ class RequestFormScreen extends StatelessWidget {
   final PatientRequestControllerImp patientRequestControllerImp =
       Get.find<PatientRequestControllerImp>();
   final Widget? bottomNavigationBar;
-  RequestFormScreen({super.key, this.bottomNavigationBar});
+   final bool allowTargetStudent;
+  RequestFormScreen({super.key, this.bottomNavigationBar,this.allowTargetStudent = false,});
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +54,8 @@ class RequestFormScreen extends StatelessWidget {
               key: controller.formState,
               child: ListView(
                 children: [
+                                    if (allowTargetStudent)
+                    TargetStudentSelector(controller: controller),
                   Container(
                     margin: EdgeInsets.symmetric(vertical: 10, horizontal: 5),
                     child: Obx(
@@ -448,9 +451,9 @@ class RequestFormScreen extends StatelessWidget {
                   ),
                   BreakContainer(),
                   CheckboxListTile(
-                    value: controller.treatmentRequestModel.requestion!.allowPortfolio ?? false,
+                    value: controller.treatmentRequestModel.requestion!.allowPortfolio ?? true,
                     onChanged: (v) {
-                      controller.treatmentRequestModel.requestion!.allowPortfolio = v ?? false;
+                      controller.treatmentRequestModel.requestion!.allowPortfolio = v ?? true;
                       controller.update();
                     },
                     controlAffinity: ListTileControlAffinity.leading,
@@ -888,3 +891,52 @@ class BreakContainer extends StatelessWidget {
   }
 }
 
+class TargetStudentSelector extends StatelessWidget {
+  final FillRequestControllerImp controller;
+  const TargetStudentSelector({super.key, required this.controller});
+
+  @override
+  Widget build(BuildContext context) {
+    final student = controller.targetStudent;
+
+    if (student == null) {
+      return Align(
+        alignment: AlignmentDirectional.centerEnd,
+        child: IconButton(
+          onPressed: () => Get.dialog(const TargetStudentDialog()),
+          icon: Icon(
+            Icons.person_search_outlined,
+            size: 20,
+            color: AppColors.white70,
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppColors.white70,
+        borderRadius: AppShapes.borderRadius,
+        border: Border.all(color: AppColors.primary),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.school_outlined, size: 18, color: AppColors.primary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              'الطالب المحدد: ${student.name}',
+              style: const TextStyle(fontSize: 12),
+            ),
+          ),
+          InkWell(
+            onTap: () => controller.setTargetStudent(null),
+            child: Icon(Icons.close, size: 18, color: AppColors.error),
+          ),
+        ],
+      ),
+    );
+  }
+}

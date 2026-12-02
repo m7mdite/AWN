@@ -29,6 +29,8 @@ class RequestRemote {
 
   Future<ApiResult> getOverSeerForCourse(String id) =>
       _crud.getData('${ApiLink.getOverSeerForCourse}/$id');
+        Future<ApiResult> lookupStudent(String number) =>
+      _crud.getData('${ApiLink.studentLookup}/${Uri.encodeComponent(number)}');
 
   // ========== POST / PUT / DELETE ==========
   Future<ApiResult> acceptRequestData(Map data, String idR, String idO) =>

@@ -68,6 +68,6 @@ class PostRemote {
   Future<ApiResult> addComment(String postId, String content) =>
       crud.postData('${ApiLink.comments}/$postId', {'content': content});
 
-  Future<ApiResult> likeComment(String commentId) =>
-      crud.postData('${ApiLink.comments}/comments/$commentId/like', {});
+    Future<ApiResult> likeComment(String commentId) =>
+      crud.postData('${ApiLink.comments}/$commentId/like', {});
 }

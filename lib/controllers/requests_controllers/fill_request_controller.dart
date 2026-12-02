@@ -1,13 +1,16 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../models/requests_models/treatment_model.dart';
+import '../../models/requests_models/target_student_model.dart';
 import '../../services/remote/api_result.dart';
 import '../../views/widgets/app_button.dart';
 import '../../views/widgets/dialog/case_type_prediction_dialog.dart';
 import '../../views/widgets/dialog/prediction_result_dialog.dart';
+import '../../views/widgets/dialog/submit_dialog.dart';
 
 import '../../models/requests_models/case_type_prediction_result_model.dart';
 import '../../models/requests_models/prediction_result_model.dart';
@@ -31,6 +34,7 @@ class FillRequestControllerImp extends FillRequestController {
   RxInt selectedPainSeverity = 0.obs;
   final ValueNotifier<String?> ageNotifier = ValueNotifier(null);
   File? image;
+  TargetStudent? targetStudent;
 
   Widget? bottomNavigationBar;
   late TreatmentRequestModel treatmentRequestModel;
@@ -38,13 +42,9 @@ class FillRequestControllerImp extends FillRequestController {
   late StatusRequest statusRequest;
   final RequestRemote requestData = RequestRemote();
 
-  // ===== حالة التنبؤ بإمكانية العلاج  =====
   final RxBool isPredicting = false.obs;
-
-  // ===== حالة التنبؤ بنوع المعالجة  =====
   final RxBool isPredictingCaseType = false.obs;
 
-  // ===== عرض الديالوج =====
   void showDialog(String status) async {
     status == "send"
         ? bottomNavigationBar = Row(
@@ -121,7 +121,51 @@ class FillRequestControllerImp extends FillRequestController {
     );
   }
 
-  // ===== إرسال الطلب =====
+  void setTargetStudent(TargetStudent? student) {
+    targetStudent = student;
+    update();
+  }
+
+  Future<TargetStudent?> lookupStudent(String number) async {
+    final result = await requestData.lookupStudent(number);
+    switch (result) {
+      case ApiSuccess(data: final body):
+        final data = body['data'];
+        if (data is Map) {
+          return TargetStudent(
+            universityNumber: (data['university_number'] ?? number).toString(),
+            name: (data['full_name'] ?? '').toString(),
+          );
+        }
+        return null;
+      case ApiFailure(:final message):
+        _showError('تعذر البحث', message ?? 'تعذر الوصول إلى الطالب');
+        return null;
+    }
+  }
+
+  Future<bool> _offerPublicRequest(String? reason) async {
+    final accepted = Completer<bool>();
+    Get.dialog(
+      SubmitDialog(
+        title: 'تعذر إسناد الحالة للطالب',
+        question:
+            '${reason ?? 'هذا الطالب غير متاح لاستلام الحالة'}\n\nهل تريد إرسال الحالة كطلب عام ليستلمها أحد الطلاب؟',
+        agreeBottontitle: 'إرسال كطلب عام',
+        cancelBottonTitle: 'إلغاء',
+        onTapSubmit: () => accepted.complete(true),
+        onTapCansel: () => accepted.complete(false),
+      ),
+      barrierDismissible: false,
+    );
+
+    if (!await accepted.future) return false;
+
+    targetStudent = null;
+    update();
+    return sendRequest();
+  }
+
   @override
   Future<bool> sendRequest() async {
     if (!validateForm()) {
@@ -132,16 +176,22 @@ class FillRequestControllerImp extends FillRequestController {
 
     try {
       formData['allow_portfolio'] =
-          treatmentRequestModel.requestion?.allowPortfolio ?? false;
+          treatmentRequestModel.requestion?.allowPortfolio ?? true;
+      if (targetStudent != null) {
+        formData['target_student_number'] = targetStudent!.universityNumber;
+      }
       final result = await requestData.sendRequestData(formData, image);
       switch (result) {
-        case ApiSuccess():
+        case ApiSuccess(data: final body):
           statusRequest = StatusRequest.success;
-          _showSuccess('تم إرسال الطلب بنجاح');
+          _showSuccess(body['message']?.toString() ?? 'تم إرسال الطلب بنجاح');
           onClose();
           return true;
-        case ApiFailure(:final status, :final message):
+        case ApiFailure(:final status, :final message, :final statusCode):
           statusRequest = status;
+          if (statusCode == 409 && targetStudent != null) {
+            return await _offerPublicRequest(message);
+          }
           _showError(
             'خطأ',
             message ?? 'فشل في إرسال الطلب. الرجاء المحاولة مرة أخرى',
@@ -225,7 +275,6 @@ class FillRequestControllerImp extends FillRequestController {
     return true;
   }
 
-  /// ===== التنبؤ بنوع المعالجة المتوقع  =====
   Future<void> predictCaseType() async {
     if (!_validateForCaseTypePrediction()) {
       return;
@@ -353,7 +402,6 @@ class FillRequestControllerImp extends FillRequestController {
     return true;
   }
 
-  // ===== رفع الصورة =====
   void uploadReguestPicture() async {
     File? pickedImage = await uploadPicture();
     if (image != pickedImage) update();
@@ -364,10 +412,10 @@ class FillRequestControllerImp extends FillRequestController {
     update();
   }
 
-  // ===== تهيئة النموذج =====
   void formatRequest() {
     ageNotifier.value = null;
     selectedPainSeverity.value = 0;
+    targetStudent = null;
     treatmentRequestModel = TreatmentRequestModel(
       requestion: Requestion(
         painSeverity: 0,
@@ -401,7 +449,6 @@ class FillRequestControllerImp extends FillRequestController {
     Get.close(1);
   }
 
-  // ===== تعديل الطلب =====
   @override
   Future<bool> updateRequest(String id) async {
     if (!validateForm()) {
@@ -412,7 +459,7 @@ class FillRequestControllerImp extends FillRequestController {
 
     try {
       formData['allow_portfolio'] =
-          treatmentRequestModel.requestion?.allowPortfolio ?? false;
+          treatmentRequestModel.requestion?.allowPortfolio ?? true;
       final result = await requestData.updateRequestData(formData, image, id);
       switch (result) {
         case ApiSuccess():
