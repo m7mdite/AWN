@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import '../../app_instance.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -177,7 +178,8 @@ class WebSocketService extends GetxService {
 
   void _saveToLocalStorage(Map<String, dynamic> data) {
     try {
-      final box = GetStorage();
+      // final box = GetStorage();
+      final box = GetStorage(AppInstance.box);
       final notifications = box.read<List>('notifications') ?? [];
       notifications.add({
         ...data,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:mytooth/utils/app_constants/app_images_constant.dart';
 
 import '../../../models/requests_models/prediction_result_model.dart';
 import '../../../utils/app_constants/app_shapes.dart';
@@ -29,8 +30,8 @@ class PredictionResultDialog extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: const AssetImage(
-                  "images/images_asnan/a73e4065-5ddb-48a0-abdb-07db5334d9e9.jpeg",
+                image:  AssetImage(
+                  AppImages.authBackground,
                 ),
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.linearToSrgbGamma(),

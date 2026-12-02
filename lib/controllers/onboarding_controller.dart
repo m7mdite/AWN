@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../app_route.dart';
+import '../services/local_storge/local_user_storage.dart';
 
 class OnboardingController extends GetxController {
   late PageController pageController;
@@ -27,16 +28,20 @@ class OnboardingController extends GetxController {
       curve: Curves.easeInOutCubic,
     );
   }
+  Future<void> _finish() async {
+    await Get.find<LocalUserStorage>().saveSeenOnboarding();
+    Get.offAllNamed(AppRoute.auth);
+  }
 
   void nextPage() {
     if (currentPage.value < 3) {
       goToPage(currentPage.value + 1);
     } else {
-      Get.offAllNamed(AppRoute.auth);
+      _finish();
     }
   }
 
   void skip() {
-    Get.offAllNamed(AppRoute.auth);
+    _finish();
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mytooth/utils/app_constants/app_images_constant.dart';
 
 import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
@@ -23,10 +24,11 @@ class SelectOneOption extends StatelessWidget {
               ? Border.all(color: AppColors.white, width: 2)
               : Border.all(),
           borderRadius: AppShapes.borderRadius,
-          image: DecorationImage(
-              image: AssetImage("images/images_asnan/asnan6.jpeg"),
+          image:selectOption? DecorationImage(
+              image: AssetImage(AppImages.authBackground),
               fit: BoxFit.cover,
-              colorFilter: ColorFilter.linearToSrgbGamma()),
+              colorFilter: ColorFilter.srgbToLinearGamma(),opacity: 0.5
+              ):null,
         ),
         child: Row(
           children: [

@@ -5,12 +5,19 @@ import '../../views/public_views/home_screen.dart';
 import '../../views/public_views/posts/feed_screen.dart';
 import '../../views/public_views/settings/setting_screen.dart';
 import '../../views/student_views/student_requests_screen.dart';
+import 'verification_gate_controller.dart';
 
 abstract class MainStudentController extends GetxController {}
 
 class MainStudentControllerImp extends MainStudentController {
   String titleAppBar = "";
-
+  @override
+  void onInit() {
+    super.onInit();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      VerificationGate.instance.checkOnHome();
+    });
+  }
  
 
   PageController pageController = PageController(initialPage: 0);

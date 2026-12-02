@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
+import 'package:mytooth/utils/app_constants/app_images_constant.dart';
 
 import '../../../models/requests_models/case_type_prediction_result_model.dart';
 import '../../../utils/app_constants/app_shapes.dart';
@@ -27,8 +28,8 @@ class CaseTypePredictionDialog extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: const AssetImage(
-                  "images/images_asnan/a73e4065-5ddb-48a0-abdb-07db5334d9e9.jpeg",
+                image:  AssetImage(AppImages.authBackground
+                  ,
                 ),
                 fit: BoxFit.cover,
                 colorFilter: ColorFilter.linearToSrgbGamma(),

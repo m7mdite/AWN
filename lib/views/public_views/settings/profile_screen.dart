@@ -13,6 +13,7 @@ import '../../widgets/custom_app_bar.dart';
 import '../../widgets/custom_icon_app_bar.dart';
 import 'edit_profile_screen.dart';
 import '../../widgets/portfolio/portfolio_section.dart';
+import '../../widgets/category_change_button.dart';
 
 
 class ProfileScreen extends StatelessWidget {
@@ -222,6 +223,7 @@ class ProfileScreen extends StatelessWidget {
                         value: _getCategoryName(controller.category.value),
                       ),
                     ),
+                    const CategoryChangeButton(),
                     _buildAnimatedItem(
                       position: 10,
                       child: _buildInfoCard(

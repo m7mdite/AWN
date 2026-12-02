@@ -49,9 +49,6 @@ class _SplashScreenState extends State<SplashScreen> {
   final token = await storage.getToken();
   final role = await storage.getRole();
   final hasSeenOnboarding = await storage.hasSeenOnboarding();
-  print("$token");
-  print("$role");
-  print("$hasSeenOnboarding");
 
   if (!hasSeenOnboarding) {
     Get.offAllNamed(AppRoute.onboarding);

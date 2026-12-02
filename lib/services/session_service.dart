@@ -7,6 +7,7 @@ import '../controllers/theme_controller.dart';
 import 'local_storge/local_user_storage.dart';
 import 'notification/websocket_service.dart';
 import 'remote/crud.dart';
+import '../app_instance.dart';
 
 class SessionService {
   static bool _busy = false;
@@ -39,7 +40,7 @@ class SessionService {
         await Get.find<WebSocketService>().disconnect();
       }
       await Get.find<LocalUserStorage>().clearAll();
-      GetStorage().remove('app_theme');
+      GetStorage(AppInstance.box).remove('app_theme');
       if (Get.isRegistered<ThemeController>()) {
         Get.find<ThemeController>().currentTheme = AppThemeType.blue;
         Get.forceAppUpdate();

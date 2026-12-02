@@ -30,8 +30,8 @@ class StudentDunningRequest extends StatelessWidget {
                 onTap: () {
                   // onAgreeTap!();
                   if (controller.overseersCourse.isEmpty) {
-                    Get.snackbar("لا يوجد مشرفين لهذا المقرر",
-                        "يرجى التواصل مع الإدارة لتعيين مشرف لهذا المقرر");
+                    Get.snackbar("لا يمكنك المطالبة بالحالة",
+                        "يرجى توثيق حسابك اولا , او التواصل مع الدعم لتعيين مشرفين لهذا المقرر");
                     return;
                   }
                   Get.dialog(

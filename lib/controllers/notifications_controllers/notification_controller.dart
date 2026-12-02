@@ -4,14 +4,14 @@ import 'package:get_storage/get_storage.dart';
 
 import '../../models/public_models/notification_model.dart';
 import '../../utils/app_constants/colors_constant.dart';
+import '../../app_instance.dart';
 
 class NotificationController extends GetxController {
   final RxList<NotificationModel> notifications = <NotificationModel>[].obs;
   final RxInt unreadCount = 0.obs;
   final RxBool isLoading = false.obs;
 
-  final GetStorage _storage = GetStorage();
-
+final GetStorage _storage = GetStorage(AppInstance.box);
   @override
   void onInit() {
     super.onInit();

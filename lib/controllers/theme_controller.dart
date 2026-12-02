@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import '../app_instance.dart';
 
 enum AppThemeType { blue, dark, pink }
 
@@ -7,7 +8,7 @@ enum AppThemeType { blue, dark, pink }
 class ThemeController extends GetxController {
   static ThemeController get instance => Get.find<ThemeController>();
 
-  final GetStorage _box = GetStorage();
+final GetStorage _box = GetStorage(AppInstance.box);
   static const String _storageKey = 'app_theme';
 
   late AppThemeType currentTheme;

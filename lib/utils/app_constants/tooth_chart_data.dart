@@ -1,5 +1,7 @@
 import 'dart:ui' show Offset;
 
+import 'package:mytooth/utils/app_constants/app_images_constant.dart';
+
 import 'tooth_constants.dart';
 
 enum ToothChartSet { adult, child }
@@ -16,8 +18,8 @@ class ToothChartData {
   });
 
   /// مخطط البالغين (848×1264)، الأسنان الدائمة 11–48.
-  static const adult = ToothChartData(
-    asset: 'images/images_asnan/tooth_number.png',
+  static final  adult = ToothChartData(
+    asset: AppImages.toothNumber,
     aspectRatio: 848 / 1264,
     teeth: {
     '11': Offset(0.454, 0.123),
@@ -56,8 +58,8 @@ class ToothChartData {
   );
 
   /// مخطط الأطفال (1024×1536)، الأسنان اللبنية 51–85.
-  static const child = ToothChartData(
-    asset: 'images/images_asnan/tooth_number_child.png',
+  static final child = ToothChartData(
+    asset: AppImages.toothNumberChild,
     aspectRatio: 1024 / 1536,
     teeth: {
     '51': Offset(0.444, 0.146),

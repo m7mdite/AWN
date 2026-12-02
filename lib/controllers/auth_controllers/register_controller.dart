@@ -8,6 +8,7 @@ import '../../services/remote/auth_remote.dart';
 import '../../utils/app_constants/colors_constant.dart';
 import '../../utils/app_constants/status_request.dart';
 import '../../utils/validators/register_validator.dart';
+import 'auth_controller.dart';
 
 abstract class RegisterController extends GetxController {
   void register();
@@ -69,10 +70,9 @@ class RegisterControllerImp extends RegisterController {
       switch (result) {
         case ApiSuccess(data: final body):
           statusRequest = StatusRequest.success;
-          Get.offAllNamed(
-            AppRoute.login,
-            arguments: {'email': body['data']['email']},
-          );
+          final authController = Get.find<AuthController>();
+          authController.loginController.email.text = body['data']['email'];
+          authController.goToLogin();
         case ApiFailure(:final status, :final message):
           statusRequest = status;
           _showError(message ?? 'فشل في الاتصال بالخادم');

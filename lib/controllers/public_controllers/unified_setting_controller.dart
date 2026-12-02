@@ -12,6 +12,7 @@ import '../../app_route.dart';
 import '../../services/functions/upload_picture.dart';
 import '../../services/session_service.dart';
 import '../../services/notification/websocket_service.dart';
+import '../student_controllers/verification_gate_controller.dart';
 
 class UnifiedSettingController extends GetxController {
   final localStorage = Get.find<LocalUserStorage>();
@@ -157,7 +158,7 @@ class UnifiedSettingController extends GetxController {
   }
 
   void toVerifypage() {
-    Get.toNamed(AppRoute.viewVerify);
+    VerificationGate.instance.openVerifyFlow();
   }
 
   Future<void> uploadVerifyDocument() async {
@@ -180,12 +181,15 @@ class UnifiedSettingController extends GetxController {
         title: "تأكيد",
         question: "هل أنت متأكد من رغبتك في تقديم طلب التوثيق؟ ",
         onTapSubmit: () async {
-          final result = await remote.sendVerifyDocument(document!);
+           final result = await remote.sendVerifyDocument(document!);
           switch (result) {
             case ApiSuccess():
-              Get.snackbar("تم", "تم تقديم طلب التوثيق بنجاح");
+              document = null;
+              VerificationGate.instance.markPending();
+              Get.snackbar("تم", "تم إرسال الطلب، بانتظار موافقة الأدمن");
             case ApiFailure(:final message):
               Get.snackbar("خطأ", message ?? "تعذر تقديم طلب التوثيق");
+              VerificationGate.instance.refreshStatus();
           }
           await Future.delayed(const Duration(seconds: 1));
           Get.close(1);

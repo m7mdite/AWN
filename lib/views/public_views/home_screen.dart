@@ -171,6 +171,7 @@ class HomeScreen extends StatelessWidget {
                         SizedBox(
                           height: 20,
                         ),
+                        _buildAiChatSection(),
                       // ===== 4. أفضل البوستات =====
                       if (dashboard.topPosts != null &&
                           dashboard.topPosts!.data != null &&
@@ -753,6 +754,53 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
+Widget _buildAiChatSection() {
+    return AnimationConfiguration.staggeredList(
+      position: 2,
+      duration: const Duration(milliseconds: 600),
+      child: SlideAnimation(
+        verticalOffset: 50,
+        child: FadeInAnimation(
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: InkWell(
+              onTap: () => Get.toNamed(AppRoute.aiChat),
+              borderRadius: AppShapes.borderRadius,
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                decoration: BoxDecoration(
+                  color: AppColors.surface.withValues(alpha: 0.95),
+                  borderRadius: AppShapes.borderRadius,
+                  border: Border.all(color: AppColors.success, width: 1.2),
+                  boxShadow: [
+                    BoxShadow(
+                        color: AppColors.black.withValues(alpha: 0.05),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2))
+                  ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.chat, color: AppColors.success, size: 28),
+                    const SizedBox(width: 12),
+                    Text(
+                      'المساعد الذكي',
+                      style: TextStyle(
+                          color: AppColors.success,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
 void submitGuest() {
   Get.dialog(

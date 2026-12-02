@@ -169,8 +169,8 @@ class StudentRequestsControllerImp extends StudentRequestsController {
               onTap: () {
                 if (overseersCourse.isEmpty) {
                   Get.snackbar(
-                    "لا يوجد مشرفين لهذا المقرر",
-                    "يرجى التواصل مع الإدارة لتعيين مشرف لهذا المقرر",
+                    "لا يمكن حجز الطلب",
+                    "يرجى توثيق الحساب او التواصل مع الدعم الفني لتعيين مشرف للطلب",
                   );
                   return;
                 }

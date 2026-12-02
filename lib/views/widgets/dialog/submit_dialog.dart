@@ -8,6 +8,7 @@ import '../../../utils/app_constants/colors_constant.dart';
 class SubmitDialog extends StatelessWidget {
   final String title;
   final String question;
+  final bool withButton;
   final String cancelBottonTitle;
   final String agreeBottontitle;
   final void Function()? onTapSubmit;
@@ -18,6 +19,7 @@ class SubmitDialog extends StatelessWidget {
     super.key,
     this.children = const <Widget>[],
     this.title = "العنوان",
+    this.withButton = true,
     this.question = "",
     this.onTapSubmit,
     this.onTapCansel,
@@ -91,7 +93,7 @@ class SubmitDialog extends StatelessWidget {
                   color: AppColors.white,
                   width: 200,
                 ),
-                Row(
+              if(withButton)  Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     InkWell(

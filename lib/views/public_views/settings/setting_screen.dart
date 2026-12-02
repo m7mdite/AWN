@@ -337,32 +337,14 @@ class SettingScreen extends StatelessWidget {
     );
   }
 
-  // void _showThemeDialog() {
-  //   Get.dialog(
-  //     AlertDialog(
-  //       backgroundColor: AppColors.surface,
-  //       title: Text('اختر الثيم',
-  //           style: TextStyle(color: AppColors.textPrimary)),
-  //       content: const ThemeSwitcherWidget(),
-  //       actions: [
-  //         TextButton(
-  //           onPressed: () => Get.back(),
-  //           child:
-  //               Text('إغلاق', style: TextStyle(color: AppColors.primary)),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
+  
   void _showThemeDialog() {
     Get.dialog(
       SubmitDialog(
         title: "اختر الثيم",
         question: "",
-        agreeBottontitle: "تم",
-        cancelBottonTitle: "إلغاء",
-        onTapSubmit: () => Get.back(),
-        onTapCansel: () {},
+
+        withButton: false,
         children: const [ThemeSwitcherWidget()],
       ),
     );

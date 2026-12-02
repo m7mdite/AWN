@@ -5,12 +5,12 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import '../../server_config.dart';
 import 'secure_storage_service.dart';
-
+import '../../app_instance.dart';
 class LocalUserStorage extends GetxService {
   static const String _profilePrefix = 'profile_';
   static const String _tokenKey = 'token';
   static const String _roleKey = 'role';
-  final GetStorage _box = GetStorage();
+final GetStorage _box = GetStorage(AppInstance.box);
   final SecureStorageService _secureStorage = Get.find<SecureStorageService>();
   String? _cachedToken;
   String? _cachedRole;
@@ -184,7 +184,11 @@ String? getRoleSync() => _cachedRole ?? _box.read(_roleKey);
   Future<void> clearAll() async {
     await deleteToken();
     await deleteRole();
+
+  final seen = await hasSeenOnboarding();
     await _box.erase();
+
+  if (seen) await saveSeenOnboarding();
   }
 
   Future<void> clearProfileData() async {

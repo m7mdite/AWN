@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mytooth/utils/app_constants/app_images_constant.dart';
 
 import '../../utils/app_constants/app_shapes.dart';
 import '../../utils/app_constants/colors_constant.dart';
@@ -11,9 +12,11 @@ class AppButton extends StatelessWidget {
   final double? paddingVertical;
   final double? fontSize;
   final Color? color;
+  final Color? shadowColor ;
   const AppButton(
       {super.key,
       required this.body,
+      this.shadowColor,
       this.onTap,
       this.selected = true,
       this.paddingHorizontal = 3,
@@ -32,9 +35,9 @@ class AppButton extends StatelessWidget {
             horizontal: paddingHorizontal!, vertical: paddingVertical!),
         decoration: BoxDecoration(
           image: selected
-              ? DecorationImage(
+              ? DecorationImage(colorFilter: ColorFilter.linearToSrgbGamma(),
                   image: AssetImage(
-                      "images/images_asnan/a73e4065-5ddb-48a0-abdb-07db5334d9e9.jpeg"),
+                      AppImages.authBackground),
                   fit: BoxFit.cover,
                 )
               : null,
@@ -46,7 +49,7 @@ class AppButton extends StatelessWidget {
           borderRadius: AppShapes.borderRadius,
           boxShadow: [
             BoxShadow(
-              color: const Color.fromARGB(87, 0, 0, 0),
+              color:shadowColor?? const Color.fromARGB(87, 0, 0, 0),
               spreadRadius: 1,
               blurRadius: 10,
             ),

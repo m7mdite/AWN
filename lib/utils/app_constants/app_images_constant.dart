@@ -18,6 +18,11 @@ class AppImages {
 
     }
   }
-
+  static String toothNumber = "images/images_asnan/tooth_number.png";
+  static String toothNumberChild = "images/images_asnan/tooth_number_child.png";
+  static String onboarding1 = "images/onboarding/onboarding1.png";
+  static String onboarding2 = "images/onboarding/onboarding2.png";
+  static String onboarding3 = "images/onboarding/onboarding3.png";
+  static String onboarding4 = "images/onboarding/onboarding4.png";
 
 }

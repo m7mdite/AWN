@@ -309,6 +309,7 @@ class RequestFormScreen extends StatelessWidget {
                               controller.update();
                             },
                           ),
+                          SizedBox(width: 15,),
                           SelectOneOption(
                             title: "أنثى",
                             selectOption:

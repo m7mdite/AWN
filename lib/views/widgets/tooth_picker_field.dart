@@ -9,15 +9,11 @@ import '../../utils/app_constants/tooth_chart_data.dart';
 import 'app_button.dart';
 import 'tooth_chart.dart';
 
-/// زر "اختيار السن" بنفس تصميم أزرار التطبيق (AppButton).
-/// عند الضغط يفتح نافذة فيها مخطط الأسنان، فلا يأخذ المخطط مساحة من النموذج.
 class ToothPickerField extends StatelessWidget {
-  /// رقم السن الحالي (أو فارغ).
   final String? selected;
   final String? age;
   final ValueListenable<String?>? ageListenable;
 
-  /// يُستدعى عند "تأكيد" برقم السن، أو بنص فارغ عند المسح.
   final ValueChanged<String> onChanged;
 
   const ToothPickerField({
@@ -36,6 +32,7 @@ class ToothPickerField extends StatelessWidget {
       children: [
         Center(
           child: AppButton(
+            shadowColor: AppColors.white,
             body: _hasSelection
                 ? 'السن المحدد: ${toothDisplayName(selected)}'
                 : 'اختيار السن المراد معالجته',

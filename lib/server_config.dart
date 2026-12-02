@@ -7,7 +7,7 @@ class ServerConfig {
   static const defaultHost = 'localhost';
   static const defaultPort = '5000';
 
-  static final GetStorage _box = GetStorage();
+  static final GetStorage _box = GetStorage('server');
 
   static String host = defaultHost;
   static String port = defaultPort;
@@ -30,7 +30,6 @@ class ServerConfig {
     isConfigured = true;
   }
 
-  /// اختياري: لمسح الإعداد وإعادة إظهار شاشة الإدخال
   static Future<void> reset() async {
     await _box.remove(_kHost);
     await _box.remove(_kPort);
@@ -39,10 +38,6 @@ class ServerConfig {
     isConfigured = false;
   }
 
-  /// يحوّل أي رابط صورة لرابط شغّال على السيرفر الحالي.
-  /// - مسار نسبي (images/..) → يُركَّب مع baseUrl
-  /// - رابط كامل مسارُه /images/.. (localhost أو IP قديم) → يُبدَّل الـ host
-  /// - رابط خارجي (Cloudinary مستقبلاً) → يُترك كما هو
   static String? fixUrl(String? url) {
     if (url == null || url.isEmpty) return null;
     final uri = Uri.tryParse(url);
